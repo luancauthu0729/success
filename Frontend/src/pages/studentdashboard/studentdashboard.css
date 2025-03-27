@@ -85,6 +85,7 @@
   border: 2px solid #007bff;
   border-radius: 6px;
   transition: background 0.3s ease, color 0.3s ease;
+  cursor: pointer;
 }
 
 .view-more:hover {

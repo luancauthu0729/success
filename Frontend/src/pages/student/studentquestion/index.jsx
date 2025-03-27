@@ -1,5 +1,4 @@
 import './studentquestion.css';
-import './studentQuestion.css';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
@@ -105,10 +104,14 @@ const StudentQuestion = () => {
       console.error('Failed to submit answers:', error);
     }
   };
-
   if (!questions.length) {
-    return <p>Loading questions...</p>;
+    return (
+      <div className="loading-container">
+        <p className="loading-message">Giáo viên đang cập nhật Bộ Đề này...</p>
+      </div>
+    );
   }
+  
 
   return (
     <div className="student-question">
@@ -126,7 +129,7 @@ const StudentQuestion = () => {
                 <button
                   key={index}
                   onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''}`}
+                  className={`option-button ${isSelected ? 'selected' : ''} option-button${index+1}`}
                 >
                   {option}
                 </button>
@@ -140,18 +143,18 @@ const StudentQuestion = () => {
             disabled={currentQuestion === 0}
             className="nav-button"
           >
-            &lt; Previous
+            &lt; Trở Về
           </button>
           <button
             onClick={handleNext}
             disabled={currentQuestion + 1 === questions.length}
             className="nav-button"
           >
-            Next &gt;
+            Tiếp &gt;
           </button>
           {currentQuestion + 1 === questions.length && (
             <button onClick={handleFinish} className="finish-button">
-              Finish Quiz
+              Nộp Bài
             </button>
           )}
         </div>

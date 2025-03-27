@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 import { Routes, Route, Link } from 'react-router-dom';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -20,7 +21,8 @@ import QuestionManagement from './pages/teacher/teacherquestion';
 import TeacherSignup from './pages/teachersignup';
 import StudentQuestion from './pages/student/studentquestion';
 import StudentScore from './pages/student/studentscore';
-
+import StudentAnswer from './pages/student/studentanswer';
+import { MathJaxContext } from 'better-react-mathjax';
 const App = () => {
   const [count, setcount] = useState(0);
   const onclick = () => {
@@ -33,25 +35,26 @@ const App = () => {
   };
   return (
     <>
-      <nav>
+    <MathJaxContext>
+    <nav>
         <div className="nav-box">
           <img src="/logoname.png" alt="Quizly Logo" />
           <div className="nav-items">
             <Link className="nav-link" to={'/'}>
-              Home
+              Giới Thiệu
             </Link>
 
             <Link className="nav-link" to={'/leaderboard'}>
-              LeaderBoard
+              Bảng Vàng
             </Link>
             {checkToken() ? (
               localStorage.getItem('role') == 'teacher' ? (
                 <Link className="nav-link" to={'/teacherdashboard'}>
-                  DashBoard
+                  Tường Nhà
                 </Link>
               ) : (
                 <Link className="nav-link" to={'/studentdashboard'}>
-                  DashBoard
+                  Tường Nhà
                 </Link>
               )
             ) : (
@@ -59,11 +62,11 @@ const App = () => {
             )}
             {checkToken() ? (
               <Link className="nav-link-btn" onClick={onclick} to={'/'}>
-                Logout
+                Đăng xuất
               </Link>
             ) : (
               <Link className="nav-link-btn" to={'/login'}>
-                Login
+                Đăng Nhập
               </Link>
             )}
           </div>
@@ -91,7 +94,7 @@ const App = () => {
             element={<StudentQuestion />}
           />
           <Route path="/studentscore" element={<StudentScore />} />
-
+          <Route path="/studentanswer/:category" element={<StudentAnswer />} />
           <Route
             path="/teacherquestion/:category"
             element={<QuestionManagement />}
@@ -100,6 +103,8 @@ const App = () => {
 
         <Route path="/leaderboard" element={<Leaderboard />} />
       </Routes>
+    </MathJaxContext>
+
     </>
   );
 };

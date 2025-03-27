@@ -5,6 +5,7 @@ const TeacherQuizSchema = Schema({
   options: [{ type: String, required: true }],
   correctanswer: { type: String, required: true },
   category: { type: String, default: 'G K' },
+  explanation:{type:String,default:''},
   instituteCode: { type: String, required: true },
   createdBy: { type: String, required: true },
 });

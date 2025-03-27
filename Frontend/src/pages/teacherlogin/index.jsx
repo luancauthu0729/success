@@ -22,7 +22,14 @@ const TeacherLogin = ({ logged }) => {
       const response = await axios.post('/user/login-teacher', formData);
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('teacherName', response.data.name);
-      const res = await axios.get(`/institute/${response.data.code}`);
+      const dataInsu = [response.data.code];
+
+      // Sử dụng `params` để truyền mảng dưới dạng query string
+      const res = await axios.get('/institute', {
+        params: {
+          instituteCodes: dataInsu // Truyền mảng vào query string dưới tên `instituteCodes`
+        }
+      });
       localStorage.setItem('institute', res.data);
       localStorage.setItem('code', response.data.code);
       localStorage.setItem('role', response.data.role);

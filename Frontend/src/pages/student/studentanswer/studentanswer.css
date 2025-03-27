@@ -1,0 +1,187 @@
+.student-answer {
+  padding-top: 10px;
+  height: 90vh;
+  width: 100%;
+  background-image: url('/bg_image.jpg');
+  /* background-size: cover;
+  background-position: center; */
+  /* margin-bottom: 10vh; */
+  overflow: hidden;
+}
+
+.student-answer-container {
+ height: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  /* background: #f9f9f9; */
+
+  /* border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+  /* overflow: hidden; */
+}
+
+.student-answer-container h2 {
+  font-size: 28px;
+  margin-bottom: 50px;
+  /* color: #333; */
+  color: #fff;
+}
+
+.answer-section {
+  margin-bottom: 30px;
+}
+
+.answer-section p {
+  font-size: 25px;
+  margin-bottom: 50px;
+  color: #fff;
+}
+
+.options-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.option-button {
+  padding: 20px 30px;
+  font-size: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.option-button1 {
+ 
+  background: #2d71ab;
+
+}
+.option-button2{
+ 
+  background: #319da5;
+
+}
+.option-button3 {
+ 
+  background: #efa63b;
+
+}
+.option-button4 {
+ 
+  background: #d4536d;
+
+}
+.option-button:hover {
+  background-color: #f0f8ff;
+}
+
+.option-button.selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #0056b3;
+}
+
+.navigation-section {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.nav-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: rgb(12, 11, 11);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.nav-button:disabled {
+  background-color: #fffbfb;
+  cursor: not-allowed;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Chiếm toàn bộ chiều cao của trang */
+  background-color: #f0f0f0; /* Màu nền nhẹ */
+  font-family: 'Arial', sans-serif;
+  width: 100%; /* Đảm bảo container chiếm toàn bộ chiều rộng */
+  overflow: hidden; /* Đảm bảo không có cuộn bên trong */
+}
+
+/* Căn giữa và làm đẹp cho thông báo */
+.loading-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333; /* Màu chữ tối */
+  text-align: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bóng nhẹ xung quanh */
+}
+.finish-button{
+  background-color: #6F459B;
+  font-weight: 600;
+
+}
+.finish-button:hover{
+  background-color: #8D66AF !important;
+
+}
+.explanation {
+  width: 70%;
+  margin: auto;
+  padding: 10px;
+  background-color: #f9f9f9; /* Màu nền giống giấy */
+  color: #333; /* Màu chữ dễ đọc */
+  border: 1px solid #dcdcdc; /* Đường viền nhẹ */
+  border-radius: 5px; /* Các góc bo tròn một chút */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng mờ giống giấy */
+  font-family: 'Times New Roman', serif; /* Font chữ giống giấy */
+  line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
+  background-image: linear-gradient(white, #f1f1f1); /* Hiệu ứng mờ giống giấy cũ */
+  /* transform: rotate(1deg);  */
+  /* overflow: scroll !important; */
+}
+.explanation {
+  /* color: black !important;
+  font-weight: 550;
+  font-size: 20px; */
+  user-select: none !important; /* Ngăn cấm người dùng chọn văn bản */
+  -webkit-user-select: none; /* Hỗ trợ trên trình duyệt WebKit như Safari */
+  -moz-user-select: none;
+}
+.explanation::before {
+  content: "©Success Quiz"; /* Watermark */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: rgba(255, 0, 0, 0.1); /* Màu watermark mờ */
+  pointer-events: none; /* Không làm ảnh hưởng đến việc tương tác với nội dung */
+  z-index: 1000;
+}
+.explanation{
+ position: relative;
+}
+.Explanation-content{
+  user-select: none !important;
+  -webkit-user-select: none; 
+  -moz-user-select: none;
+  /* height: 50vh;
+  overflow: auto; */
+} 

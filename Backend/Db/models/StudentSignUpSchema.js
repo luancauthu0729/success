@@ -6,7 +6,9 @@ const signUpSchema = Schema({
   lname: { type: String, require: true },
   email: { type: String, require: true },
   password: { type: String, require: true },
-  instituteCode: { type: String, require: true },
+  instituteCode: [{ type: String, require: true,default:[] }] ,
+  role:{ type: String, require: true },
+
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);
 

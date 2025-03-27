@@ -13,20 +13,20 @@ module.exports.signupstudent = async (req, res) => {
       email,
       password,
       confirmpassword,
-      instituteCode,
+      // instituteCode,
       isGuest,
     } = req.body;
     const user = await studentSignUp.findOne({ email: email });
-    const inst = await institute.findOne({ instituteCode: instituteCode });
+    // const inst = await institute.findOne({ instituteCode: instituteCode });
     if (user) {
       return res.status(400).json({ message: 'Email already Exists' });
     }
     if (password != confirmpassword) {
       return res.status(400).json({ message: 'Password doesnt match' });
     }
-    if (!inst && instituteCode) {
-      return res.status(400).json({ message: 'Institute code doesnt match' });
-    }
+    // if (!inst && instituteCode) {
+    //   return res.status(400).json({ message: 'Institute code doesnt match' });
+    // }
     const hashedPassword = await bcrypt.hash(password, 2);
 
     const saveUser = await studentSignUp.create({
@@ -34,7 +34,7 @@ module.exports.signupstudent = async (req, res) => {
       lname,
       email,
       role: isGuest ? 'guest' : 'student',
-      instituteCode,
+      // instituteCode,
       password: hashedPassword,
     });
 

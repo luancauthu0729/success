@@ -25,7 +25,10 @@ const StudentScore = () => {
     scorepost();
     navigate('/studentdashboard');
   };
-
+  const goAnswer = () => {
+    scorepost();
+    navigate('/studentanswer');
+  };
   return (
     <div className="scorePage-body">
       <div className="scorePage-container">
@@ -41,9 +44,15 @@ const StudentScore = () => {
             <strong>Score:</strong> {score}/{count}
           </p>
         </div>
+        <div className="scorePage-buttons-container">
         <div className="scorePage-buttons">
-          <button onClick={gohome}>Back to Dashboard</button>
+          <button onClick={gohome}>Về Tường Nhà</button>
         </div>
+        <div className="scorePage-buttons-answer">
+          <button onClick={goAnswer}>Xem Đáp Án</button>
+        </div>
+        </div>
+      
       </div>
     </div>
   );

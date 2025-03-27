@@ -35,8 +35,14 @@ h1 {
   display: flex;
   justify-content: center;
   gap: 20px;
+  margin-left: 10px;
 }
+.scorePage-buttons-container{
+  display: flex;
+  justify-content: center;
+  
 
+}
 .scorePage-buttons button {
   padding: 10px 20px;
   font-size: 16px;
@@ -49,5 +55,26 @@ h1 {
 }
 
 .scorePage-buttons button:hover {
+  background: #0056b3;
+}
+
+.scorePage-buttons-answer  {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-left: 10px;
+}
+.scorePage-buttons-answer button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: white;
+  background: #c5d81a;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.scorePage-buttons-answer button:hover {
   background: #0056b3;
 }

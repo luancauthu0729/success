@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.post('/add/:category', checkToken, async (req, res) => {
   try {
-    const { question, options, correctanswer } = req.body;
+    const { question, options, correctanswer,explanation } = req.body;
     if (!req.user || req.user.role !== 'teacher') {
       return res.status(403).json({ message: 'Unauthorized' });
     }
@@ -14,6 +14,7 @@ router.post('/add/:category', checkToken, async (req, res) => {
       question,
       options,
       correctanswer,
+      explanation,
       category: req.params.category,
       instituteCode: req.user.code,
       createdBy: req.user.userId,
@@ -30,10 +31,13 @@ router.post('/add/:category', checkToken, async (req, res) => {
 
 router.get('/my-questions/:category', checkToken, async (req, res) => {
   try {
+    console.log("codene",req.user.code );
+    console.log(req.params.category);
     const questions = await Question.find({
-      instituteCode: req.user.code,
+      instituteCode: { $in: req.user.code },  // Sử dụng toán tử $in để tìm các giá trị trong mảng
       category: req.params.category,
     });
+    console.log(questions);
     res.json(questions);
   } catch (err) {
     res.status(500).json({ message: err.message });

@@ -69,3 +69,15 @@
   color: #3949ab;
   text-decoration: underline;
 }
+.kick-btn {
+  padding: 5px 10px;
+  background-color: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.kick-btn:hover {
+  background-color: darkred;
+}

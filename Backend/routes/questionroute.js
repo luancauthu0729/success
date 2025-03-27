@@ -1,5 +1,6 @@
 const express = require('express');
 const Question = require('../Db/models/QuizSchema');
+const checktoken = require('../middleware/check-token');
 
 const router = express.Router();
 
@@ -46,7 +47,7 @@ router.delete('/creator/:id', async (req, res) => {
   }
 });
 
-router.post('/submit', async (req, res) => {
+router.post('/submit',checktoken, async (req, res) => {
   try {
     const { username, answers, category } = req.body;
 
@@ -58,8 +59,8 @@ router.post('/submit', async (req, res) => {
         score++;
       }
     }
-
-    res.json({ username, score, category });
+    console.log(req.user)
+    res.json({ username, score, category ,studentId:req.user.userId });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to calculate score' });

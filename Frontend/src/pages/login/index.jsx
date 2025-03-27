@@ -26,8 +26,12 @@ const Login = ({ logged }) => {
       localStorage.setItem('role', response.data.role);
       localStorage.setItem('id', response.data.userId);
       const instituteCode = response.data.code;
-      if (instituteCode) {
-        const res = await axios.get(`/institute/${instituteCode}`);
+      if (instituteCode.length != 0) {
+        const res = await axios.get('/institute', {
+          params: {
+            instituteCodes: instituteCode // Truyền mảng vào query string
+          }
+        });
         localStorage.setItem('code', instituteCode);
         localStorage.setItem('institute', res.data);
       } else {

@@ -19,10 +19,16 @@ const Home = () => {
         </p>
 
         <div className="signup-box">
-          <button className="signup-btn" onClick={signupbtn}>
+          { localStorage.getItem('token')?  <button className="signup-btn" onClick={() => {
+                navigate('/category');
+              }}>
+            Vào Ngay Bộ đề Miễn phí
+          </button>:  
+          <>
+            <button className="signup-btn" onClick={signupbtn}>
             Sign Up for free
           </button>
-          <div className="teacher-btn">
+            <div className="teacher-btn">
             <span
               onClick={() => {
                 navigate('/teacherlogin');
@@ -31,6 +37,11 @@ const Home = () => {
               I'm a teacher
             </span>
           </div>
+          </>
+        
+          }
+        
+        
         </div>
       </div>
 

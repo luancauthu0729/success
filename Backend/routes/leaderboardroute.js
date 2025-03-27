@@ -5,8 +5,21 @@ const router = express();
 
 router.post('/', async (req, res) => {
   try {
-    const response = await Leaderboard.create(req.body);
-    return res.json({ message: 'Score saved successfully' });
+    const { category, score } = req.body;
+      const existingScore = await Leaderboard.findOne( {category });
+    if (existingScore) {
+      // Nếu category đã tồn tại, cập nhật score
+   await Leaderboard.findOneAndUpdate(
+        { category }, // Tìm theo category
+        { score ,createdAt:new Date()},
+      );
+    return   res.status(200).json({ message: 'Leader updated successfully' });
+    } else {
+      // Nếu category chưa tồn tại, tạo mới
+      await Leaderboard.create(req.body);
+     return res.status(200).json({ message: ' Leader  added successfully' });
+    }
+ 
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to save score' });

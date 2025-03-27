@@ -1,44 +1,52 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from '../../utils/axios';
 import './category.css';
 
 const Category = () => {
+  const [categories, setCategories] = useState([]);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  const fetchCategories = async () => {
+    try {
+      // Fetch categories with Authorization header
+      const response = await axios.get('/categories/default', {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+
+      // Set the categories data
+      console.log(response.data);
+      setCategories(response.data);
+    } catch (err) {
+      // Error handling if the fetch fails
+      setError('Failed to fetch categories');
+      console.error('Error fetching data:', err);
+    }
+  };
+
+  useEffect(() => {
+    // Fetch categories and scores when the component mounts
+    fetchCategories();
+  }, []);
 
   return (
     <div className="category">
       <div className="outline">
-        <h2 className="category-h2">Select a Category</h2>
+        <h2 className="category-h2">Chọn Môn Học</h2>
+        {error && <p className="error-message">{error}</p>} {/* Show error if fetch fails */}
         <div className="cards">
-          <div
-            className="card biologycard"
-            onClick={() => navigate('/quiz/Biology')}
-          >
-            <span>BIOLOGY</span>
-          </div>
-          <div
-            className="card mathscard"
-            onClick={() => navigate('/quiz/Mathematics')}
-          >
-            <span>MATHEMATICS</span>
-          </div>
-          <div
-            className="card physicscard"
-            onClick={() => navigate('/quiz/Physics')}
-          >
-            <span>PHYSICS</span>
-          </div>
-          <div
-            className="card chemistrycard"
-            onClick={() => navigate('/quiz/Chemistry')}
-          >
-            <span>CHEMISTRY</span>
-          </div>
-          <div
-            className="card gkcard"
-            onClick={() => navigate('/quiz/GeneralKnowledge')}
-          >
-            <span>G. K</span>
-          </div>
+          {categories.map((category) => (
+            <div
+              key={category._id}  // Use unique ID to avoid key duplication
+              className={`card ${category.category.toLowerCase()}card`}
+              onClick={() => navigate(`/quiz/${category.category}`)}
+            >
+              <span>{category.category}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

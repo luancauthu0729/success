@@ -70,14 +70,27 @@ const Quiz = () => {
   const handleFinish = async () => {
     try {
       const username = localStorage.getItem('username');
+      const token = localStorage.getItem('token');
+      console.log(token)
       const response = await axios.post(
         'http://localhost:8000/questions/submit',
         {
           username,
           answers,
           category: id,
-        }
+        }, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
       );
+     await axios.post('http://localhost:8000/score/add', {
+        name: username,
+        score:response.data.score,
+        maxscore: currentQuestion + 1,
+        category:response.data.category,
+        studentId:response.data.studentId,
+            });
       navigate('/results', {
         state: {
           score: response.data.score,
@@ -91,7 +104,11 @@ const Quiz = () => {
   };
 
   if (!questions.length) {
-    return <p>Loading questions...</p>;
+    return (
+      <div className="loading-container">
+        <p className="loading-message">Giáo viên đang cập nhật Bộ Đề này...</p>
+      </div>
+    );
   }
 
   return (
@@ -110,7 +127,7 @@ const Quiz = () => {
                 <button
                   key={index}
                   onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''}`}
+                  className={`option-button ${isSelected ? 'selected' : ''} option-button${index+1}`}
                 >
                   {option}
                 </button>

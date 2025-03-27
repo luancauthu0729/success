@@ -26,6 +26,22 @@ const StudentList = () => {
     fetchStudents();
   }, []);
 
+  // Hàm xử lý kick student
+  const kickStudent = async (studentId) => {
+    try {
+      await axios.delete(`/list/students/${studentId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      
+      // Cập nhật lại danh sách học sinh sau khi kick
+      setStudents(students.filter(student => student._id !== studentId));
+    } catch (err) {
+      setError('Failed to kick student');
+    }
+  };
+
   return (
     <div className="student-list-container">
       <div className="student-list-main">
@@ -37,19 +53,18 @@ const StudentList = () => {
           <table className="student-table">
             <thead>
               <tr>
-                <th>Sl. No.</th>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Attended Quizzes</th>
                 <th>Scores</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
               {students.map((student, i) => (
                 <tr key={student._id}>
-                  <td>{i + 1}</td>
-                  <td>
-                    {student.fname} {student.lname}
-                  </td>
+                  <td>{student._id}</td>
+                  <td>{student.fname} {student.lname}</td>
                   <td>
                     {scores.some(s => s.studentId === student._id)
                       ? scores.map(s =>
@@ -71,6 +86,11 @@ const StudentList = () => {
                     ) : (
                       <>-</>
                     )}
+                  </td>
+                  <td>
+                    <button className="kick-btn" onClick={() => kickStudent(student._id)}>
+                      Đuổi Học
+                    </button>
                   </td>
                 </tr>
               ))}

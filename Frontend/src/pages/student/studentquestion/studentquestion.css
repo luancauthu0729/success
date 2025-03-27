@@ -1,21 +1,31 @@
 .student-question {
-  padding-top: 80px;
+  padding-top: 10px;
+  height: 90vh;
+  width: 100%;
+  background-image: url('/bg_image.jpg');
+  /* background-size: cover;
+  background-position: center; */
+  /* margin-bottom: 10vh; */
+  overflow: hidden;
 }
 
 .student-question-container {
-  max-width: 800px;
+ height: 100%;
   margin: 0 auto;
   padding: 20px;
   text-align: center;
-  background: #f9f9f9;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  /* background: #f9f9f9; */
+
+  /* border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+  overflow: hidden;
 }
 
 .student-question-container h2 {
   font-size: 28px;
-  margin-bottom: 20px;
-  color: #333;
+  margin-bottom: 50px;
+  /* color: #333; */
+  color: #fff;
 }
 
 .question-section {
@@ -24,25 +34,45 @@
 
 .question-section p {
   font-size: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 50px;
+  color: #fff;
 }
 
 .options-section {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 30px;
 }
 
 .option-button {
-  padding: 10px 20px;
-  font-size: 16px;
+  padding: 20px 30px;
+  font-size: 18px;
   border: 1px solid #ddd;
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
 }
+.option-button1 {
+ 
+  background: #2d71ab;
 
+}
+.option-button2{
+ 
+  background: #319da5;
+
+}
+.option-button3 {
+ 
+  background: #efa63b;
+
+}
+.option-button4 {
+ 
+  background: #d4536d;
+
+}
 .option-button:hover {
   background-color: #f0f8ff;
 }
@@ -63,19 +93,51 @@
 .nav-button {
   padding: 10px 20px;
   font-size: 16px;
+  font-weight: 600;
   border: none;
   border-radius: 8px;
   background-color: #007bff;
-  color: white;
+  color: rgb(12, 11, 11);
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .nav-button:disabled {
-  background-color: #ccc;
+  background-color: #fffbfb;
   cursor: not-allowed;
 }
 
 .nav-button:hover:not(:disabled) {
   background-color: #0056b3;
+}
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Chiếm toàn bộ chiều cao của trang */
+  background-color: #f0f0f0; /* Màu nền nhẹ */
+  font-family: 'Arial', sans-serif;
+  width: 100%; /* Đảm bảo container chiếm toàn bộ chiều rộng */
+  overflow: hidden; /* Đảm bảo không có cuộn bên trong */
+}
+
+/* Căn giữa và làm đẹp cho thông báo */
+.loading-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333; /* Màu chữ tối */
+  text-align: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bóng nhẹ xung quanh */
+}
+.finish-button{
+  background-color: #6F459B;
+  font-weight: 600;
+
+}
+.finish-button:hover{
+  background-color: #8D66AF !important;
+
 }

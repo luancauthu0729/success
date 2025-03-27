@@ -23,6 +23,13 @@ const StudentDashboard = () => {
       setError('Failed to fetch categories');
     }
   };
+  const handleCopy = () => {
+    navigator.clipboard.writeText(localStorage.getItem('id')).then(() => {
+      alert('Đã sao chép vào clipboard!'); // Thông báo khi sao chép thành công
+    }).catch(err => {
+      alert('Không thể sao chép: ', err); // Thông báo nếu có lỗi
+    });
+  };
   useEffect(() => {
     fetchCategories();
   }, []);
@@ -58,6 +65,14 @@ const StudentDashboard = () => {
               View Full Leaderboard
             </Link>
           </section>
+          <section className="dashboard-card leaderboard">
+            <h2>🏆 Student ID</h2>
+            <h4>{ localStorage.getItem('id')}</h4>
+            <p>Dùng Mã này gửi cho giáo viên để được thêm vào lớp</p>
+            <button className="view-more" onClick={handleCopy}>
+      Nhấn để Copy
+    </button>
+          </section>
         </div>
 
         <div className="my-quizzes">
@@ -72,9 +87,12 @@ const StudentDashboard = () => {
                 );
 
                 return studentScore ? (
-                  <li key={quiz._id} className="canclickbtn">
+                  <li key={quiz._id} className="canclickbtn"   onClick={() => {
+                    navigate('/studentquestion/' + quiz.category);
+                  }}>
                     {quiz.category} ✅ - {studentScore.score}/
                     {studentScore.maxscore}
+                    
                   </li>
                 ) : (
                   <li

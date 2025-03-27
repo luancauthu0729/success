@@ -6,7 +6,7 @@ const ScoreSchema = Schema({
   score: { type: String, required: true },
   maxscore: { type: String, required: true },
   category: { type: String },
-  instituteCode: { type: String },
+  instituteCode: { type: String,default:'1' },
 });
 const Score = model('studentscore', ScoreSchema);
 
