@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
-const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model
-const dbURI = `${process.env.DB_URL}`;  // Replace with your MongoDB URI
+const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model // Replace with your MongoDB URI
 
 // Define the questions
 const questions = [
@@ -27,7 +26,7 @@ const questions = [
 ];
 
 // Connect to MongoDB and insert the questions
-mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect( `${process.env.DB_URL}`)
   .then(async () => {
     console.log('Connected to MongoDB');
 
