@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../utils/axios';
 import { Link, useNavigate } from 'react-router-dom';
-import './teacherdashboard.css';
+import './teacherDashboard.css';
 
 const TeacherDashboard = () => {
   const [students, setStudents] = useState([]);
