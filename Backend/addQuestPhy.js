@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model
-const dbURI = process.env.DB_URL;  // Replace with your MongoDB URI
+const dbURI = `${process.env.DB_URL}`;  // Replace with your MongoDB URI
 
 // Define the physics questions
 const questions = [

@@ -4,7 +4,7 @@ const Institute =require('./Db/models/InstituteSchema')
 // Define the schema
 
 // Connect to MongoDB (replace with your connection string)
-const dbURI = 'mongodb://localhost:27017/Quiz-Application';  // Replace with your MongoDB URI
+const dbURI = `${process.env.DB_URL}`;  // Replace with your MongoDB URI
 mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(async () => {
     console.log('Connected to MongoDB');

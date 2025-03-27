@@ -10,7 +10,7 @@ const categorySchema = Schema({
 const Category = model('Category', categorySchema);
 
 // Connect to MongoDB (replace with your connection string)
-const dbURI =process.env.DB_URL;  // Replace with your MongoDB URI
+const dbURI =`${process.env.DB_URL}`;  // Replace with your MongoDB URI
 mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(async () => {
     console.log('Connected to MongoDB');
