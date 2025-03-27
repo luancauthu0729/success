@@ -27,7 +27,7 @@ const StudentScore = () => {
   };
   const goAnswer = () => {
     scorepost();
-    navigate('/studentanswer');
+    navigate(`/studentanswer/${category}`);
   };
   return (
     <div className="scorePage-body">
