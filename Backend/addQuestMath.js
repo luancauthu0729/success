@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model
-const dbURI = 'mongodb://localhost:27017/Quiz-Application';  // Replace with your MongoDB URI
+const dbURI = process.env.DB_URL;  // Replace with your MongoDB URI
 
 // Define the questions
 const questions = [
