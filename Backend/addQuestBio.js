@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model // Replace with your MongoDB URI
-
+require('dotenv').config();
 // Define the questions
 const questions = [
   { question: 'Tế bào nào được gọi là "nhà máy năng lượng" của cơ thể?', options: ['Nhân', 'Ty thể', 'Ribosome', 'Lưới nội chất'], correctanswer: 'Ty thể', category: 'BIOLOGY' },

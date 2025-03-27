@@ -6,7 +6,7 @@ const categorySchema = Schema({
   category: { type: String, required: true },
   instituteCode: { type: String, required: true },
 });
-
+require('dotenv').config();
 const Category = model('Category', categorySchema);
 
 // Connect to MongoDB (replace with your connection string)

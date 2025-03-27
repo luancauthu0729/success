@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const { Schema, model } = require('mongoose');
 const Institute =require('./Db/models/InstituteSchema')
 // Define the schema
-
+require('dotenv').config();
 // Connect to MongoDB (replace with your connection string)  // Replace with your MongoDB URI
 mongoose.connect( `${process.env.DB_URL}`)
   .then(async () => {

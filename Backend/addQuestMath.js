@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model // Replace with your MongoDB URI
-
+require('dotenv').config();
 // Define the questions
 const questions = [
   { question: 'Tổng của 2 và 3 là bao nhiêu?', options: ['4', '5', '6', '7'], correctanswer: '5', category: 'MATHEMATICS' },

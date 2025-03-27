@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Question = require('./Db/models/QuizSchema'); // Adjust the path to your model
 // Replace with your MongoDB URI
-
+require('dotenv').config();
 // Define the physics questions
 const questions = [
   { question: 'Lực hấp dẫn giữa hai vật tỉ lệ thuận với điều gì?', options: ['Khoảng cách giữa chúng', 'Khối lượng của chúng', 'Năng lượng của chúng', 'Vận tốc của chúng'], correctanswer: 'Khối lượng của chúng', category: 'PHYSICS' },
