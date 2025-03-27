@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import  {  useState } from 'react';
+// import { useNavigate } from 'react-router-dom';
+import axios from '../../utils/axios';
 import './leaderboard.css';
 
 const Leaderboard = () => {
   const [leaderboard, setLeaderboard] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('');
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const lbcategoryselect = async (cat) => {
     setLoading(true);
     setSelectedCategory(cat);
     try {
       const response = await axios.get(
-        `http://localhost:8000/leaderboard/${cat.toUpperCase()}`
+        `/leaderboard/${cat.toUpperCase()}`
       );
       setLeaderboard(response.data);
     } catch (error) {

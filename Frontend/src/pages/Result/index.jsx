@@ -1,7 +1,7 @@
 import './result.css';
-import axios from 'axios';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Leaderboard from '../Leaderboard';
+import axios from '../../utils/axios';
+import {  useLocation, useNavigate } from 'react-router-dom';
+// import Leaderboard from '../Leaderboard';
 
 const Result = () => {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ const Result = () => {
   const { score, category, count } = location.state || {};
   const username = localStorage.getItem('username');
   const scorepost = () => {
-    axios.post('http://localhost:8000/leaderboard', {
+    axios.post('/leaderboard', {
       username,
       score,
       category,

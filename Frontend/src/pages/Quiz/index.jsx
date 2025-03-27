@@ -1,7 +1,7 @@
 import './quiz.css';
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import axios from 'axios';
+import axios from '../../utils/axios';
 
 const Quiz = () => {
   const { id } = useParams();
@@ -23,7 +23,7 @@ const Quiz = () => {
     const fetchQuestions = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:8000/questions/bycategory/${id}`
+          `/questions/bycategory/${id}`
         );
         setQuestions(shuffleArray(response.data));
       } catch (error) {
@@ -73,7 +73,7 @@ const Quiz = () => {
       const token = localStorage.getItem('token');
       console.log(token)
       const response = await axios.post(
-        'http://localhost:8000/questions/submit',
+        '/questions/submit',
         {
           username,
           answers,
@@ -84,7 +84,7 @@ const Quiz = () => {
           },
         },
       );
-     await axios.post('http://localhost:8000/score/add', {
+     await axios.post('/score/add', {
         name: username,
         score:response.data.score,
         maxscore: currentQuestion + 1,
