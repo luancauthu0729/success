@@ -24,10 +24,9 @@ const StudentAnswer = () => {
     const fetchQuestions = async () => {
       try {
         const token = localStorage.getItem('token');
-        const instituteCode = localStorage.getItem('code');
 
-        if (!token || !instituteCode) {
-          console.error('Token or instituteCode is missing');
+        if (!token) {
+          console.error('Token  is missing');
           return;
         }
 
@@ -118,34 +117,47 @@ const StudentAnswer = () => {
       <div className="student-answer-container">
         <h2>{category} Đáp Án</h2>
         <div className="answer-section">
-          <p>
-            <strong>Câu {currentQuestion + 1}:</strong>{' '}
-            {questions[currentQuestion].question}
-          </p>
+          {/* <p> */}
+       
+            {/* {questions[currentQuestion].question} */}
+
+          {/* </p> */}
+          <p>Câu {currentQuestion + 1}:</p>{' '}
+          <div className="answer-section-question">
+          {/* <h4>Giải thích:</h4> */}
+       
+          <MathJax>
+          <div style={{ maxHeight: '20vh', overflowY: 'auto' }} className="scrollable-container">
+   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].question.replace(/\n/g, '<br/>') }} />
+         </div>
+
+       
+          </MathJax>
+        </div>
       {/* Hiển thị câu hỏi */}
       {/* <h3>{questions[currentQuestion].question}</h3> */}
 
-      {/* <div className="options-section">
+       <div className="options-section">
         {questions[currentQuestion].options.map((option, index) => {
-          const isSelected = selectedOptions[currentQuestion] === option;
           return (
             <button
               key={index}
-              onClick={() => handleAnswer(option)}
-              className={`option-button ${isSelected ? 'selected' : ''} option-button${index + 1}`}
+              // onClick={() => handleAnswer(option)}
+              className={`option-button  option-button${index + 1}`}
+              
             >
               {option}
             </button>
           );
         })}
-      </div> */}
+      </div> 
 
       {/* Hiển thị giải thích chi tiết nếu có lựa chọn */}
       
         <div className="explanation">
           {/* <h4>Giải thích:</h4> */}
           <MathJax>
-          <div style={{ maxHeight: '50vh', overflowY: 'auto' }}>
+          <div style={{ maxHeight: '50vh', overflowY: 'auto' }} className='scrollable-container'>
    <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].explanation.replace(/\n/g, '<br/>') }} />
 </div>
 

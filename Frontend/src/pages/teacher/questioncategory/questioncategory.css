@@ -26,6 +26,7 @@
   border: 1px solid #ddd;
   border-radius: 5px;
   font-size: 16px;
+
 }
 
 .add-category button {
@@ -112,4 +113,9 @@
 .category-list button:hover {
   background-color: #d32f2f;
   transform: scale(1.05);
+}
+.add-category-input{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }

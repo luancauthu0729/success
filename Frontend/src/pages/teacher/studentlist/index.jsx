@@ -55,6 +55,7 @@ const StudentList = () => {
               <tr>
                 <th>ID</th>
                 <th>Name</th>
+                <th>School</th>
                 <th>Attended Quizzes</th>
                 <th>Scores</th>
                 <th>Action</th>
@@ -65,6 +66,7 @@ const StudentList = () => {
                 <tr key={student._id}>
                   <td>{student._id}</td>
                   <td>{student.fname} {student.lname}</td>
+                  <td>{student.school}</td>
                   <td>
                     {scores.some(s => s.studentId === student._id)
                       ? scores.map(s =>

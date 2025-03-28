@@ -2,6 +2,7 @@ import './studentquestion.css';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
+import { MathJax } from 'better-react-mathjax';
 
 const StudentQuestion = () => {
   const { category } = useParams();
@@ -24,12 +25,12 @@ const StudentQuestion = () => {
     const fetchQuestions = async () => {
       try {
         const token = localStorage.getItem('token');
-        const instituteCode = localStorage.getItem('code');
-
-        if (!token || !instituteCode) {
-          console.error('Token or instituteCode is missing');
+        // const instituteCode = localStorage.getItem('code');
+    if (!token) {
+          console.error('Token is missing');
           return;
         }
+    
 
         const response = await axios.get(
           `/teacherquestions/my-questions/${category}`,
@@ -98,6 +99,7 @@ const StudentQuestion = () => {
           score: response.data.score,
           category: category,
           count: currentQuestion + 1,
+          totalScore:response.data.totalScore
         },
       });
     } catch (error) {
@@ -118,23 +120,36 @@ const StudentQuestion = () => {
       <div className="student-question-container">
         <h2>{category} Questions</h2>
         <div className="question-section">
-          <p>
-            <strong>Question {currentQuestion + 1}:</strong>{' '}
-            {questions[currentQuestion].question}
-          </p>
+ 
+         
+              <p>Câu {currentQuestion + 1}:</p>{' '}
+               <div className="question-section-question">
+               {/* <h4>Giải thích:</h4> */}
+            
+               <MathJax>
+               <div style={{ maxHeight: '20vh', overflowY: 'auto' }} className="scrollable-container">
+        <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].question.replace(/\n/g, '<br/>') }} />
+              </div>
+     
+            
+               </MathJax>
+             </div>
+       
+     
           <div className="options-section">
-            {questions[currentQuestion].options.map((option, index) => {
-              const isSelected = selectedOptions[currentQuestion] === option;
-              return (
-                <button
-                  key={index}
-                  onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''} option-button${index+1}`}
-                >
-                  {option}
-                </button>
-              );
-            })}
+          {questions[currentQuestion].options.map((option, index) => {
+  const isSelected = selectedOptions[currentQuestion] === option;
+  const isDimmed = selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
+  return (
+    <button
+      key={index}
+      onClick={() => handleAnswer(option)}
+      className={`option-button ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''} option-button${index + 1}`}
+    >
+      {option}
+    </button>
+  );
+})}
           </div>
         </div>
         <div className="navigation-section">

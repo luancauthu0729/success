@@ -14,6 +14,7 @@ const Signup = () => {
     confirmpassword: '',
     instituteCode: '',
     isGuest: false,
+    school:''
   });
 
   const navigate = useNavigate();
@@ -94,6 +95,14 @@ const Signup = () => {
             name="confirmpassword"
             placeholder="Confirm Password"
             value={formData.confirmpassword}
+            onChange={handleChange}
+            required
+          />
+              <input
+            type="text"
+            name="school"
+            placeholder="School"
+            value={formData.school}
             onChange={handleChange}
             required
           />

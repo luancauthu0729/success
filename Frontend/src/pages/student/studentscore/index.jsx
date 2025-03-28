@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 const StudentScore = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { score, category, count } = location.state || {};
+  const { score, category, count,totalScore } = location.state || {};
   const username = localStorage.getItem('username');
   const studentId = localStorage.getItem('id');
   const instituteCode = localStorage.getItem('code');
@@ -41,7 +41,10 @@ const StudentScore = () => {
             <strong>Username:</strong> {username}
           </p>
           <p>
-            <strong>Score:</strong> {score}/{count}
+            <strong>Score:</strong> {score}/{totalScore}
+          </p>
+          <p>
+            <strong>Total Question:</strong> {count}
           </p>
         </div>
         <div className="scorePage-buttons-container">

@@ -14,6 +14,7 @@ module.exports.signupstudent = async (req, res) => {
       password,
       confirmpassword,
       // instituteCode,
+      school,
       isGuest,
     } = req.body;
     const user = await studentSignUp.findOne({ email: email });
@@ -34,6 +35,7 @@ module.exports.signupstudent = async (req, res) => {
       lname,
       email,
       role: isGuest ? 'guest' : 'student',
+      school,
       // instituteCode,
       password: hashedPassword,
     });

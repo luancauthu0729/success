@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 const CategoryManagement = () => {
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
+  const [scoreCategory, setScoreCategory] = useState('');
   const [error, setError] = useState(null);
 
   const fetchCategories = async () => {
@@ -30,7 +31,10 @@ const CategoryManagement = () => {
       setError('Category name cannot be empty');
       return;
     }
-
+    if (!scoreCategory.trim()) {
+      setError('Score cannot be empty');
+      return;
+    }
     try {
       const response = await axios.post(
         '/categories/add',
@@ -74,12 +78,21 @@ const CategoryManagement = () => {
       <h1 className="category-title">📚 Manage Categories</h1>
 
       <div className="add-category">
+        <div className='add-category-input'>
         <input
           type="text"
           placeholder="Enter category name"
           value={newCategory}
           onChange={e => setNewCategory(e.target.value)}
         />
+          <input
+          type="number"
+          placeholder="Enter total score"
+          value={scoreCategory}
+          onChange={e => setScoreCategory(e.target.value)}
+        />
+        </div>
+      
         <button onClick={handleAddCategory}>Add Category</button>
       </div>
 

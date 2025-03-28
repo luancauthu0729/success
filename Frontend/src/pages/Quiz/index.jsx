@@ -115,7 +115,7 @@ const Quiz = () => {
     <div className="quiz">
       <div className="quiz-container">
         <h2>{id} Quiz</h2>
-        <div className="question-section">
+        <div className="quiz-question-section">
           <p>
             <strong>Question {currentQuestion + 1}:</strong>{' '}
             {questions[currentQuestion].question}
@@ -123,11 +123,12 @@ const Quiz = () => {
           <div className="options-section">
             {questions[currentQuestion].options.map((option, index) => {
               const isSelected = selectedOptions[currentQuestion] === option;
+              const isDimmed = selectedOptions[currentQuestion] && !isSelected;
               return (
                 <button
                   key={index}
                   onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''} option-button${index+1}`}
+                  className={`option-button ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''} option-button${index+1}`}
                 >
                   {option}
                 </button>

@@ -27,13 +27,14 @@
   color: #f0e8e8;
 }
 
-.question-section {
+.quiz-question-section {
   margin-bottom: 30px;
 }
 
-.question-section p {
+.quiz-question-section p {
   font-size: 20px;
   margin-bottom: 50px;
+  color: #f0e8e8;
 }
 
 .options-section {
@@ -72,15 +73,18 @@
 
 }
 
-.option-button:hover {
+.quiz-question-section .option-button:hover {
   background-color: #f0f8ff;
 }
 
-.option-button.selected {
-  background-color: #007bff;
-  color: white;
-  border-color: #0056b3;
+.quiz-question-section .option-button.selected {
+  /* /* /* background-color: #ff6f61; */
+  color: white; 
+  border-color: #e03e31;  
+  transform: scale(1.1); /* Tăng kích thước một chút để tạo hiệu ứng nổi */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Tạo bóng đổ để làm nổi bật */
 }
+
 
 .navigation-section {
   display: flex;
