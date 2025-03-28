@@ -8,7 +8,7 @@ const signUpSchema = Schema({
   password: { type: String, require: true },
   instituteCode: [{ type: String, require: true,default:[] }] ,
   role:{ type: String, require: true,default:"student" },
-  school:{type: String, require:true,default:"Trường Đời"} ,
+  school:{type: String, require:true, default:"Trường Đời"} ,
 
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);

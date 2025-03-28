@@ -134,47 +134,40 @@ const QuestionManagement = () => {
   const handleCSVUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-  
     Papa.parse(file, {
       complete: (result) => {
-        const csvData = result.data;
-        // console.log(csvData)
-        // Kiểm tra nếu dữ liệu CSV trống
-        const rowsWithoutHeader = csvData.slice(1);
-        if (csvData.length === 0) {
-          setError("The CSV file is empty.");
-          return;
-        }
-  
-        // Kiểm tra xem mỗi hàng có đầy đủ dữ liệu hay không
-        // const invalidRows = csvData.filter(row => 
-        //   !row[0] || !row[1] || !row[2] || !row[3] || !row[4] || !row[5] || !row[6]
-        // );
-  
-        // if (invalidRows.length > 0) {
-        //   setError("Some rows in the CSV file are missing required fields.");
-        //   return;
-        // }
-  
-        // Nếu không có lỗi, tiến hành xử lý dữ liệu
-        const questionsFromCSV = rowsWithoutHeader.map((row) => {
-          return {
-            question: row[0], // Câu hỏi trong cột 1
-            options: [row[1], row[2], row[3], row[4]], // Các lựa chọn trong cột 2-5
-            correctanswer: row[5], // Câu trả lời đúng trong cột 6
-            explanation: row[6] // Lời giải thích trong cột 7
+        const data = result.data.map((row) => {
+          // Chuyển đổi các trường theo yêu cầu
+          const formattedRow = {
+            question: row["Question"],
+            options: [
+              row["Option 1"],
+              row["Option 2"],
+              row["Option 3"],
+              row["Option 4"],
+            ],
+            correctanswer: row["Correct Answer"],
+            explanation: row["Explanation"]
           };
-        }).filter(item => item.question && item.question.trim() !== "");;
-       console.log(questionsFromCSV);
-        // Gửi các câu hỏi vào backend hoặc thêm chúng vào state frontend
-        questionsFromCSV.forEach(async (question) => {
+
+          // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
+          const cleanRow = {};
+          Object.keys(formattedRow).forEach(key => {
+            const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
+            cleanRow[cleanKey] = formattedRow[key];
+          });
+
+          return cleanRow;
+        })
+
+        data.forEach(async (question) => {
           try {
             await axios.post(
               '/teacherquestions/add/' + category,
               {
                 category,
                 question: question.question,
-                options: question.options,
+                options:question.options,
                 correctanswer: question.correctanswer,
                 explanation: question.explanation,
               },
@@ -190,8 +183,13 @@ const QuestionManagement = () => {
           }
         });
       },
-      header: false,
-      encoding: 'UTF-8' // Assumes no headers in CSV, set to `true` if you have headers
+      header: true, // Giả sử CSV có dòng tiêu đề
+      skipEmptyLines: true,
+      encoding:'UTF-8', // Bỏ qua các dòng trống trong CSV
+      error: (err) => {
+        setError('Error parsing CSV file');
+        console.error(err);
+      }
     });
   };
   
