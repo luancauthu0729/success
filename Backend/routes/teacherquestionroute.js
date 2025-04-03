@@ -3,6 +3,8 @@ const Question = require('../Db/models/TeacherQuizSchema');
 const Student = require('../Db/models/StudentSignUpSchema');
 const Categorys = require('../Db/models/CategorySchema');
 const checkToken = require('../middleware/check-token');
+const classes = require('../Db/models/ClassSchema');
+
 const router = express.Router();
 
 router.post('/add/:category', checkToken, async (req, res) => {
@@ -33,14 +35,45 @@ router.post('/add/:category', checkToken, async (req, res) => {
 
 router.get('/my-questions/:category', checkToken, async (req, res) => {
   try {
-    console.log("codene",req.user.code );
-    // console.log(req.params.category);
-    const code = req.user.role == 'teacher'?req.user.code:(await Student.findById(req.user.userId)).instituteCode
-    // const StudentData = Student.findById(req.user.code)
+    console.log("User Code:", req.user.code);
+
+    // Lấy role và ID của user
+    const userId = req.user.userId;
+    const userRole = req.user.role;
+
+    // Nếu là giáo viên, lấy `code` từ token, nếu là học sinh thì lấy từ DB
+    const code = userRole === 'teacher' 
+      ? req.user.code 
+      : (await Student.findById(userId)).instituteCode;
+
+    // Tìm thông tin category
+    const category = await Categorys.findOne({ 
+      category: req.params.category, 
+      instituteCode: { $in: code }
+    });
+
+    if (!category) {
+      return res.status(404).json({ message: "Category không tồn tại hoặc bạn không có quyền truy cập." });
+    }
+
+    // Tìm lớp chứa category đó
+    const classData = await classes.findOne({ _id: category.classId });
+
+    if (!classData) {
+      return res.status(404).json({ message: "Không tìm thấy lớp học liên quan đến category này." });
+    }
+
+    // Nếu user là học sinh, kiểm tra xem có trong lớp không
+    if (userRole === 'student' && !classData.studentIds.includes(userId)) {
+      return res.status(403).json({ message: "Bạn không thuộc lớp học chứa category này." });
+    }
+
+    // Truy vấn danh sách câu hỏi
     const questions = await Question.find({
-      instituteCode: { $in: code },  // Sử dụng toán tử $in để tìm các giá trị trong mảng
+      instituteCode: { $in: code },
       category: req.params.category,
     });
+
     console.log(questions);
     res.json(questions);
   } catch (err) {
@@ -138,5 +171,6 @@ router.delete('/deleteall/:category', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
 
 module.exports = router;

@@ -9,7 +9,8 @@ const signUpSchema = Schema({
   instituteCode: [{ type: String, require: true,default:[] }] ,
   role:{ type: String, require: true,default:"student" },
   school:{type: String, require:true, default:"Trường Đời"} ,
-
+  myReferralCode:{type: String, require:true, default:""} ,
+  referralCode:{type: String, require:true, default:""} ,
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);
 

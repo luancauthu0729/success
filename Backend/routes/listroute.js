@@ -1,6 +1,7 @@
 const express = require('express');
 const UserSignUp = require('../Db/models/StudentSignUpSchema');
 const checktoken = require('../middleware/check-token');
+const classes = require('../Db/models/ClassSchema');
 const router = express.Router();
 
 router.get('/students', checktoken, async (req, res) => {
@@ -13,7 +14,9 @@ router.get('/students', checktoken, async (req, res) => {
 });
 router.post('/students', checktoken, async (req, res) => {
   try {
-    const studentId = req.body.studentId; // Lấy studentId từ body của request
+    const studentId = req.body.studentId;
+    const classId = req.body.classId; // Lấy studentId từ body của request
+     // Lấy studentId từ body của request
     const code = req.user.code; // Lấy code từ req.user.code
 
     // Tìm sinh viên theo studentId
@@ -36,7 +39,11 @@ router.post('/students', checktoken, async (req, res) => {
       { $push: { instituteCode: code } }, // Thêm code vào mảng instituteCode
       { new: true } // Trả về tài liệu đã được cập nhật
     );
-
+    const updatedStudentClass = await classes.findByIdAndUpdate(
+      classId, // Tìm sinh viên theo ID
+      { $push: { studentIds: studentId } }, // Thêm code vào mảng instituteCode
+      { new: true } // Trả về tài liệu đã được cập nhật
+    );
     // Trả về kết quả sau khi cập nhật
     res.status(201).json(updatedStudent);
 
@@ -47,24 +54,36 @@ router.post('/students', checktoken, async (req, res) => {
 
 router.delete('/students/:studentId', checktoken, async (req, res) => {
   try {
-    const studentId = req.params.studentId; // Chỉnh sửa lại để lấy studentId từ params
+    const studentId = req.params.studentId;
     const userCode = req.user.code;
 
-    // Cập nhật mảng instituteCode, xóa phần tử có giá trị là userCode
-    const response = await UserSignUp.findByIdAndUpdate(
-      studentId, 
-      { $pull: { instituteCode: userCode } },  // $pull để xóa phần tử trong mảng
-      { new: true }  // Để trả về tài liệu đã cập nhật
+    // Xóa userCode khỏi instituteCode trong UserSignUp
+    const userUpdate = await UserSignUp.findByIdAndUpdate(
+      studentId,
+      { $pull: { instituteCode: userCode } },
+      { new: true }
     );
 
-    if (!response) {
+    if (!userUpdate) {
       return res.status(404).json({ message: 'Student not found' });
     }
 
-    res.status(200).json(response); // Trả về tài liệu đã được cập nhật
+    // Xóa studentId khỏi studentIds trong Class
+    const classUpdate = await classes.findOneAndUpdate(
+      { studentIds: studentId },  // Tìm lớp có chứa studentId
+      { $pull: { studentIds: studentId } }, // Xóa studentId khỏi mảng
+      { new: true }
+    );
+
+    if (!classUpdate) {
+      return res.status(404).json({ message: 'Class not found or student not in class' });
+    }
+
+    res.status(200).json({ message: 'Student removed successfully', userUpdate, classUpdate });
   } catch (e) {
-    res.status(500).json({ message: e.message }); // Cập nhật thông báo lỗi
+    res.status(500).json({ message: e.message });
   }
 });
+
 
 module.exports = router;
