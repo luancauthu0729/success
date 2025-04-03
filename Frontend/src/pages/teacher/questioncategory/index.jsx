@@ -7,7 +7,14 @@ const CategoryManagement = () => {
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
   const [scoreCategory, setScoreCategory] = useState('');
+  const [classes, setClasses] = useState([]); // Danh sách lớp học
+  const [selectedClass, setSelectedClass] = useState(''); // Lớp được chọn
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetchCategories();
+    fetchClasses();
+  }, []);
 
   const fetchCategories = async () => {
     try {
@@ -22,9 +29,18 @@ const CategoryManagement = () => {
     }
   };
 
-  useEffect(() => {
-    fetchCategories();
-  }, []);
+  const fetchClasses = async () => {
+    try {
+      const response = await axios.get('/class/all', {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      setClasses(response.data);
+    } catch (err) {
+      setError('Failed to fetch classes');
+    }
+  };
 
   const handleAddCategory = async () => {
     if (!newCategory.trim()) {
@@ -35,10 +51,14 @@ const CategoryManagement = () => {
       setError('Score cannot be empty');
       return;
     }
+    if (!selectedClass) {
+      setError('Please select a class');
+      return;
+    }
     try {
-      const response = await axios.post(
+      await axios.post(
         '/categories/add',
-        { category: newCategory },
+        { category: newCategory, score: scoreCategory, classId: selectedClass },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -48,6 +68,8 @@ const CategoryManagement = () => {
 
       fetchCategories();
       setNewCategory('');
+      setScoreCategory('');
+      setSelectedClass('');
       setError(null);
     } catch (err) {
       setError('Failed to add category');
@@ -78,21 +100,29 @@ const CategoryManagement = () => {
       <h1 className="category-title">📚 Manage Categories</h1>
 
       <div className="add-category">
-        <div className='add-category-input'>
-        <input
-          type="text"
-          placeholder="Enter category name"
-          value={newCategory}
-          onChange={e => setNewCategory(e.target.value)}
-        />
+        <div className="add-category-input">
           <input
-          type="number"
-          placeholder="Enter total score"
-          value={scoreCategory}
-          onChange={e => setScoreCategory(e.target.value)}
-        />
+            type="text"
+            placeholder="Enter category name"
+            value={newCategory}
+            onChange={e => setNewCategory(e.target.value)}
+          />
+          <input
+            type="number"
+            placeholder="Enter total score"
+            value={scoreCategory}
+            onChange={e => setScoreCategory(e.target.value)}
+          />
+          <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
+            <option value="">Select Class</option>
+            {classes.map(cls => (
+              <option key={cls._id} value={cls._id}>
+                {cls.className}
+              </option>
+            ))}
+          </select>
         </div>
-      
+
         <button onClick={handleAddCategory}>Add Category</button>
       </div>
 
@@ -107,11 +137,9 @@ const CategoryManagement = () => {
                   to={`/teacherquestion/${category.category}`}
                   className="category-link"
                 >
-                  {category.category}
+                  {category.category}    | { classes.find(classs => classs._id === category.classId)?.className || "None"}
                 </Link>
-                <button onClick={() => handleDeleteCategory(category)}>
-                  ❌ Delete
-                </button>
+                <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button>
               </li>
             ))}
           </ul>

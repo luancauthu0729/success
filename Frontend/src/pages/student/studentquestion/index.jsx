@@ -3,14 +3,15 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
+import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
 
 const StudentQuestion = () => {
   const { category } = useParams();
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
-
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState([]);
+  const [loading, setLoading] = useState(true); // Thêm trạng thái loading
   const navigate = useNavigate();
 
   const shuffleArray = array => {
@@ -25,12 +26,10 @@ const StudentQuestion = () => {
     const fetchQuestions = async () => {
       try {
         const token = localStorage.getItem('token');
-        // const instituteCode = localStorage.getItem('code');
-    if (!token) {
+        if (!token) {
           console.error('Token is missing');
           return;
         }
-    
 
         const response = await axios.get(
           `/teacherquestions/my-questions/${category}`,
@@ -40,11 +39,12 @@ const StudentQuestion = () => {
         );
 
         setQuestions(shuffleArray(response.data));
+        setTimeout(()=>{
+          setLoading(false);
+        },1000)
       } catch (error) {
-        console.error(
-          'Failed to fetch questions:',
-          error.response?.data || error
-        );
+        console.error('Failed to fetch questions:', error.response?.data || error);
+        setLoading(false); // Đặt trạng thái loading thành false nếu có lỗi
       }
     };
 
@@ -99,13 +99,18 @@ const StudentQuestion = () => {
           score: response.data.score,
           category: category,
           count: currentQuestion + 1,
-          totalScore:response.data.totalScore
+          totalScore: response.data.totalScore,
         },
       });
     } catch (error) {
       console.error('Failed to submit answers:', error);
     }
   };
+
+  // Hiển thị màn hình loading khi dữ liệu chưa được tải
+  if (loading) {
+    return <Loading />; // Component Loading mà bạn có thể thiết kế riêng hoặc sử dụng thư viện
+  }
   if (!questions.length) {
     return (
       <div className="loading-container">
@@ -113,43 +118,48 @@ const StudentQuestion = () => {
       </div>
     );
   }
-  
-
   return (
     <div className="student-question">
       <div className="student-question-container">
         <h2>{category} Questions</h2>
         <div className="question-section">
- 
-         
-              <p>Câu {currentQuestion + 1}:</p>{' '}
-               <div className="question-section-question">
-               {/* <h4>Giải thích:</h4> */}
-            
-               <MathJax>
-               <div style={{ maxHeight: '20vh', overflowY: 'auto' }} className="scrollable-container">
-        <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].question.replace(/\n/g, '<br/>') }} />
+          <p>Câu {currentQuestion + 1}:</p>{' '}
+          <div className="question-section-question">
+            <MathJax>
+              <div
+                style={{ maxHeight: '20vh', overflowY: 'auto' }}
+                className="scrollable-container"
+              >
+                <div
+                  className="Explanation-content"
+                  dangerouslySetInnerHTML={{
+                    __html: questions[currentQuestion].question.replace(
+                      /\n/g,
+                      '<br/>'
+                    ),
+                  }}
+                />
               </div>
-     
-            
-               </MathJax>
-             </div>
-       
-     
+            </MathJax>
+          </div>
+
           <div className="options-section">
-          {questions[currentQuestion].options.map((option, index) => {
-  const isSelected = selectedOptions[currentQuestion] === option;
-  const isDimmed = selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
-  return (
-    <button
-      key={index}
-      onClick={() => handleAnswer(option)}
-      className={`option-button ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''} option-button${index + 1}`}
-    >
-      {option}
-    </button>
-  );
-})}
+            {questions[currentQuestion].options.map((option, index) => {
+              const isSelected = selectedOptions[currentQuestion] === option;
+              const isDimmed =
+                selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
+              return (
+                <button
+                  key={index}
+                  onClick={() => handleAnswer(option)}
+                  className={`option-button ${isSelected ? 'selected' : ''} ${
+                    isDimmed ? 'dimmed' : ''
+                  } option-button${index + 1}`}
+                >
+                  {option}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="navigation-section">

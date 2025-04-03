@@ -28,7 +28,13 @@
   font-size: 16px;
 
 }
+.add-category select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
 
+}
 .add-category button {
   background-color: #5e35b1;
   color: white;

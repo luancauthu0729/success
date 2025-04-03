@@ -13,6 +13,7 @@ const TeacherSignup = () => {
     confirmpassword: '',
     instituteName: '',
     instituteCode: '',
+    referralCode:''
   });
 
   const navigate = useNavigate();
@@ -91,6 +92,14 @@ const TeacherSignup = () => {
           name="confirmpassword"
           placeholder="Confirm Password"
           value={formData.confirmpassword}
+          onChange={handleChange}
+          required
+        />
+         <input
+          type="text"
+          name="referralCode"
+          placeholder="referral Code"
+          value={formData.referralCode}
           onChange={handleChange}
           required
         />

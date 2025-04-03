@@ -23,6 +23,7 @@ import StudentQuestion from './pages/student/studentquestion';
 import StudentScore from './pages/student/studentscore';
 import StudentAnswer from './pages/student/studentanswer';
 import { MathJaxContext } from 'better-react-mathjax';
+import ClassManagement from './pages/teacher/questionclass';
 const App = () => {
   const [count, setcount] = useState(0);
   const onclick = () => {
@@ -88,7 +89,8 @@ const App = () => {
           <Route path="/studentdashboard" element={<StudentDashboard />} />
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
           <Route path="/studentlist" element={<StudentList />} />
-          <Route path="/teachercategory" element={<CategoryManagement />} />
+          <Route path="/teachercategory" element={<CategoryManagement />} />\
+          <Route path="/teacherclass" element={<ClassManagement />} />
           <Route
             path="/studentquestion/:category"
             element={<StudentQuestion />}

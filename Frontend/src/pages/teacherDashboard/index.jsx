@@ -8,6 +8,14 @@ const TeacherDashboard = () => {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
   const [studentId, setStudentId] = useState('');
+  const [classes, setClasses] = useState([]); // Danh sách lớp học
+  const [selectedClass, setSelectedClass] = useState(''); // Lớp học được chọn
+
+  useEffect(() => {
+    fetchStudents();
+    fetchClasses();
+  }, []);
+
   const fetchStudents = async () => {
     try {
       const response = await axios.get('/list/students', {
@@ -20,29 +28,46 @@ const TeacherDashboard = () => {
       setError('Failed to fetch student data');
     }
   };
-  const handleAddStudent = async () => {
-    try {
-      if (!studentId) {
-        alert('Vui lòng nhập studentId');
-        return;
-      }
 
-      // Gửi yêu cầu API để thêm học sinh (cập nhật endpoint API theo yêu cầu của bạn)
-      const response = await axios.post('/list/students', { studentId }, {
+  const fetchClasses = async () => {
+    try {
+      const response = await axios.get('/class/all', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
+      setClasses(response.data);
+    } catch (err) {
+      setError('Failed to fetch class data');
+    }
+  };
+
+  const handleAddStudent = async () => {
+    if (!studentId) {
+      alert('Vui lòng nhập Student ID');
+      return;
+    }
+    if (!selectedClass) {
+      alert('Vui lòng chọn lớp học');
+      return;
+    }
+    try {
+      const response = await axios.post(
+        '/list/students',
+        { studentId, classId: selectedClass },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        }
+      );
       alert('Thêm học sinh thành công!');
-      console.log(response.data);  // In kết quả trả về từ API
+      console.log(response.data);
     } catch (error) {
       console.error('Lỗi khi thêm học sinh:', error);
       alert('Có lỗi xảy ra khi thêm học sinh');
     }
   };
-  useEffect(() => {
-    fetchStudents();
-  }, []);
 
   return (
     <div className="teacher-dashboard-container">
@@ -73,51 +98,89 @@ const TeacherDashboard = () => {
                     </li>
                   ))}
                 </ul>
-                <p
-                  onClick={() => {
-                    navigate('/studentlist');
-                  }}
-                  className="view-more-btn"
-                >
+                <p onClick={() => navigate('/studentlist')} className="view-more-btn">
                   View All Students
                 </p>
-              
+
                 <div className="form-container">
-  <div className="input-group">
-    <label htmlFor="studentId" className="input-label">Student ID:</label>
-    <input
-      type="text"
-      id="studentId"
-      value={studentId}
-      onChange={(e) => setStudentId(e.target.value)}  // Cập nhật giá trị khi thay đổi
-      className="input-field"
-    />
-  </div>
+                  <div className="input-group">
+                    <label htmlFor="studentId" className="input-label">
+                      Student ID:
+                    </label>
+                    <input
+                      type="text"
+                      id="studentId"
+                      value={studentId}
+                      onChange={(e) => setStudentId(e.target.value)}
+                      className="input-field"
+                    />
+                  </div>
 
-  <button onClick={handleAddStudent} className="submit-btn">Thêm học sinh</button>
-</div>
+                  <div className="input-group">
+                    <label htmlFor="classSelect" className="input-label">
+                      Chọn Lớp Học:
+                    </label>
+                    <select
+                      id="classSelect"
+                      value={selectedClass}
+                      onChange={(e) => setSelectedClass(e.target.value)}
+                      className="input-field"
+                    >
+                      <option value="">-- Chọn lớp học --</option>
+                      {classes.map((cls) => (
+                        <option key={cls._id} value={cls._id}>
+                          {cls.className}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
+                  <button onClick={handleAddStudent} className="submit-btn">
+                    Thêm học sinh
+                  </button>
+                </div>
               </>
-            ) : (<>
-            <p>No students found for your institute.</p>
-                          <div className="form-container">
-  <div className="input-group">
-    <label htmlFor="studentId" className="input-label">Student ID:</label>
-    <input
-      type="text"
-      id="studentId"
-      value={studentId}
-      onChange={(e) => setStudentId(e.target.value)}  // Cập nhật giá trị khi thay đổi
-      className="input-field"
-    />
-  </div>
+            ) : (
+              <>
+                <p>No students found for your institute.</p>
+                <div className="form-container">
+                  <div className="input-group">
+                    <label htmlFor="studentId" className="input-label">
+                      Student ID:
+                    </label>
+                    <input
+                      type="text"
+                      id="studentId"
+                      value={studentId}
+                      onChange={(e) => setStudentId(e.target.value)}
+                      className="input-field"
+                    />
+                  </div>
 
-  <button onClick={handleAddStudent} className="submit-btn">Thêm học sinh</button>
-</div>
+                  <div className="input-group">
+                    <label htmlFor="classSelect" className="input-label">
+                      Chọn Lớp Học:
+                    </label>
+                    <select
+                      id="classSelect"
+                      value={selectedClass}
+                      onChange={(e) => setSelectedClass(e.target.value)}
+                      className="input-field"
+                    >
+                      <option value="">-- Chọn lớp học --</option>
+                      {classes.map((cls) => (
+                        <option key={cls._id} value={cls._id}>
+                          {cls.className}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-            </>
-             
-              
+                  <button onClick={handleAddStudent} className="submit-btn">
+                    Thêm học sinh
+                  </button>
+                </div>
+              </>
             )}
           </section>
 
@@ -125,16 +188,13 @@ const TeacherDashboard = () => {
             <h2>📚 Manage Your Quizzes</h2>
             <p>Review and edit the quizzes you’ve created for students</p>
             <p>Classify quizzes into different categories</p>
-            <p
-              onClick={() => {
-                navigate('/teachercategory');
-              }}
-              className="view-more-btn"
-            >
-              View All Quizzes
+            <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
+              Xem Môn
+            </p>
+            <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
+              Xem Lớp
             </p>
           </section>
-          
         </div>
       </div>
     </div>
