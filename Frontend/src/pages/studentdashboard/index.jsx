@@ -23,8 +23,8 @@ const StudentDashboard = () => {
       setError('Failed to fetch categories');
     }
   };
-  const handleCopy = () => {
-    navigator.clipboard.writeText(localStorage.getItem('id')).then(() => {
+  const handleCopy = (text) => {
+    navigator.clipboard.writeText(text).then(() => {
       alert('Đã sao chép vào clipboard!'); // Thông báo khi sao chép thành công
     }).catch(err => {
       alert('Không thể sao chép: ', err); // Thông báo nếu có lỗi
@@ -66,10 +66,18 @@ const StudentDashboard = () => {
             </Link>
           </section>
           <section className="dashboard-card leaderboard">
-            <h2>🏆 Student ID</h2>
+            <h2>🎓  Student ID</h2>
             <h4>{ localStorage.getItem('id')}</h4>
             <p>Dùng Mã này gửi cho giáo viên để được thêm vào lớp</p>
-            <button className="view-more" onClick={handleCopy}>
+            <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('id'))}}>
+      Nhấn để Copy
+    </button>
+          </section>
+          <section className="dashboard-card leaderboard">
+            <h2>🎁 Refferral Code</h2>
+            <h4>{ localStorage.getItem('myReferralCode')}</h4>
+            <p>Dùng mã này để giới thiệu bạn bè</p>
+            <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
       Nhấn để Copy
     </button>
           </section>

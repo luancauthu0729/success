@@ -124,6 +124,7 @@ module.exports.studentLogin = async (req, res) => {
       name: user.fname,
       code: user.instituteCode,
       role: user.role,
+      myReferralCode:user.myReferralCode
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -160,6 +161,7 @@ module.exports.teacherLogin = async (req, res) => {
       name: user.fname,
       code: user.instituteCode,
       role: 'teacher',
+      myReferralCode:user.myReferralCode
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

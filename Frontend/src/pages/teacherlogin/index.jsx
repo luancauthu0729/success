@@ -22,6 +22,7 @@ const TeacherLogin = ({ logged }) => {
       const response = await axios.post('/user/login-teacher', formData);
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('teacherName', response.data.name);
+      localStorage.setItem('myReferralCode', response.data.myReferralCode);
       const dataInsu = [response.data.code];
 
       // Sử dụng `params` để truyền mảng dưới dạng query string

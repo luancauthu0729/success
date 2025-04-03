@@ -25,6 +25,7 @@ const Login = ({ logged }) => {
       localStorage.setItem('username', response.data.name);
       localStorage.setItem('role', response.data.role);
       localStorage.setItem('id', response.data.userId);
+      localStorage.setItem('myReferralCode', response.data.myReferralCode);
       const instituteCode = response.data.code;
       if (instituteCode.length != 0) {
         const res = await axios.get('/institute', {

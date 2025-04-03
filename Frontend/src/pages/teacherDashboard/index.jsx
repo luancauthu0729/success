@@ -28,7 +28,13 @@ const TeacherDashboard = () => {
       setError('Failed to fetch student data');
     }
   };
-
+  const handleCopy = (text) => {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Đã sao chép vào clipboard!'); // Thông báo khi sao chép thành công
+    }).catch(err => {
+      alert('Không thể sao chép: ', err); // Thông báo nếu có lỗi
+    });
+  };
   const fetchClasses = async () => {
     try {
       const response = await axios.get('/class/all', {
@@ -194,6 +200,14 @@ const TeacherDashboard = () => {
             <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
               Xem Lớp
             </p>
+          </section>
+          <section className="dashboard-card leaderboard">
+            <h2>🎁 Refferral Code</h2>
+            <h4>{ localStorage.getItem('myReferralCode')}</h4>
+            <p>Dùng mã này để giới thiệu bạn bè</p>
+            <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
+      Nhấn để Copy
+    </button>
           </section>
         </div>
       </div>
