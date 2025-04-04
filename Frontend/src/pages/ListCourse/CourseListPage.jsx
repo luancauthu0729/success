@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import './CourseListPage.css'; // Import CSS file
+import { useNavigate } from 'react-router-dom';
 
 const CourseListPage = () => {
+  const navigate = useNavigate();
   // Mảng các khóa học giả lập, thêm trường 'price' (giá khóa học)
   const courses = [
     { id: 1, name: 'Lập trình React', category: 'Lập trình', teacher: 'Nguyễn Văn A', students: 120, date: '2024-01-10', price: 500000 },
@@ -127,7 +129,9 @@ const CourseListPage = () => {
       <div className="course-list">
         {filteredCourses.length > 0 ? (
           filteredCourses.map(course => (
-            <div key={course.id} className="course-card">
+            <div key={course.id} className="course-card" onClick={()=>{
+              navigate('/detailcourse')
+            }}>
               <h3 className="course-name">{course.name}</h3>
               <p className="course-category">{course.category}</p>
               <p className="course-teacher"><strong>Giáo viên:</strong> {course.teacher}</p>

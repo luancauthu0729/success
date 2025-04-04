@@ -26,6 +26,7 @@ import { MathJaxContext } from 'better-react-mathjax';
 import ClassManagement from './pages/teacher/questionclass';
 import CourseListPage from './pages/ListCourse/CourseListPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import CourseDetail from './pages/DetailCourse/CourseDetail';
 const App = () => {
   const [count, setcount] = useState(0);
   const onclick = () => {
@@ -51,6 +52,13 @@ const App = () => {
               Bảng Vàng
             </Link>
             {checkToken() ? (
+              <Link className="nav-link"  to={'/listcourse'}>
+                Bộ Đề
+              </Link>
+            ) : ( 
+          
+            <></>)}
+            {checkToken() ? (
               localStorage.getItem('role') == 'teacher' ? (
                 <Link className="nav-link" to={'/teacherdashboard'}>
                   Tường Nhà
@@ -72,6 +80,7 @@ const App = () => {
                 Đăng Nhập
               </Link>
             )}
+
           </div>
          <NavDropdown title="Menu" id="nav-dropdown"className='nav-mobile'>
         <NavDropdown.Item eventKey="4.1">  <Link className="nav-link" to={'/'}>
@@ -80,7 +89,13 @@ const App = () => {
         <NavDropdown.Item eventKey="4.2"> <Link className="nav-link" to={'/leaderboard'}>
               Bảng Vàng
             </Link></NavDropdown.Item>
-
+            {checkToken() ? (
+              <Link className="nav-link"  to={'/listcourse'}>
+                Khóa Học
+              </Link>
+            ) : ( 
+          
+            <></>)}
             {checkToken() ? (
               localStorage.getItem('role') == 'teacher' ? (
                 <NavDropdown.Item eventKey="4.3"> 
@@ -142,6 +157,10 @@ const App = () => {
           <Route
             path="/listcourse"
             element={<CourseListPage />}
+          />
+            <Route
+            path="/detailcourse"
+            element={<CourseDetail />}
           />
           <Route
             path="/studentquestion/:category"
