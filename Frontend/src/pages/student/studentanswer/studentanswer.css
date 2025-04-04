@@ -263,3 +263,9 @@
 .scrollable-container::-webkit-scrollbar-thumb:hover {
   background: #555; /* Màu của thanh cuộn khi hover */
 }
+@media (max-width: 600px) {
+  .student-answer-container .options-section{
+    display: grid;
+   grid-template-columns: repeat(1, 1fr);
+  }
+}
