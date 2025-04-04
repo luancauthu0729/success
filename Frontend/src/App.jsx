@@ -90,22 +90,23 @@ const App = () => {
               Bảng Vàng
             </Link></NavDropdown.Item>
             {checkToken() ? (
-              <Link className="nav-link"  to={'/listcourse'}>
-                Khóa Học
-              </Link>
+                <NavDropdown.Item eventKey="4.3">  <Link className="nav-link"  to={'/listcourse'}>
+                Bộ Đề
+              </Link></NavDropdown.Item>
+            
             ) : ( 
           
             <></>)}
             {checkToken() ? (
               localStorage.getItem('role') == 'teacher' ? (
-                <NavDropdown.Item eventKey="4.3"> 
+                <NavDropdown.Item eventKey="4.4"> 
                 <Link className="nav-link" to={'/teacherdashboard'}>
                 Tường Nhà
               </Link>
               </NavDropdown.Item>
                
               ) : (
-                <NavDropdown.Item eventKey="4.3"> 
+                <NavDropdown.Item eventKey="4.5"> 
                   <Link className="nav-link" to={'/studentdashboard'}>
                   Tường Nhà
                 </Link>
