@@ -44,7 +44,42 @@ const StudentDashboard = () => {
           <h3>{localStorage.getItem('institute')}</h3>
           <p>Track your progress, take quizzes, and climb the leaderboard!</p>
         </div>
+        <div className="my-quizzes my-quizzes-moblie">
+          <h2>📚 My Quizzes</h2>
+          {categories.length > 0 ? (
+            <ul>
+              {categories.map(quiz => {
+                const studentScore = scores.find(
+                  s =>
+                    s.category === quiz.category &&
+                    s.studentId === localStorage.getItem('id')
+                );
 
+                return studentScore ? (
+                  <li key={quiz._id} className="canclickbtn"   onClick={() => {
+                    navigate('/studentquestion/' + quiz.category);
+                  }}>
+                    {quiz.category} ✅ - {studentScore.score}/
+                    {studentScore.maxscore}
+                    
+                  </li>
+                ) : (
+                  <li
+                    className="cannotclickbtn"
+                    key={quiz._id}
+                    onClick={() => {
+                      navigate('/studentquestion/' + quiz.category);
+                    }}
+                  >
+                    {quiz.category}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>No quizzes available from your institute.</p>
+          )}
+        </div>
         <div className="dashboard-flex">
           <section className="dashboard-card quizzes">
             <h2>🔥 Available Common Quizzes</h2>
@@ -74,12 +109,23 @@ const StudentDashboard = () => {
     </button>
           </section>
           <section className="dashboard-card leaderboard">
-            <h2>🎁 Refferral Code</h2>
+            <h2>🎁 Mã Giới Thiệu</h2>
             <h4>{ localStorage.getItem('myReferralCode')}</h4>
             <p>Dùng mã này để giới thiệu bạn bè</p>
             <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
       Nhấn để Copy
     </button>
+    <button 
+  className="view-more" 
+  onClick={() => {
+    const referralCode = localStorage.getItem('myReferralCode');
+    const currentDomain = window.location.origin;
+    const fullLink = `${currentDomain}/signup?referralCode=${referralCode}`;
+    handleCopy(fullLink);  // Giả sử handleCopy là hàm sao chép vào clipboard
+  }}
+>
+  Nhấn để Copy Link
+</button>
           </section>
         </div>
 

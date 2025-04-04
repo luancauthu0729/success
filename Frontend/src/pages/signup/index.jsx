@@ -1,11 +1,15 @@
 import './signup.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from '../../utils/axios';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const Signup = () => {
+  const location = useLocation(); // Lấy thông tin location từ React Router
+  const queryParams = new URLSearchParams(location.search); // Lấy query params từ URL
+  const referralCodeFromURL = queryParams.get('referralCode'); // Lấy giá trị referralCode từ URL
+
   const [formData, setFormData] = useState({
     fname: '',
     lname: '',
@@ -14,11 +18,20 @@ const Signup = () => {
     confirmpassword: '',
     instituteCode: '',
     isGuest: false,
-    school:'',
-    referralCode:''
+    school: '',
+    referralCode: referralCodeFromURL || '', // Set giá trị referralCode từ query param (nếu có)
   });
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (referralCodeFromURL) {
+      setFormData(prevState => ({
+        ...prevState,
+        referralCode: referralCodeFromURL,
+      }));
+    }
+  }, [referralCodeFromURL]);
 
   const handleChange = e => {
     const { name, value, type, checked } = e.target;
@@ -99,7 +112,7 @@ const Signup = () => {
             onChange={handleChange}
             required
           />
-              <input
+          <input
             type="text"
             name="school"
             placeholder="School"
@@ -107,7 +120,7 @@ const Signup = () => {
             onChange={handleChange}
             required
           />
-           <input
+          <input
             type="text"
             name="referralCode"
             placeholder="Referral Code"

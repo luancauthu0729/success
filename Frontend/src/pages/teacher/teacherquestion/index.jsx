@@ -4,6 +4,7 @@ import axios from '../../../utils/axios';
 import { useParams } from 'react-router-dom';
 import Papa from 'papaparse'; 
 import { MathJax } from 'better-react-mathjax';
+import * as XLSX from 'xlsx';
 const QuestionManagement = () => {
   const questionInputRef = useRef(null);
   const { category } = useParams();
@@ -131,80 +132,118 @@ const QuestionManagement = () => {
       setError('Failed to delete question');
     }
   };
-  const handleCSVUpload = (e) => {
+  const handleXLSUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    Papa.parse(file, {
-      complete: (result) => {
-        const data = result.data.map((row) => {
-          // Chuyển đổi các trường theo yêu cầu
-          const formattedRow = {
-            question: row["Question"],
-            options: [
-              row["Option 1"],
-              row["Option 2"],
-              row["Option 3"],
-              row["Option 4"],
-            ],
-            correctanswer: row["Correct Answer"],
-            explanation: row["Explanation"]
-          };
-
-          // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
-          const cleanRow = {};
-          Object.keys(formattedRow).forEach(key => {
-            const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
-            cleanRow[cleanKey] = formattedRow[key];
-          });
-
-          return cleanRow;
-        })
-
-        data.forEach(async (question) => {
-          try {
-            await axios.post(
-              '/teacherquestions/add/' + category,
-              {
-                category,
-                question: question.question,
-                options:question.options,
-                correctanswer: question.correctanswer,
-                explanation: question.explanation,
-              },
-              {
-                headers: {
-                  Authorization: `Bearer ${localStorage.getItem('token')}`,
-                },
-              }
-            );
-            fetchQuestions(); // Refresh the list after adding the question
-          } catch (err) {
-            console.error('Failed to save question from CSV', err);
-          }
+  
+    // Đọc file Excel
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const binaryStr = event.target.result;
+      const workbook = XLSX.read(binaryStr, { type: 'binary' ,codepage: 65001 });
+  
+      // Lấy sheet đầu tiên trong workbook
+      const sheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[sheetName];
+  
+      // Chuyển sheet thành dữ liệu JSON
+      const data = XLSX.utils.sheet_to_json(sheet, { header: 1 }); // header: 1 nghĩa là không có dòng tiêu đề
+  
+      // Lọc và xử lý dữ liệu
+      const formattedData = data.slice(1).map((row) => {
+        const formattedRow = {
+          question: row[0],  // Cột Question
+          options: [
+            row[1],  // Option 1
+            row[2],  // Option 2
+            row[3],  // Option 3
+            row[4],  // Option 4
+          ],
+          correctanswer: row[5], // Correct Answer
+          explanation: row[6]  // Explanation
+        };
+  
+        // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
+        const cleanRow = {};
+        Object.keys(formattedRow).forEach(key => {
+          const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
+          cleanRow[cleanKey] = formattedRow[key];
         });
-      },
-      header: true, // Giả sử CSV có dòng tiêu đề
-      skipEmptyLines: true,
-      encoding:'UTF-8', // Bỏ qua các dòng trống trong CSV
-      error: (err) => {
-        setError('Error parsing CSV file');
-        console.error(err);
-      }
-    });
+  
+        return cleanRow;
+      });
+  
+      formattedData.forEach(async (question) => {
+        try {
+          await axios.post(
+            '/teacherquestions/add/' + category,
+            {
+              category,
+              question: question.question,
+              options: question.options,
+              correctanswer: question.correctanswer,
+              explanation: question.explanation,
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+              },
+            }
+          );
+          fetchQuestions(); // Refresh the list after adding the question
+        } catch (err) {
+          console.error('Failed to save question from Excel', err);
+        }
+      });
+    };
+  
+    // Đọc file dưới dạng nhị phân
+    reader.readAsBinaryString(file);
   };
+  const exportToXLS = () => {
+    // Dữ liệu câu hỏi
+    const data = questions.map(question => ({
+      Question: question.question,
+      "Option 1": question.options[0],
+      "Option 2": question.options[1],
+      "Option 3": question.options[2],
+      "Option 4": question.options[3],
+      "Correct Answer": question.correctanswer,
+      Explanation: question.explanation || "", // Đảm bảo có giải thích
+    }));
+  
+    // Tạo worksheet từ dữ liệu
+    const ws = XLSX.utils.json_to_sheet(data);
+  
+    // Tạo workbook từ worksheet
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Questions');
+  
+    // Xuất workbook thành file Excel (.xlsx)
+    XLSX.writeFile(wb, `questions_${category}.xlsx`);
+  };
+  
+  
   
   return (
     <div className="question-container">
       <h1 className="question-title">📝 Manage Questions </h1>
       <h2 className="question-category">{category}</h2>
-      <div>
-        <input
-          type="file"
-          accept=".csv"
-          onChange={handleCSVUpload}
-          className="csv-upload"
-        />
-      </div>
+      <div class="upload-container">
+  <input
+    type="file"
+    accept=".csv"
+    onChange={handleXLSUpload}
+    className="csv-upload"
+  />
+</div>
+
+<div class="export-container">
+  <button onClick={exportToXLS} className="export-button">
+    Xuất Dữ Liệu
+  </button>
+</div>
+
       <div className="add-question">
         <textarea
           ref={questionInputRef}

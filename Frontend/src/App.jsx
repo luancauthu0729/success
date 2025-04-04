@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 import { Routes, Route, Link } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-
+import NavDropdown from 'react-bootstrap/NavDropdown';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
 import Category from './pages/Category';
@@ -24,6 +24,8 @@ import StudentScore from './pages/student/studentscore';
 import StudentAnswer from './pages/student/studentanswer';
 import { MathJaxContext } from 'better-react-mathjax';
 import ClassManagement from './pages/teacher/questionclass';
+import CourseListPage from './pages/ListCourse/CourseListPage';
+import 'bootstrap/dist/css/bootstrap.min.css';
 const App = () => {
   const [count, setcount] = useState(0);
   const onclick = () => {
@@ -71,6 +73,52 @@ const App = () => {
               </Link>
             )}
           </div>
+         <NavDropdown title="Menu" id="nav-dropdown"className='nav-mobile'>
+        <NavDropdown.Item eventKey="4.1">  <Link className="nav-link" to={'/'}>
+              Giới Thiệu
+            </Link></NavDropdown.Item>
+        <NavDropdown.Item eventKey="4.2"> <Link className="nav-link" to={'/leaderboard'}>
+              Bảng Vàng
+            </Link></NavDropdown.Item>
+
+            {checkToken() ? (
+              localStorage.getItem('role') == 'teacher' ? (
+                <NavDropdown.Item eventKey="4.3"> 
+                <Link className="nav-link" to={'/teacherdashboard'}>
+                Tường Nhà
+              </Link>
+              </NavDropdown.Item>
+               
+              ) : (
+                <NavDropdown.Item eventKey="4.3"> 
+                  <Link className="nav-link" to={'/studentdashboard'}>
+                  Tường Nhà
+                </Link>
+              </NavDropdown.Item>
+             
+              )
+            ) : (
+              <></>
+            )}
+      
+        {/* <NavDropdown.Divider /> */}
+        {checkToken() ? (
+           <NavDropdown.Item eventKey="4.4">
+              <Link className="nav-link-btn" onClick={onclick} to={'/'}>
+                Đăng xuất
+              </Link>
+           </NavDropdown.Item>
+            
+            ) : (
+              <NavDropdown.Item eventKey="4.4">
+               <Link className="nav-link-btn" to={'/login'}>
+                Đăng Nhập
+              </Link>
+           </NavDropdown.Item>
+           
+            )}
+       
+      </NavDropdown>
         </div>
       </nav>
       <Routes>
@@ -92,6 +140,10 @@ const App = () => {
           <Route path="/teachercategory" element={<CategoryManagement />} />\
           <Route path="/teacherclass" element={<ClassManagement />} />
           <Route
+            path="/listcourse"
+            element={<CourseListPage />}
+          />
+          <Route
             path="/studentquestion/:category"
             element={<StudentQuestion />}
           />
@@ -101,6 +153,7 @@ const App = () => {
             path="/teacherquestion/:category"
             element={<QuestionManagement />}
           />
+        
         </Route>
 
         <Route path="/leaderboard" element={<Leaderboard />} />

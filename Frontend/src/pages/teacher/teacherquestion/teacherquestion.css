@@ -119,3 +119,61 @@
 .textareaAnswer{
   height: 200px !important;
 }
+@media (max-width: 600px) {
+.options-input input{
+  padding: 8px 0px;
+  width: 100%;
+}
+
+}
+/* Container chung cho upload */
+.upload-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Style cho input file */
+.csv-upload {
+  font-size: 16px;
+  padding: 10px 15px;
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.csv-upload:hover {
+  background-color: #e2e6ea;
+  border-color: #0056b3;
+}
+
+/* Container chung cho nút export */
+.export-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Style cho button Export */
+.export-button {
+  font-size: 16px;
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.export-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.export-button:active {
+  background-color: #004085;
+  transform: translateY(0);
+}

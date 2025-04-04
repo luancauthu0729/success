@@ -11,11 +11,9 @@ const Home = () => {
     <div className="home">
       <div className="home-body">
         <img className="idea-img" src="idea.png" alt="" />
-        <h1>Welcome to Quizly</h1>
+        <h1>Welcome to  Quizly</h1>
         <p>
-          Discover the ultimate quiz experience! Challenge your knowledge across
-          a wide range of topics and see how high you can score. Quizly is your
-          gateway to fun, learning, and a bit of friendly competition!
+        Khám phá trải nghiệm bài kiểm tra tuyệt vời, nơi bạn có thể thử thách kiến thức của mình trên nhiều chủ đề thú vị. Cùng tham gia và xem bạn có thể đạt được bao nhiêu điểm. Quizly là nơi học tập vui vẻ, bổ ích, và một chút cạnh tranh thân thiện dành cho bạn!
         </p>
 
         <div className="signup-box">
@@ -26,7 +24,7 @@ const Home = () => {
           </button>:  
           <>
             <button className="signup-btn" onClick={signupbtn}>
-            Sign Up for free
+            Đăng ký miễn phí
           </button>
             <div className="teacher-btn">
             <span
@@ -34,7 +32,7 @@ const Home = () => {
                 navigate('/teacherlogin');
               }}
             >
-              I'm a teacher
+              Tôi là Giáo Viên
             </span>
           </div>
           </>
@@ -163,52 +161,51 @@ const Home = () => {
       <div className="aboutus-area">
         <div className="about-us">
           <div className="aboutus-left">
-            <h2>About Us</h2>
+            <h2>Về Chúng Tôi</h2>
             <p>
-              Quizly is dedicated to providing a fun and engaging platform where
-              users can enhance their knowledge in various subjects. Whether
-              you're a student, a teacher, or someone who loves challenges,
-              Quizly offers quizzes and tests across multiple categories to
-              cater to all.
-            </p>
-            <p>
-              Join us today and become part of our growing community of quiz
-              enthusiasts!
-            </p>
+  Quizly cam kết mang đến một nền tảng học tập vui nhộn và hấp dẫn, giúp người dùng nâng cao kiến thức trong nhiều lĩnh vực khác nhau. Dù bạn là học sinh, giáo viên, hay đơn giản là người yêu thích thử thách, Quizly cung cấp các bài kiểm tra và câu đố thuộc nhiều chủ đề, phù hợp với mọi đối tượng.
+</p>
+<p>
+  Hãy tham gia cùng chúng tôi ngay hôm nay và trở thành một phần của cộng đồng yêu thích quiz đang phát triển!
+</p>
+
           </div>
           <img src="aboutus.gif" alt="" />
         </div>
       </div>
 
       <div className="how-it-works">
-        <h2>How It Works</h2>
+        <h2>Cách Tham Gia</h2>
         <div className="howitwork-desp">
           <img src="howitworks.gif" alt="" />
           <ol>
-            <li>Sign up to create an account.</li>
-            <li>Browse through various categories to find your quiz.</li>
-            <li>Test your knowledge and earn rewards.</li>
-            <li>Track your progress and challenge your friends!</li>
-          </ol>
+  <li>Đăng ký để tạo tài khoản.</li>
+  <li>Duyệt qua các danh mục khác nhau để tìm bài kiểm tra của bạn.</li>
+  <li>Kiểm tra kiến thức của bạn và nhận phần thưởng.</li>
+  <li>Theo dõi tiến trình của bạn và thử thách bạn bè!</li>
+</ol>
+
         </div>
       </div>
 
       <div className="testimonials">
         <div className="test-1">
-          <h2>What Our Users Say</h2>
+        <h2>Người Dùng Nói Gì Về Chúng Tôi?</h2>
           <div className="testimonial-item">
-            <p>
-              "Quizly helped me improve my knowledge while making learning fun!"
-            </p>
-            <p>- Sarah, Student</p>
+          <p>
+  Quizly giúp mình học thêm nhiều kiến thức mà vẫn rất vui và thú vị!
+</p>
+<p>- Thảo, Học sinh</p>
+
           </div>
         </div>
         <div className="test-2">
           <div className="testimonial-item">
-            <p>
-              "I love the challenges! It's a great way to test my progress."
-            </p>
-            <p>- John, Students</p>
+          <p>
+  Mình rất thích các thử thách! Đây là cách tuyệt vời để kiểm tra sự tiến bộ của mình.
+</p>
+<p>- Hải, Học sinh</p>
+
           </div>
         </div>
       </div>

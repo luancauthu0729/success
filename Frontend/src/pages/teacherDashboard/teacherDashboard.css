@@ -107,6 +107,7 @@
   border: 2px solid #007bff;
   border-radius: 6px;
   transition: background 0.3s ease, color 0.3s ease;
+  margin-left: 10px;
 }
 .view-more-btn-add {
   /* display: inline-block; */
@@ -192,3 +193,11 @@
 .form-container {
   font-family: 'Arial', sans-serif;
 }
+@media (max-width: 600px) {
+  .teacher-dashboard-cards{
+    flex-direction: column;
+  }
+  .teacher-dashboard-card{
+    width: 100%;
+  }
+ }

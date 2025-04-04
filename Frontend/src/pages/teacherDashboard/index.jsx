@@ -81,12 +81,12 @@ const TeacherDashboard = () => {
         <h1 className="teacher-dashboard-title">👨‍🏫 Teacher Dashboard</h1>
 
         <div className="teacher-dashboard-header">
-          <h2>Welcome, {localStorage.getItem('teacherName')}</h2>
+          <h2>Chào Mừng, {localStorage.getItem('teacherName')}</h2>
           <h3>
             {localStorage.getItem('code')} &#40;
             {localStorage.getItem('institute')}&#41;
           </h3>
-          <p>Manage quizzes and track your students' progress!</p>
+          <p>Quản lý Lớp và Học sinh!</p>
         </div>
 
         <div className="teacher-dashboard-cards">
@@ -105,7 +105,7 @@ const TeacherDashboard = () => {
                   ))}
                 </ul>
                 <p onClick={() => navigate('/studentlist')} className="view-more-btn">
-                  View All Students
+                  Xem Tất Cả Học Sinh 
                 </p>
 
                 <div className="form-container">
@@ -191,9 +191,9 @@ const TeacherDashboard = () => {
           </section>
 
           <section className="teacher-dashboard-card quizzes">
-            <h2>📚 Manage Your Quizzes</h2>
-            <p>Review and edit the quizzes you’ve created for students</p>
-            <p>Classify quizzes into different categories</p>
+            <h2>📚 Quản Lý Nội Dung</h2>
+            <p>Xem trước và chỉnh sửa các bài kiểm tra</p>
+            <p>Quản lý các bài kiểm tra thuộc các lớp khác nhau</p>
             <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
               Xem Môn
             </p>
@@ -202,12 +202,23 @@ const TeacherDashboard = () => {
             </p>
           </section>
           <section className="dashboard-card leaderboard">
-            <h2>🎁 Refferral Code</h2>
+            <h2>🎁 Mã Giới Thiệu</h2>
             <h4>{ localStorage.getItem('myReferralCode')}</h4>
             <p>Dùng mã này để giới thiệu bạn bè</p>
             <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
       Nhấn để Copy
     </button>
+    <button 
+  className="view-more" 
+  onClick={() => {
+    const referralCode = localStorage.getItem('myReferralCode');
+    const currentDomain = window.location.origin;
+    const fullLink = `${currentDomain}/signup?referralCode=${referralCode}`;
+    handleCopy(fullLink);  // Giả sử handleCopy là hàm sao chép vào clipboard
+  }}
+>
+  Nhấn để Copy Link
+</button>
           </section>
         </div>
       </div>

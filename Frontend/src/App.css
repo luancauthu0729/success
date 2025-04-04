@@ -4,7 +4,11 @@ body {
   padding: 0;
   color: #333;
 }
-
+html, body {
+  height: 100%; /* Đảm bảo phần tử chiếm hết chiều cao */
+  margin: 0; /* Loại bỏ margin mặc định */
+  overflow-x: hidden; /* Ngừng cuộn trang */
+}
 nav {
   border-bottom: 1px solid rgb(209, 209, 209);
   /* background-color: #f6fbff; */
@@ -31,7 +35,9 @@ nav {
   height: 70px;
   
 }
-
+.nav-mobile{
+  display: none;
+}
 nav img {
   height: 70px;
   margin-top: 9px;
@@ -63,4 +69,24 @@ nav img {
   border-radius: 6px;
   font-size: 16px;
   font-weight: 500;
+}
+@media (max-width: 600px) {
+  .nav-mobile{
+    display: block;
+        background-color: #007bff;
+        padding: 10px 10px;
+        border-radius: 10px;
+        font-weight: 650;
+        text-decoration: none;
+  }
+  .nav-link{
+    text-decoration: none;
+  }
+  .nav-box {
+    padding: 0 30px;
+    height:100%
+  }
+  .nav-items{
+    display: none;
+  }
 }
