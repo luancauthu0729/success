@@ -1,6 +1,6 @@
 .student-question {
   padding-top: 10px;
-  height: 90vh;
+  height: 100vh;
   width: 100%;
   background-image: url('/bg_image.jpg');
   /* background-size: cover;
@@ -19,6 +19,9 @@
   /* border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
   overflow: hidden;
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
 }
 
 .student-question-container h2 {
@@ -35,7 +38,7 @@
 .question-section p {
   color: #fff;
   text-align: start;
-  width: 90%;
+  /* width: 90%; */
   margin: auto;
   font-size: 18px;
   font-weight: 600;
@@ -48,7 +51,7 @@
 }
 
 .option-button {
-  padding: 20px 30px;
+  padding: 30px 30px;
   font-size: 18px;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -76,8 +79,8 @@
   background: #d4536d;
 
 }
-.student-question-container .option-button:hover {
-  background-color: #f0f8ff; /* Hiệu ứng hover cho các option chưa được chọn */
+.student-question-container .option-button:not(.selected):hover {
+  background-color: #f0f8ff; /* Màu nền trắng khi hover */
 }
 
 .student-question-container .option-button.selected {
@@ -86,8 +89,26 @@
   border-color: #e03e31;  
   transform: scale(1.1); /* Tăng kích thước một chút để tạo hiệu ứng nổi */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Tạo bóng đổ để làm nổi bật */
+  /* background-color: inherit; */
+}
+.student-question-container .option-button.selected.option-button1 {
+  background-color: #2d71ab; /* Giữ màu nền của option 1 */
 }
 
+.student-question-container .option-button.selected.option-button2 {
+  background-color: #319da5; /* Giữ màu nền của option 2 */
+}
+
+.student-question-container .option-button.selected.option-button3 {
+  background-color: #efa63b; /* Giữ màu nền của option 3 */
+}
+
+.student-question-container .option-button.selected.option-button4 {
+  background-color: #d4536d; /* Giữ màu nền của option 4 */
+}
+.student-question-container .option-button.selected:hover {
+  background-color: inherit; /* Giữ nguyên màu nền khi hover trên option đã chọn */
+}
 .navigation-section {
   display: flex;
   justify-content: center;
@@ -156,7 +177,7 @@
   -webkit-user-select: none; /* Hỗ trợ trên trình duyệt WebKit như Safari */
   -moz-user-select: none;
   margin-top: 20px;
-  width: 90%;
+  /* width: 90%; */
   margin: auto;
   padding: 10px;
   /* background-color: #f9f9f9;  */
@@ -170,7 +191,10 @@
   position: relative;
   text-align: start;
   margin-bottom: 30px;
+  margin-top: 10px;
   font-size: 20px;
+  height: 200px;
+  max-height: 300px;
 
 }
 .question-section-question::before {

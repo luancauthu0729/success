@@ -177,3 +177,7 @@
   background-color: #004085;
   transform: translateY(0);
 }
+.highlight {
+  background-color: #ffff99; /* Màu nền vàng nhạt */
+  transition: background-color 1s ease-out; /* Hiệu ứng mờ dần trong 1 giây */
+}

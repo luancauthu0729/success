@@ -104,7 +104,7 @@ const ClassManagement = () => {
             {Classs.map(classs => (
               <li key={classs._id}>
                 <Link
-                  // to={`/teacherquestion/${category.category}`}
+                  to={`/teachercategory/${classs._id}`}
                   className="category-link"
                 >
                   {classs.className}

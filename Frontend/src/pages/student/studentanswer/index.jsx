@@ -139,15 +139,15 @@ const StudentAnswer = () => {
 
        <div className="options-section">
         {questions[currentQuestion].options.map((option, index) => {
+          const correct = option==questions[currentQuestion].correctanswer
           return (
             <button
-              key={index}
-              // onClick={() => handleAnswer(option)}
-              className={`option-button  option-button${index + 1}`}
-              
-            >
-              {option}
-            </button>
+            key={index}
+            className={`option-button ${correct ? 'correctanswer' : ''} option-button${index + 1}`}
+          >
+            {option}
+            {correct && <span className="checkmark">&#10004;</span>} {/* Dấu tick xanh */}
+          </button>
           );
         })}
       </div> 

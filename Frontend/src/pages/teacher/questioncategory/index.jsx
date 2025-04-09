@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
 import './questioncategory.css';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 const CategoryManagement = () => {
+  const {  classId } = useParams(); // Lấy giá trị category từ URL params
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
   const [scoreCategory, setScoreCategory] = useState('');
@@ -15,6 +16,19 @@ const CategoryManagement = () => {
     fetchCategories();
     fetchClasses();
   }, []);
+  console.log(classId);
+  useEffect(() => {
+    if (classId) {
+      // Tự động chọn lớp có category tương ứng từ params
+      const selectedClass = classes.find(cls => cls._id === classId);
+      if (selectedClass) {
+        setSelectedClass(selectedClass._id); // Tự động chọn lớp
+      }
+    } else {
+      // Nếu không có category từ URL, giữ giá trị mặc định cho selectedClass
+      setSelectedClass('');
+    }
+  }, [classId, classes]);
 
   const fetchCategories = async () => {
     try {
@@ -23,7 +37,16 @@ const CategoryManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-      setCategories(response.data);
+      // Nếu có category từ URL, lọc categories tương ứng
+      if (classId) {
+        const filteredCategories = response.data.filter(
+          category => category.classId === classId
+        );
+        setCategories(filteredCategories);
+      } else {
+        // Nếu không có category từ URL, lấy tất cả categories
+        setCategories(response.data);
+      }
     } catch (err) {
       setError('Failed to fetch categories');
     }
@@ -137,7 +160,7 @@ const CategoryManagement = () => {
                   to={`/teacherquestion/${category.category}`}
                   className="category-link"
                 >
-                  {category.category}    | { classes.find(classs => classs._id === category.classId)?.className || "None"}
+                  {category.category} | {classes.find(classs => classs._id === category.classId)?.className || 'None'}
                 </Link>
                 <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button>
               </li>

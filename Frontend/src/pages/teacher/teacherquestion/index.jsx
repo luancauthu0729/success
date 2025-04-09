@@ -7,6 +7,7 @@ import { MathJax } from 'better-react-mathjax';
 import * as XLSX from 'xlsx';
 const QuestionManagement = () => {
   const questionInputRef = useRef(null);
+  const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
   const { category } = useParams();
   const [questions, setQuestions] = useState([]);
   const [newQuestion, setNewQuestion] = useState('');
@@ -44,11 +45,9 @@ const QuestionManagement = () => {
     setOptions([...question.options]);
     setCorrectOption(question.correctanswer);
     setExplanation(question.explanation || ''); // Lấy lời giải thích từ câu hỏi nếu có
-    {
-      setTimeout(() => {
-        questionInputRef.current?.focus();
-      }, 100);
-    }
+    setTimeout(() => {
+      questionInputRef.current?.focus();
+    }, 100);
   };
 
   const handleSaveQuestion = async () => {
@@ -90,6 +89,21 @@ const QuestionManagement = () => {
 
         setEditMode(false);
         setEditingQuestionId(null);
+
+        // Cuộn đến câu hỏi vừa chỉnh sửa và làm nền nổi bật trong 1 giây
+        questionRefs.current[editingQuestionId]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+
+        // Thêm lớp 'highlight' vào câu hỏi và sau đó xóa nó sau 1 giây
+        const questionElement = questionRefs.current[editingQuestionId];
+        if (questionElement) {
+          questionElement.classList.add('highlight');
+          setTimeout(() => {
+            questionElement.classList.remove('highlight');
+          }, 1000); // Sau 1 giây, xóa lớp 'highlight'
+        }
       } else {
         const response = await axios.post(
           '/teacherquestions/add/' + category,
@@ -132,23 +146,24 @@ const QuestionManagement = () => {
       setError('Failed to delete question');
     }
   };
+
   const handleXLSUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-  
+
     // Đọc file Excel
     const reader = new FileReader();
     reader.onload = (event) => {
       const binaryStr = event.target.result;
       const workbook = XLSX.read(binaryStr, { type: 'binary' ,codepage: 65001 });
-  
+
       // Lấy sheet đầu tiên trong workbook
       const sheetName = workbook.SheetNames[0];
       const sheet = workbook.Sheets[sheetName];
-  
+
       // Chuyển sheet thành dữ liệu JSON
       const data = XLSX.utils.sheet_to_json(sheet, { header: 1 }); // header: 1 nghĩa là không có dòng tiêu đề
-  
+
       // Lọc và xử lý dữ liệu
       const formattedData = data.slice(1).map((row) => {
         const formattedRow = {
@@ -162,17 +177,17 @@ const QuestionManagement = () => {
           correctanswer: row[5], // Correct Answer
           explanation: row[6]  // Explanation
         };
-  
+
         // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
         const cleanRow = {};
         Object.keys(formattedRow).forEach(key => {
           const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
           cleanRow[cleanKey] = formattedRow[key];
         });
-  
+
         return cleanRow;
       });
-  
+
       formattedData.forEach(async (question) => {
         try {
           await axios.post(
@@ -196,10 +211,11 @@ const QuestionManagement = () => {
         }
       });
     };
-  
+
     // Đọc file dưới dạng nhị phân
     reader.readAsBinaryString(file);
   };
+
   const exportToXLS = () => {
     // Dữ liệu câu hỏi
     const data = questions.map(question => ({
@@ -211,38 +227,36 @@ const QuestionManagement = () => {
       "Correct Answer": question.correctanswer,
       Explanation: question.explanation || "", // Đảm bảo có giải thích
     }));
-  
+
     // Tạo worksheet từ dữ liệu
     const ws = XLSX.utils.json_to_sheet(data);
-  
+
     // Tạo workbook từ worksheet
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Questions');
-  
+
     // Xuất workbook thành file Excel (.xlsx)
     XLSX.writeFile(wb, `questions_${category}.xlsx`);
   };
-  
-  
-  
+
   return (
     <div className="question-container">
       <h1 className="question-title">📝 Manage Questions </h1>
       <h2 className="question-category">{category}</h2>
       <div class="upload-container">
-  <input
-    type="file"
-    accept=".csv"
-    onChange={handleXLSUpload}
-    className="csv-upload"
-  />
-</div>
+        <input
+          type="file"
+          accept=".xlsx"
+          onChange={handleXLSUpload}
+          className="csv-upload"
+        />
+      </div>
 
-<div class="export-container">
-  <button onClick={exportToXLS} className="export-button">
-    Xuất Dữ Liệu
-  </button>
-</div>
+      <div class="export-container">
+        <button onClick={exportToXLS} className="export-button">
+          Xuất Dữ Liệu
+        </button>
+      </div>
 
       <div className="add-question">
         <textarea
@@ -292,7 +306,11 @@ const QuestionManagement = () => {
         {questions.length > 0 ? (
           <ul>
             {questions.map(question => (
-              <li key={question._id} className="question-item">
+              <li
+                key={question._id}
+                className="question-item"
+                ref={el => (questionRefs.current[question._id] = el)} // Thêm ref cho mỗi câu hỏi
+              >
                 <p>
                   <strong>Q:</strong> {question.question}
                 </p>
@@ -309,10 +327,8 @@ const QuestionManagement = () => {
                 <p>
                   <strong>Explanation:</strong> 
                   <MathJax>
-                  <div   dangerouslySetInnerHTML={{ __html: question.explanation.replace(/\n/g, '<br/>') }} />
-            
+                  <div dangerouslySetInnerHTML={{ __html: question.explanation.replace(/\n/g, '<br/>') }} />
                   </MathJax>
-                 
                 </p>
                 <button
                   className="editbutton"
@@ -338,3 +354,6 @@ const QuestionManagement = () => {
 };
 
 export default QuestionManagement;
+
+
+

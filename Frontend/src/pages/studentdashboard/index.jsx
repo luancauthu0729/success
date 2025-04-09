@@ -144,7 +144,7 @@ const StudentDashboard = () => {
                   <li key={quiz._id} className="canclickbtn"   onClick={() => {
                     navigate('/studentquestion/' + quiz.category);
                   }}>
-                    {quiz.category} ✅ - {studentScore.score}/
+                    {quiz.category} ✅ - {Math.floor(studentScore.score)}/
                     {studentScore.maxscore}
                     
                   </li>

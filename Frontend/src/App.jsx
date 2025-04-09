@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Home from './pages/Home';
@@ -27,62 +27,65 @@ import ClassManagement from './pages/teacher/questionclass';
 import CourseListPage from './pages/ListCourse/CourseListPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import CourseDetail from './pages/DetailCourse/CourseDetail';
+import ParticipantPage from './pages/studentdashboardCate';
+
 const App = () => {
   const [count, setcount] = useState(0);
+  const location = useLocation();  // Lấy thông tin location của route hiện tại
+
   const onclick = () => {
     localStorage.removeItem('token');
     localStorage.clear();
     setcount(count + 1);
   };
+
   const loginhandle = () => {
     setcount(count + 1);
   };
-  return (
-    <>
-    <MathJaxContext>
-    <nav>
-        <div className="nav-box">
-          <img src="/logoname.png" alt="Quizly Logo" />
-          <div className="nav-items">
-            <Link className="nav-link" to={'/'}>
-              Giới Thiệu
-            </Link>
 
-            <Link className="nav-link" to={'/leaderboard'}>
-              Bảng Vàng
-            </Link>
-            {checkToken() ? (
-              <Link className="nav-link"  to={'/listcourse'}>
-                Bộ Đề
+  // Kiểm tra nếu route hiện tại là `/studentanswer`
+  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion');
+
+  return (
+    <MathJaxContext>
+      {!hideNav && (
+        <nav>
+          <div className="nav-box">
+            <img src="/logoname.png" alt="Quizly Logo" />
+            <div className="nav-items">
+              <Link className="nav-link" to={'/'}>
+                Giới Thiệu
               </Link>
-            ) : ( 
-          
-            <></>)}
-            {checkToken() ? (
-              localStorage.getItem('role') == 'teacher' ? (
-                <Link className="nav-link" to={'/teacherdashboard'}>
-                  Tường Nhà
+              <Link className="nav-link" to={'/leaderboard'}>
+                Bảng Vàng
+              </Link>
+              {checkToken() && (
+                <Link className="nav-link" to={'/listcourse'}>
+                  Bộ Đề
+                </Link>
+              )}
+              {checkToken() ? (
+                localStorage.getItem('role') === 'teacher' ? (
+                  <Link className="nav-link" to={'/teacherdashboard'}>
+                    Tường Nhà
+                  </Link>
+                ) : (
+                  <Link className="nav-link" to={'/studentdashboard'}>
+                    Tường Nhà
+                  </Link>
+                )
+              ) : null}
+              {checkToken() ? (
+                <Link className="nav-link-btn" onClick={onclick} to={'/'}>
+                  Đăng xuất
                 </Link>
               ) : (
-                <Link className="nav-link" to={'/studentdashboard'}>
-                  Tường Nhà
+                <Link className="nav-link-btn" to={'/login'}>
+                  Đăng Nhập
                 </Link>
-              )
-            ) : (
-              <></>
-            )}
-            {checkToken() ? (
-              <Link className="nav-link-btn" onClick={onclick} to={'/'}>
-                Đăng xuất
-              </Link>
-            ) : (
-              <Link className="nav-link-btn" to={'/login'}>
-                Đăng Nhập
-              </Link>
-            )}
-
-          </div>
-         <NavDropdown title="Menu" id="nav-dropdown"className='nav-mobile'>
+              )}
+            </div>
+            <NavDropdown title="Menu" id="nav-dropdown"className='nav-mobile'>
         <NavDropdown.Item eventKey="4.1">  <Link className="nav-link" to={'/'}>
               Giới Thiệu
             </Link></NavDropdown.Item>
@@ -136,51 +139,40 @@ const App = () => {
        
       </NavDropdown>
         </div>
-      </nav>
+          
+          
+        </nav>
+      )}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login logged={loginhandle} />} />
         <Route path="/teacher-signup" element={<TeacherSignup />} />
-        <Route
-          path="/teacherlogin"
-          element={<TeacherLogin logged={loginhandle} />}
-        />
+        <Route path="/teacherlogin" element={<TeacherLogin logged={loginhandle} />} />
+
         <Route path="/" element={<PrivateRoute />}>
           <Route path="/category" element={<Category />} />
           <Route path="/quiz/:id" element={<Quiz />} />
           <Route path="/results" element={<Result />} />
           <Route path="/studentdashboard" element={<StudentDashboard />} />
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
+          <Route path="/teacherparticipant" element={<ParticipantPage />} />
           <Route path="/studentlist" element={<StudentList />} />
-          <Route path="/teachercategory" element={<CategoryManagement />} />\
+    
+          <Route path="/teachercategory/:classId" element={<CategoryManagement />} />
+          <Route path="/teachercategory" element={<CategoryManagement />} />
           <Route path="/teacherclass" element={<ClassManagement />} />
-          <Route
-            path="/listcourse"
-            element={<CourseListPage />}
-          />
-            <Route
-            path="/detailcourse"
-            element={<CourseDetail />}
-          />
-          <Route
-            path="/studentquestion/:category"
-            element={<StudentQuestion />}
-          />
+          <Route path="/listcourse" element={<CourseListPage />} />
+          <Route path="/detailcourse" element={<CourseDetail />} />
+          <Route path="/studentquestion/:category" element={<StudentQuestion />} />
           <Route path="/studentscore" element={<StudentScore />} />
           <Route path="/studentanswer/:category" element={<StudentAnswer />} />
-          <Route
-            path="/teacherquestion/:category"
-            element={<QuestionManagement />}
-          />
-        
+          <Route path="/teacherquestion/:category" element={<QuestionManagement />} />
         </Route>
 
         <Route path="/leaderboard" element={<Leaderboard />} />
       </Routes>
     </MathJaxContext>
-
-    </>
   );
 };
 
