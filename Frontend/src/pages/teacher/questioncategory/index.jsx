@@ -29,7 +29,9 @@ const CategoryManagement = () => {
       setSelectedClass('');
     }
   }, [classId, classes]);
-
+ useEffect(()=>{
+  fetchCategories();
+ },[selectedClass])
   const fetchCategories = async () => {
     try {
       const response = await axios.get('/categories/all', {
@@ -43,8 +45,13 @@ const CategoryManagement = () => {
           category => category.classId === classId
         );
         setCategories(filteredCategories);
-      } else {
+      } else if(selectedClass){
         // Nếu không có category từ URL, lấy tất cả categories
+        const filteredCategories = response.data.filter(
+          category => category.classId === selectedClass
+        );
+        setCategories(filteredCategories);
+      }else{
         setCategories(response.data);
       }
     } catch (err) {
@@ -92,7 +99,7 @@ const CategoryManagement = () => {
       fetchCategories();
       setNewCategory('');
       setScoreCategory('');
-      setSelectedClass('');
+      // setSelectedClass('');
       setError(null);
     } catch (err) {
       setError('Failed to add category');

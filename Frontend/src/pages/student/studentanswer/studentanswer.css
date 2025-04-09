@@ -104,11 +104,15 @@
   opacity: 0.6; 
   cursor: not-allowed; 
 } */
-.navigation-section {
+.navigation-section-answers {
   display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 20px;
+  justify-content: space-between;
+  /* gap: 20px;
+  margin-top: 20px; */
+  /* width:90% */
+  width: 90%;
+  margin: auto;
+  margin-bottom: 10px;
 }
 
 .nav-button {
@@ -298,6 +302,11 @@
   /* .answer-section{
     margin-bottom: 0px;
   } */
+  .answer-section{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 

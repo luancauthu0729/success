@@ -121,7 +121,7 @@ const StudentQuestion = () => {
   return (
     <div className="student-question">
       <div className="student-question-container">
-        <h2>{category} Questions</h2>
+        {/* <h2>{category} Questions</h2> */}
         <div className="question-section">
           <p>Câu {currentQuestion + 1}:</p>{' '}
           <div className="question-section-question">
@@ -142,27 +142,7 @@ const StudentQuestion = () => {
               </div>
             </MathJax>
           </div>
-
-          <div className="options-section">
-            {questions[currentQuestion].options.map((option, index) => {
-              const isSelected = selectedOptions[currentQuestion] === option;
-              const isDimmed =
-                selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
-              return (
-                <button
-                  key={index}
-                  onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''} ${
-                    isDimmed ? 'dimmed' : ''
-                  } option-button${index + 1}`}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <div className="navigation-section">
+          <div className="navigation-section">
           <button
             onClick={handlePrev}
             disabled={currentQuestion === 0}
@@ -183,6 +163,26 @@ const StudentQuestion = () => {
             </button>
           )}
         </div>
+          <div className="options-section">
+            {questions[currentQuestion].options.map((option, index) => {
+              const isSelected = selectedOptions[currentQuestion] === option;
+              const isDimmed =
+                selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
+              return (
+                <button
+                  key={index}
+                  onClick={() => handleAnswer(option)}
+                  className={`option-button ${isSelected ? 'selected' : ''} ${
+                    isDimmed ? 'dimmed' : ''
+                  } option-button${index + 1}`}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      
       </div>
     </div>
   );

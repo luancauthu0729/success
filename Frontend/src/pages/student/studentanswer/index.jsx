@@ -115,7 +115,7 @@ const StudentAnswer = () => {
   return (
     <div className="student-answer">
       <div className="student-answer-container">
-        <h2>{category} Đáp Án</h2>
+        {/* <h2>{category} Đáp Án</h2> */}
         <div className="answer-section">
           {/* <p> */}
        
@@ -133,10 +133,29 @@ const StudentAnswer = () => {
 
        
           </MathJax>
+          
         </div>
-      {/* Hiển thị câu hỏi */}
-      {/* <h3>{questions[currentQuestion].question}</h3> */}
-
+        <div className="navigation-section-answers">
+          <button
+            onClick={handlePrev}
+            disabled={currentQuestion === 0}
+            className="nav-button"
+          >
+            &lt; Trở Về
+          </button>
+          <button
+            onClick={handleNext}
+            disabled={currentQuestion + 1 === questions.length}
+            className="nav-button"
+          >
+           {currentQuestion + 1 === questions.length?`Hết`:`Tiếp >`}
+          </button>
+          {/* {currentQuestion + 1 === questions.length && (
+            <button onClick={handleFinish} className="finish-button">
+              Nộp Bài
+            </button>
+          )} */}
+        </div>
        <div className="options-section">
         {questions[currentQuestion].options.map((option, index) => {
           const correct = option==questions[currentQuestion].correctanswer
@@ -167,27 +186,7 @@ const StudentAnswer = () => {
       
  
         </div>
-        <div className="navigation-section">
-          <button
-            onClick={handlePrev}
-            disabled={currentQuestion === 0}
-            className="nav-button"
-          >
-            &lt; Trở Về
-          </button>
-          <button
-            onClick={handleNext}
-            disabled={currentQuestion + 1 === questions.length}
-            className="nav-button"
-          >
-           {currentQuestion + 1 === questions.length?`Hết`:`Tiếp >`}
-          </button>
-          {/* {currentQuestion + 1 === questions.length && (
-            <button onClick={handleFinish} className="finish-button">
-              Nộp Bài
-            </button>
-          )} */}
-        </div>
+  
       </div>
     </div>
   );

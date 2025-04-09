@@ -9,6 +9,12 @@ html, body {
   margin: 0; /* Loại bỏ margin mặc định */
   overflow-x: hidden; /* Ngừng cuộn trang */
 }
+button {
+  touch-action: manipulation;
+}
+button {
+  z-index: 10; /* Hoặc giá trị cao hơn các phần tử khác */
+}
 nav {
   border-bottom: 1px solid rgb(209, 209, 209);
   /* background-color: #f6fbff; */
