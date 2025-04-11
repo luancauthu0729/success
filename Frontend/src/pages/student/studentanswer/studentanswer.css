@@ -33,54 +33,62 @@
 
 
 .answer-section p {
-  /* font-size: 15px;
-  margin-bottom: 20px; */
-  color: #fff;
-  text-align: start;
-  width: 90%;
-  margin: auto;
-  font-size: 18px;
-  font-weight: 600;
+  position: absolute;
+  z-index: 10;
+  left: 48%;
+  top:-7px;
+  background-color: black;
+  padding: 2px 20px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 300;
+  color: white;
 }
-
+.answer-section div{
+  position: relative;
+}
 .answer-section .options-section {
   width: 90%;
   margin: auto;
   display: flex;
   flex-direction: row;
   gap: 10px;
+  overflow-y: auto;
+  max-height: 200px;
 }
 .options-section{
 
 }
-.option-button {
+.answer-section .option-button {
   margin: auto;
   position: relative;
   width: 100%;
   /* padding: 10px 20px; */
   font-size: 15px;
-  border: 1px solid #ddd;
+  /* border: 1px solid #ddd; */
   border-radius: 8px;
-  background: #fff;
+  /* background: #fff; */
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
+  overflow-wrap: break-word;
+  word-break: break-all;
 }
-.option-button1 {
+.answer-section .option-button1 {
  
   background: #2d71ab;
 
 }
-.option-button2{
+.answer-section .option-button2{
  
   background: #319da5;
 
 }
-.option-button3 {
+.answer-section .option-button3 {
  
   background: #efa63b;
 
 }
-.option-button4 {
+.answer-section .option-button4 {
  
   background: #d4536d;
 
@@ -171,26 +179,26 @@
   margin: auto;
   padding: 10px;
   background-color: #f9f9f9; /* Màu nền giống giấy */
-  color: #333; /* Màu chữ dễ đọc */
-  border: 1px solid #dcdcdc; /* Đường viền nhẹ */
+  color: #333; /* Màu chữ dễ đọc *//* Đường viền nhẹ */
   border-radius: 5px; /* Các góc bo tròn một chút */
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng mờ giống giấy */
   font-family: 'Times New Roman', serif; /* Font chữ giống giấy */
   line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
-  background-image: linear-gradient(white, #f1f1f1); /* Hiệu ứng mờ giống giấy cũ */
   /* transform: rotate(1deg);  */
   /* overflow: scroll !important; */
   height: 300px;
   max-height: 300px;
 }
 .explanation {
-  /* color: black !important;
+  color: white;
   font-weight: 550;
-  font-size: 20px; */
+  font-size: 20px;
   user-select: none !important; /* Ngăn cấm người dùng chọn văn bản */
   -webkit-user-select: none; /* Hỗ trợ trên trình duyệt WebKit như Safari */
   -moz-user-select: none;
   margin-top: 20px;
+  word-break: break-word;
+  background-color: #320d3d
 }
 .explanation::before {
   content: "©Success Quiz"; /* Watermark */
@@ -225,7 +233,7 @@
   padding: 10px;
   /* background-color: #f9f9f9;  */
   color: #fff; /* Màu chữ dễ đọc */
-  border: 1px solid #dcdcdc; /* Đường viền nhẹ */
+
   border-radius: 5px; /* Các góc bo tròn một chút */
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng mờ giống giấy */
   font-family: 'Times New Roman', serif; /* Font chữ giống giấy */
@@ -238,6 +246,9 @@
   height: 200px;
   max-height: 200px;
   margin-top: 20px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  background-color: #320d3d;
 
 }
 .answer-section-question::before {
@@ -275,10 +286,36 @@
 .scrollable-container::-webkit-scrollbar-thumb:hover {
   background: #555; /* Màu của thanh cuộn khi hover */
 }
+
+
+
+.student-answer-container .options-section::-webkit-scrollbar {
+	width: 8px;
+	background-color: #F5F5F5;
+}
+
+.student-answer-container .options-section::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	border-radius: 10px;
+	background-color: #F5F5F5; /* Màu nền của track */
+}
+
+.student-answer-container .options-section::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+	background-color: #9722b7; /* Bo góc thanh cuộn */
+}
+
+.student-answer-container .options-section::-webkit-scrollbar-thumb:hover {
+  background: #555; /* Màu của thanh cuộn khi hover */
+}
+
+
 @media (max-width: 600px) {
   .student-answer-container .options-section{
     display: grid;
    grid-template-columns: repeat(1, 1fr);
+   max-height: 300px;
   }
   .student-answer-container{
     display: flex;  
@@ -286,15 +323,17 @@
     justify-content: space-around;
   }
   .answer-section-question{
-    max-height: 150px;
-    overflow: scroll;
+    /* max-height: 300px;
+    height: 200px; */
+    margin-top:5px
   }
   .answer-section .option-button{
     padding: 15px 20px;
   }
   .explanation{
-    max-height:200px ;
-    overflow: scroll;
+    /* max-height:300px ; */
+    /* overflow: scroll; */
+    /* height: 250px; */
   }
   .navigation-section{
     margin-top: 0px;
@@ -306,6 +345,14 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+ .student-answer{
+    padding-top: 15px !important;
+  }
+  .answer-section p {
+  
+    left: 45%;
+
   }
 }
 

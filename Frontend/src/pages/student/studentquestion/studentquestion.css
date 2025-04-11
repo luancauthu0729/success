@@ -33,7 +33,12 @@
 }
 
 .question-section {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
+  position: relative;
+  height: 100%;
+  display: flex;
+      flex-direction: column;
+      justify-content: space-between;
 }
 
 .question-section p {
@@ -44,26 +49,47 @@
   font-size: 18px;
   font-weight: 600;
 }
-
-.options-section {
+.question-section-question span {
+  height: 100%;
+  display: inline-block;
+}
+.question-section .options-section {
   display: flex;
   flex-direction: column;
   gap: 30px;
+  margin-top: 30px;
+  /* max-height: 800px; */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  overflow-y: auto;
+  /* overflow-y: scroll;
+   */
 }
-
+.student-question-container .question-section p{
+  position: absolute;
+  z-index: 10;
+  left: 48%;
+  top:0px;
+  background-color: black;
+  padding: 2px 20px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 300;
+}
 .option-button {
   padding: 20px 30px;
   font-size: 18px;
-  border: 1px solid #ddd;
+  /* border: 1px solid #ddd; */
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
+  color: white;
   transition: background-color 0.3s, color 0.3s;
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
 }
 .option-button1 {
  
   background: #2d71ab;
-
 }
 .option-button2{
  
@@ -118,7 +144,16 @@
   align-items: center;
   margin-bottom: 10px;
 }
+.question-section-conatiner{
+  height: 100%;
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
 
+}
+.question-section-conatiner div{
+  position: relative;
+}
 .nav-button {
   padding: 10px 20px;
   font-size: 16px;
@@ -185,9 +220,9 @@
   padding: 10px;
   /* background-color: #f9f9f9;  */
   color: #fff; /* Màu chữ dễ đọc */
-  border: 1px solid #dcdcdc; /* Đường viền nhẹ */
-  border-radius: 5px; /* Các góc bo tròn một chút */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng bóng mờ giống giấy */
+  /* border: 1px solid #dcdcdc; */
+  border-radius: 10px; /* Các góc bo tròn một chút */
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px; /* Hiệu ứng bóng mờ giống giấy */
   font-family: 'Times New Roman', serif; /* Font chữ giống giấy */
   line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
   /* background-image: linear-gradient(white, #f1f1f1);  */
@@ -196,9 +231,12 @@
   margin-bottom: 2px;
   margin-top: 10px;
   font-size: 20px;
-  height: 200px;
-  max-height: 300px;
 
+  /* height: 200px; */
+  max-height: 500px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  background-color: #320d3d;
 }
 .question-section-question::before {
   content: "©Success Quiz"; /* Watermark */
@@ -213,18 +251,65 @@
 
 }
 @media (max-width: 600px) {
+ .student-question{
+  padding-top: 0px;
+ }
   .student-question-container{
+    padding: 10px;
     display: block;
   }
   .student-question-container .question-section{
     display: flex;
     flex-direction: column;
     height: 100%;
+    justify-content: space-between;
+    gap:0px;
   }
   .question-section-question {
     width: 100%;
+    font-weight: 500;
+    /* height: 300px; */
+    /* max-height: 450px; */
   }
   .student-question-container .question-section p{
     margin: 0;
+    left: 45%;
   }
+ .student-question-container .option-button{
+  /* height: 25%; */
  }
+ .student-question-container .options-section{
+  margin-top: 10px;
+   overflow-y: scroll;
+   gap:10px;
+   overflow-wrap: break-word;
+   word-break: break-word;
+   /* height: 450px; */
+   max-height:500px ;
+ }
+ .student-question-container .navigation-section{
+     gap:0px;
+     margin-top: 0px;
+     margin-bottom: 0px
+ }
+ }
+ @media (max-height: 750px) {
+
+   .question-section-question {
+     width: 100%;
+     font-weight: 500;
+     /* height: 250px;
+     max-height: 300px; */
+   }
+
+  .student-question-container .options-section{
+   margin-top: 10px;
+    overflow-y: auto;
+    gap:10px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-height: 300px;
+  }
+
+  }
+  

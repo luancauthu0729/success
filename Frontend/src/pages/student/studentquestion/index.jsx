@@ -123,11 +123,13 @@ const StudentQuestion = () => {
       <div className="student-question-container">
         {/* <h2>{category} Questions</h2> */}
         <div className="question-section">
-          <p>Câu {currentQuestion + 1}:</p>{' '}
+          <div className='question-section-conatiner'>
+          <div >
+          <p>{currentQuestion + 1}/{questions.length}</p>{' '}
           <div className="question-section-question">
             <MathJax>
               <div
-                style={{ maxHeight: '20vh', overflowY: 'auto' }}
+                style={{ maxHeight: '300px', overflowY: 'auto' }}
                 className="scrollable-container"
               >
                 <div
@@ -142,6 +144,29 @@ const StudentQuestion = () => {
               </div>
             </MathJax>
           </div>
+          </div>
+      
+        
+          <div className="options-section">
+            {questions[currentQuestion].options.map((option, index) => {
+              const isSelected = selectedOptions[currentQuestion] === option;
+              const isDimmed =
+                selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
+              return (
+                <button
+                  key={index}
+                  onClick={() => handleAnswer(option)}
+                  className={`option-button ${isSelected ? 'selected' : ''} ${
+                    isDimmed ? 'dimmed' : ''
+                  } option-button${index + 1}`}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+          </div>
+       
           <div className="navigation-section">
           <button
             onClick={handlePrev}
@@ -163,24 +188,6 @@ const StudentQuestion = () => {
             </button>
           )}
         </div>
-          <div className="options-section">
-            {questions[currentQuestion].options.map((option, index) => {
-              const isSelected = selectedOptions[currentQuestion] === option;
-              const isDimmed =
-                selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
-              return (
-                <button
-                  key={index}
-                  onClick={() => handleAnswer(option)}
-                  className={`option-button ${isSelected ? 'selected' : ''} ${
-                    isDimmed ? 'dimmed' : ''
-                  } option-button${index + 1}`}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
         </div>
       
       </div>

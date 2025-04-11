@@ -122,10 +122,11 @@ const StudentAnswer = () => {
             {/* {questions[currentQuestion].question} */}
 
           {/* </p> */}
-          <p>Câu {currentQuestion + 1}:</p>{' '}
+          <div>
+          <p>{currentQuestion + 1}/{questions.length}</p>{' '}
           <div className="answer-section-question">
           {/* <h4>Giải thích:</h4> */}
-       
+          
           <MathJax>
           <div style={{ maxHeight: '20vh', overflowY: 'auto' }} className="scrollable-container">
    <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].question.replace(/\n/g, '<br/>') }} />
@@ -134,6 +135,39 @@ const StudentAnswer = () => {
        
           </MathJax>
           
+        </div>
+          </div>
+        
+    
+       <div className="options-section">
+        {questions[currentQuestion].options.map((option, index) => {
+          const correct = option==questions[currentQuestion].correctanswer
+          return (
+            <button
+            key={index}
+            className={`option-button ${correct ? 'correctanswer' : ''} option-button${index + 1}`}
+          >
+            {option}
+            {correct && <span className="checkmark">&#10004;</span>} {/* Dấu tick xanh */}
+          </button>
+          );
+        })}
+      </div> 
+
+      {/* Hiển thị giải thích chi tiết nếu có lựa chọn */}
+      
+        <div className="explanation">
+          {/* <h4>Giải thích:</h4> */}
+          <MathJax>
+          <div style={{ maxHeight: '30vh', overflowY: 'auto' }} className='scrollable-container'>
+   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].explanation.replace(/\n/g, '<br/>') }} />
+</div>
+        
+       
+          </MathJax>
+        </div>
+      
+ 
         </div>
         <div className="navigation-section-answers">
           <button
@@ -156,37 +190,6 @@ const StudentAnswer = () => {
             </button>
           )} */}
         </div>
-       <div className="options-section">
-        {questions[currentQuestion].options.map((option, index) => {
-          const correct = option==questions[currentQuestion].correctanswer
-          return (
-            <button
-            key={index}
-            className={`option-button ${correct ? 'correctanswer' : ''} option-button${index + 1}`}
-          >
-            {option}
-            {correct && <span className="checkmark">&#10004;</span>} {/* Dấu tick xanh */}
-          </button>
-          );
-        })}
-      </div> 
-
-      {/* Hiển thị giải thích chi tiết nếu có lựa chọn */}
-      
-        <div className="explanation">
-          {/* <h4>Giải thích:</h4> */}
-          <MathJax>
-          <div style={{ maxHeight: '50vh', overflowY: 'auto' }} className='scrollable-container'>
-   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].explanation.replace(/\n/g, '<br/>') }} />
-</div>
-
-       
-          </MathJax>
-        </div>
-      
- 
-        </div>
-  
       </div>
     </div>
   );
