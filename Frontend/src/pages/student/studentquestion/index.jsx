@@ -146,7 +146,8 @@ const StudentQuestion = () => {
                     ):questions[currentQuestion].question.replace(
                       /\n/g,
                       '<br/>'
-                    ).replace(/\s*\(.*?\)/, '').trim(),
+                    ).replace(/\s*\(.*?\)/g, '')
+                    .trim(),
                   }}
                 />
               </div>
