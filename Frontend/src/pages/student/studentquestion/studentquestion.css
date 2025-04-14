@@ -269,9 +269,16 @@
 }
 .question-section-question-translate{
   position: absolute !important;
-  top:-10px;
+  top:-15px;
   right: -10px;
   cursor: pointer;
+  color: #e0e0e0;
+}
+.question-section-question-translate.selectedTransalate{
+  color: 	#4caf50;
+}
+.question-section-question-translate.holdTransalate{
+  color: 	#f44336;
 }
 /* .question-section-question-translate:hover{
    transform: scale(1.5);

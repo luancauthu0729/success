@@ -1,10 +1,10 @@
 import './studentquestion.css';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
-
+import { Globe } from 'phosphor-react';
 const StudentQuestion = () => {
   const { category } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -13,6 +13,7 @@ const StudentQuestion = () => {
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [loading, setLoading] = useState(true); // Thêm trạng thái loading
   const  [hideAnswer,setHideAnswer] = useState(true);
+  const  [holdAnswer,setHoldAnswer] = useState(false);
   const navigate = useNavigate();
 
   const shuffleArray = array => {
@@ -22,7 +23,26 @@ const StudentQuestion = () => {
     }
     return array;
   };
+  // const clickTimeout = useRef(null);
 
+  const handleClick = (e) => {
+    // Nếu nhấn lần đầu, chờ 250ms xem có nhấn tiếp không
+    console.log(e.detail)
+    if (e.detail===2) {
+      console.log("doiuble")
+      handleHoldAnswer(); // Đây là double click
+    } else {
+      console.log("single")
+ 
+        handleHideAnswer();
+
+
+    }
+  };
+  const handleHoldAnswer = ()=>{
+     setHoldAnswer(true);
+     setHideAnswer(false);
+  }
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
@@ -75,10 +95,12 @@ const StudentQuestion = () => {
   };
  const handleHideAnswer  =()=>{
   setHideAnswer(!hideAnswer);
+  setHoldAnswer(false);
  }
   const handleNext = () => {
     if (currentQuestion + 1 < questions.length) {
       setCurrentQuestion(currentQuestion + 1);
+      setHideAnswer(true);
     }
   };
 
@@ -131,7 +153,9 @@ const StudentQuestion = () => {
         
           <p>{currentQuestion + 1}/{questions.length}</p>{' '}
           <div className="question-section-question">
-          <div className='question-section-question-translate' onClick={handleHideAnswer}>🌐</div>
+          <div className={`question-section-question-translate ${holdAnswer?'holdTransalate':hideAnswer?'':'selectedTransalate'}`} onClick={handleClick}>
+          <Globe size={27} />
+            </div>
             <MathJax>
               <div
                 style={{ maxHeight: '300px', overflowY: 'auto' }}
@@ -140,7 +164,7 @@ const StudentQuestion = () => {
                 <div
                   className="Explanation-content"
                   dangerouslySetInnerHTML={{
-                    __html:!hideAnswer?questions[currentQuestion].question.replace(
+                    __html:!hideAnswer || holdAnswer?questions[currentQuestion].question.replace(
                       /\n/g,
                       '<br/>'
                     ):questions[currentQuestion].question.replace(
