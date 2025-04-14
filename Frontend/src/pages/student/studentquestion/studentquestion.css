@@ -48,10 +48,21 @@
   margin: auto;
   font-size: 18px;
   font-weight: 600;
+
+}
+.student-question-container .options-section::-webkit-scrollbar {
+	width: 8px;
+	background-color: #F5F5F5;
+  display: none;
 }
 .question-section-question span {
+  display: flex !important; 
+    align-items: center;
+    justify-content: center;
   height: 100%;
-  display: inline-block;
+  padding-top: 15px;
+  /* padding-bottom: 10px; */
+  /* display: inline-block; */
 }
 .question-section .options-section {
   display: flex;
@@ -59,10 +70,13 @@
   gap: 30px;
   margin-top: 30px;
   /* max-height: 800px; */
+  /* max-height:800px ; */
   overflow-wrap: break-word;
   word-break: break-word;
   overflow-y: auto;
+  overflow-x:hidden
   /* overflow-y: scroll;
+  
    */
 }
 .student-question-container .question-section p{
@@ -77,7 +91,7 @@
   font-weight: 300;
 }
 .option-button {
-  padding: 20px 30px;
+  padding: 15px 30px;
   font-size: 18px;
   /* border: 1px solid #ddd; */
   border-radius: 8px;
@@ -112,10 +126,10 @@
 
 .student-question-container .option-button.selected {
   /* /* /* background-color: #ff6f61; */
-  color: white;  
-  border-color: #e03e31;  
-  transform: scale(1.1); /* Tăng kích thước một chút để tạo hiệu ứng nổi */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Tạo bóng đổ để làm nổi bật */
+  /* color: white;   */
+  /* border-color: #e03e31;   */
+  /* transform: scale(1.1);  */
+
   /* background-color: inherit; */
 }
 .student-question-container .option-button.selected.option-button1 {
@@ -218,25 +232,28 @@
   /* width: 90%; */
   margin: auto;
   padding: 10px;
-  /* background-color: #f9f9f9;  */
-  color: #fff; /* Màu chữ dễ đọc */
+  /* background-color: #f9f9f9;  */ /* Màu chữ dễ đọc */
   /* border: 1px solid #dcdcdc; */
   border-radius: 10px; /* Các góc bo tròn một chút */
-  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px; /* Hiệu ứng bóng mờ giống giấy */
-  font-family: 'Times New Roman', serif; /* Font chữ giống giấy */
-  line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px; /* Hiệu ứng bóng mờ giống giấy */ /* Font chữ giống giấy */
+ /* Khoảng cách giữa các dòng chữ */
   /* background-image: linear-gradient(white, #f1f1f1);  */
   position: relative;
   text-align: start;
   margin-bottom: 2px;
   margin-top: 10px;
-  font-size: 20px;
+  /* font-size: 20px; */
 
   /* height: 200px; */
-  max-height: 500px;
+  height: 320px;
   overflow-wrap: break-word;
   word-break: break-word;
   background-color: #320d3d;
+
+  color: #f1f1f1; /* Màu chữ sáng */
+  font-family: 'Roboto', sans-serif; /* Font chữ dễ đọc */
+  font-size: 21px; /* Cỡ chữ hợp lý */
+  line-height: 1.6;
 }
 .question-section-question::before {
   content: "©Success Quiz"; /* Watermark */
@@ -267,16 +284,40 @@
   }
   .question-section-question {
     width: 100%;
-    font-weight: 500;
+    /* font-weight: 500; */
     /* height: 300px; */
     /* max-height: 450px; */
+    font-size: 23px;
+    font-weight: 400;
+    /* height: 400px ; */
+  }
+  .question-section-question span{
+    /* padding-top: 10px; */
+  }
+  .student-question-container .option-button.selected.option-button1 {
+    background-color: #2d71ab !important; /* Giữ màu nền của option 1 */
+  }
+  
+  .student-question-container .option-button.selected.option-button2 {
+    background-color: #319da5 !important; /* Giữ màu nền của option 2 */
+  }
+  
+  .student-question-container .option-button.selected.option-button3 {
+    background-color: #efa63b !important; /* Giữ màu nền của option 3 */
+  }
+  
+  .student-question-container .option-button.selected.option-button4 {
+    background-color: #d4536d !important; /* Giữ màu nền của option 4 */
+  }
+  .student-question-container .option-button.selected:hover {
+    background-color: inherit; /* Giữ nguyên màu nền khi hover trên option đã chọn */
   }
   .student-question-container .question-section p{
     margin: 0;
     left: 45%;
   }
  .student-question-container .option-button{
-  /* height: 25%; */
+  padding: 30px 30px;
  }
  .student-question-container .options-section{
   margin-top: 10px;
@@ -310,6 +351,8 @@
     word-break: break-word;
     max-height: 300px;
   }
-
+  .student-question-container .option-button{
+     padding: 15px 20px;
+   }
   }
   

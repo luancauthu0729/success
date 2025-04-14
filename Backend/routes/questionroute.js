@@ -59,7 +59,7 @@ router.post('/submit',checktoken, async (req, res) => {
         score++;
       }
     }
-    console.log(req.user)
+    // console.log(req.user)
     res.json({ username, score, category ,studentId:req.user.userId });
   } catch (err) {
     console.error(err);

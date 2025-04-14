@@ -8,7 +8,7 @@ router.post('/add', async (req, res) => {
 
     // Kiểm tra xem category đã tồn tại chưa
     const existingScore = await Score.findOne( {category });
-     console.log("co ton tai khong",existingScore)
+    //  console.log("co ton tai khong",existingScore)
     if (existingScore) {
       // Nếu category đã tồn tại, cập nhật score
    await Score.findOneAndUpdate(

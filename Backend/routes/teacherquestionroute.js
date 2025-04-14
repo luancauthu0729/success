@@ -35,7 +35,7 @@ router.post('/add/:category', checkToken, async (req, res) => {
 
 router.get('/my-questions/:category', checkToken, async (req, res) => {
   try {
-    console.log("User Code:", req.user.code);
+    // console.log("User Code:", req.user.code);
 
     // Lấy role và ID của user
     const userId = req.user.userId;
@@ -74,7 +74,7 @@ router.get('/my-questions/:category', checkToken, async (req, res) => {
       category: req.params.category,
     });
 
-    console.log(questions);
+    // console.log(questions);
     res.json(questions);
   } catch (err) {
     res.status(500).json({ message: err.message });

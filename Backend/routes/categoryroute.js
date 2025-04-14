@@ -39,7 +39,7 @@ router.get('/all', checkToken, async (req, res) => {
       // console.log(StudentSignUpData.instituteCode)
     // const checkStudent = StudentSignUpData?
     if(StudentSignUpData){
-      console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
+      // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
       const classData =  await classes.find({
         studentIds: { $in: StudentSignUpData._id}
       });
@@ -51,7 +51,7 @@ router.get('/all', checkToken, async (req, res) => {
   
       res.status(200).json(categories);
     }else{
-      console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
+      // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
       const categories = await Category.find({
         instituteCode: { $in: StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode }
       });

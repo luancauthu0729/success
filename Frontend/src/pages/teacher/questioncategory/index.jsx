@@ -16,7 +16,7 @@ const CategoryManagement = () => {
     fetchCategories();
     fetchClasses();
   }, []);
-  console.log(classId);
+  // console.log(classId);
   useEffect(() => {
     if (classId) {
       // Tự động chọn lớp có category tương ứng từ params
@@ -34,22 +34,25 @@ const CategoryManagement = () => {
  },[selectedClass])
   const fetchCategories = async () => {
     try {
+      console.log("chay roi",selectedClass)
       const response = await axios.get('/categories/all', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
       // Nếu có category từ URL, lọc categories tương ứng
-      if (classId) {
+      if (classId && !selectedClass) {
         const filteredCategories = response.data.filter(
           category => category.classId === classId
         );
         setCategories(filteredCategories);
-      } else if(selectedClass){
+      } else if(selectedClass ){
+        console.log("fillter",selectedClass)
         // Nếu không có category từ URL, lấy tất cả categories
         const filteredCategories = response.data.filter(
           category => category.classId === selectedClass
         );
+        console.log("fillter",filteredCategories)
         setCategories(filteredCategories);
       }else{
         setCategories(response.data);

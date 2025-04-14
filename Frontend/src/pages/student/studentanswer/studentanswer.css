@@ -269,6 +269,7 @@
 .scrollable-container::-webkit-scrollbar {
 	width: 8px;
 	background-color: #F5F5F5;
+  display: none;
 }
 
 .scrollable-container::-webkit-scrollbar-track {
@@ -292,6 +293,7 @@
 .student-answer-container .options-section::-webkit-scrollbar {
 	width: 8px;
 	background-color: #F5F5F5;
+  display: none;
 }
 
 .student-answer-container .options-section::-webkit-scrollbar-track {
