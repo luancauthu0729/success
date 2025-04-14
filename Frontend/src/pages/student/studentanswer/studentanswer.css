@@ -332,10 +332,12 @@
   .answer-section .option-button{
     padding: 15px 20px;
   }
-  .explanation{
-    /* max-height:300px ; */
-    /* overflow: scroll; */
-    /* height: 250px; */
+  .student-answer-container .explanation{
+   height: fit-content;
+   
+  }
+  .student-answer-container .scrollable-container{
+    max-height: 10vh;
   }
   .navigation-section{
     margin-top: 0px;
