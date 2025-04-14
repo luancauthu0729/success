@@ -8,6 +8,8 @@ html, body {
   height: 100%; /* Đảm bảo phần tử chiếm hết chiều cao */
   margin: 0; /* Loại bỏ margin mặc định */
   overflow-x: hidden; /* Ngừng cuộn trang */
+   touch-action: none; /* Ngăn chạm kéo */
+  overscroll-behavior: none;
 }
 button {
   touch-action: manipulation;
