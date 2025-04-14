@@ -74,6 +74,8 @@ const StudentAnswer = () => {
   const handleNext = () => {
     if (currentQuestion + 1 < questions.length) {
       setCurrentQuestion(currentQuestion + 1);
+    }else{
+      navigate('/studentdashboard')
     }
   };
 
@@ -159,7 +161,7 @@ const StudentAnswer = () => {
         <div className="explanation">
           {/* <h4>Giải thích:</h4> */}
           <MathJax>
-          <div style={{ maxHeight: '30vh', overflowY: 'auto' }} className='scrollable-container'>
+          <div style={{ maxHeight:'200px' ,overflowY: 'auto' }} className='scrollable-container'>
    <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].explanation.replace(/\n/g, '<br/>') }} />
 </div>
         
@@ -179,7 +181,7 @@ const StudentAnswer = () => {
           </button>
           <button
             onClick={handleNext}
-            disabled={currentQuestion + 1 === questions.length}
+            // disabled={currentQuestion + 1 === questions.length}
             className="nav-button"
           >
            {currentQuestion + 1 === questions.length?`Hết`:`Tiếp >`}

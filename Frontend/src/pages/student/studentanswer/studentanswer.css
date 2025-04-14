@@ -174,7 +174,7 @@
   background-color: #8D66AF !important;
 
 }
-.explanation {
+.student-answer-container .explanation {
   width: 90%;
   margin: auto;
   padding: 10px;
@@ -188,8 +188,11 @@
   /* overflow: scroll !important; */
   height: 300px;
   max-height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.explanation {
+.student-answer-container .explanation {
   color: white;
   font-weight: 550;
   font-size: 20px;
@@ -200,7 +203,7 @@
   word-break: break-word;
   background-color: #320d3d
 }
-.explanation::before {
+.student-answer-container .explanation::before {
   content: "©Success Quiz"; /* Watermark */
   position: absolute;
   top: 50%;
@@ -211,7 +214,7 @@
   pointer-events: none; /* Không làm ảnh hưởng đến việc tương tác với nội dung */
   z-index: 1000;
 }
-.explanation{
+.student-answer-container .explanation{
  position: relative;
  text-align: start;
 }
@@ -333,12 +336,15 @@
     padding: 15px 20px;
   }
   .student-answer-container .explanation{
-   height: fit-content;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
    
   }
-  .student-answer-container .scrollable-container{
+  /* .student-answer-container .scrollable-container{
     max-height: 10vh;
-  }
+  } */
   .navigation-section{
     margin-top: 0px;
   }
@@ -360,7 +366,15 @@
   }
 }
 
-
+@media (max-height: 750px) {
+  .student-answer-container .scrollable-container{
+    max-height: 100px !important;
+  }
+  .student-answer-container .explanation span{
+    height: 100%;
+  }
+ }
+ 
 .checkmark {
   position: absolute;
   top: 5px;
