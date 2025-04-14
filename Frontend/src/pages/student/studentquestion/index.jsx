@@ -12,6 +12,7 @@ const StudentQuestion = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [loading, setLoading] = useState(true); // Thêm trạng thái loading
+  const  [hideAnswer,setHideAnswer] = useState(true);
   const navigate = useNavigate();
 
   const shuffleArray = array => {
@@ -72,7 +73,9 @@ const StudentQuestion = () => {
       ]);
     }
   };
-
+ const handleHideAnswer  =()=>{
+  setHideAnswer(!hideAnswer);
+ }
   const handleNext = () => {
     if (currentQuestion + 1 < questions.length) {
       setCurrentQuestion(currentQuestion + 1);
@@ -125,8 +128,10 @@ const StudentQuestion = () => {
         <div className="question-section">
           <div className='question-section-conatiner'>
           <div >
+        
           <p>{currentQuestion + 1}/{questions.length}</p>{' '}
           <div className="question-section-question">
+          <div className='question-section-question-translate' onClick={handleHideAnswer}>🌐</div>
             <MathJax>
               <div
                 style={{ maxHeight: '300px', overflowY: 'auto' }}
@@ -135,10 +140,13 @@ const StudentQuestion = () => {
                 <div
                   className="Explanation-content"
                   dangerouslySetInnerHTML={{
-                    __html: questions[currentQuestion].question.replace(
+                    __html:!hideAnswer?questions[currentQuestion].question.replace(
                       /\n/g,
                       '<br/>'
-                    ),
+                    ):questions[currentQuestion].question.replace(
+                      /\n/g,
+                      '<br/>'
+                    ).replace(/\s*\(.*?\)/, '').trim(),
                   }}
                 />
               </div>
