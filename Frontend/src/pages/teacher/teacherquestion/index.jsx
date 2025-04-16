@@ -194,6 +194,7 @@ const QuestionManagement = () => {
           await axios.post(
             '/teacherquestions/add/' + categoryId,
             {
+              categoryId,
               category,
               question: question.question,
               options: question.options,
