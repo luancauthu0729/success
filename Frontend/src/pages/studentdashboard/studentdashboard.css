@@ -74,7 +74,7 @@
   margin: 10px 0;
 }
 
-.view-more {
+.dashboard-container .view-more {
   display: inline-block;
   margin-top: 12px;
   color: #007bff;
@@ -87,6 +87,7 @@
   transition: background 0.3s ease, color 0.3s ease;
   cursor: pointer;
   margin-right: 10px;
+  margin-bottom: 20px;
 }
 
 .view-more:hover {

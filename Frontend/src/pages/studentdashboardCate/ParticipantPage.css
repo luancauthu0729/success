@@ -72,3 +72,73 @@
 .Accuracy-title{
  text-align: right !important;
 }
+@media (max-width: 600px) {
+  .modal-title{
+    font-size: 20px;
+    word-break: break-word;
+  }
+  .checkbox-container{
+    width: 120px;
+    /* height: 50px; */
+    text-align: center;
+  }
+   .table-hide-mobile{
+    display: none;
+   }
+   .table-open-mobile{
+    display: block;
+   }
+   .Accuracy-title{
+    text-align: center !important;
+   }
+   .CircularProgressbarContainer{
+    width: 50px !important;
+    height: 50px !important;
+   }
+   thead{
+    font-size: 11px;
+   }
+   .modal-body{
+    padding: 10px;
+   }
+   .participant-page{
+    padding:10px
+   }
+ }
+ @media (max-width: 990px) {
+  .table-hide-mobile{
+   display: none;
+  }
+  .table-open-mobile{
+   display: block;
+  }
+  .Accuracy-title{
+   text-align: center !important;
+  }
+  .CircularProgressbarContainer{
+   width: 50px !important;
+   height: 50px !important;
+  }
+  thead{
+   font-size: 11px;
+  }
+  .modal-body{
+   padding: 10px;
+  }
+  .participant-page{
+   padding:10px
+  }
+}
+
+ @media (max-height: 750px) {
+  /* thead{
+    font-size: 5px;
+   } */
+    thead{
+      font-size: 10px;
+     }
+   .participant-table td {
+    font-size: 10px;
+   }
+ 
+ }

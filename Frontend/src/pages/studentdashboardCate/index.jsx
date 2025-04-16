@@ -40,10 +40,10 @@ console.log(mydata)
              <th>Hạng</th>
             <th>Tên</th>
             <th className='Accuracy-title'>Tỉ lệ</th>
-            <th>Điểm</th>
+            {/* <th>Điểm</th> */}
             <th>Tổng Điểm</th>
             <th>Lượt làm bài</th>
-            {/* <th>Actions</th> */}
+            <th>Trường</th>
           </tr>
         </thead>
         <tbody>
@@ -58,21 +58,22 @@ console.log(mydata)
 </td>
                 <td>{`${participant.user.fname} ${participant.user.lname}`}</td>
                 <td className='td-progress-bar'>
-                  <div className="progress-bar-container">
+                  <div className="progress-bar-container table-hide-mobile">
                     <div
                       className="progress-bar"
                       style={{ width: `${accuracy}%` }}
                     ></div>
                   </div>
                   <div style={{ width: 100, height: 100 }} className='CircularProgressbarContainer'>
-                  <CircularProgressbar value={accuracy} text={`${accuracy}%`} />
+                  <CircularProgressbar value={accuracy} text={`${participant.correctanswer}/${participant.totalQuest}`} />
                  </div>
              
                   {/* {accuracy}%  */}
                 </td>
-                <td>{participant.correctanswer}/{participant.totalQuest}</td>
+                {/* <td>{participant.correctanswer}/{participant.totalQuest}</td> */}
                 <td>{participant.score}</td>
                 <td>{participant.count} lần</td>
+                <td>{participant.user.school}</td>
                 {/* <td>
                   <button className="evaluate-button">Evaluate</button>
                 </td> */}
@@ -95,21 +96,22 @@ console.log(mydata)
 </td>
         <td>{mydata[0].user.fname+" "+mydata[0].user.lname}</td>
                 <td className='td-progress-bar'>
-                  <div className="progress-bar-container">
+                  <div className="progress-bar-container table-hide-mobile">
                     <div
                       className="progress-bar"
                       style={{ width: `${((mydata[0].correctanswer / mydata[0].totalQuest) * 100).toFixed(0)}%` }}
                     ></div>
                   </div>
                   <div style={{ width: 100, height: 100 }} className='CircularProgressbarContainer'>
-                  <CircularProgressbar value={((mydata[0].correctanswer / mydata[0].totalQuest) * 100).toFixed(0)} text={`${((mydata[0].correctanswer / mydata[0].totalQuest) * 100).toFixed(0)}%`} />
+                  <CircularProgressbar value={((mydata[0].correctanswer / mydata[0].totalQuest) * 100).toFixed(0)} text={`${mydata[0].correctanswer}/${mydata[0].totalQuest}`} />
                  </div>
              
                   {/* {accuracy}%  */}
                 </td>
-                <td>{mydata[0].correctanswer}/{mydata[0].totalQuest}</td>
+                {/* <td>{mydata[0].correctanswer}/{mydata[0].totalQuest}</td> */}
                 <td>{mydata[0].score}</td>
                 <td>{mydata[0].count} lần</td>
+                <td>{mydata[0].user.school} lần</td>
       </tr>
         </tbody>
       </table>

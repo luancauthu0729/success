@@ -18,7 +18,7 @@ const StudentDashboard = () => {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
-     });
+     });    
      alert('Cập nhật Thành Công');
      fetchStudent();
     } catch (error) {
@@ -91,7 +91,7 @@ const StudentDashboard = () => {
           {/* <h3>{localStorage.getItem('institute')}</h3> */}
           <p>Kiểm tra tiến độ, làm bài và bứt phá bảng xếp hạng!</p>
         </div>
-        <div className="my-quizzes my-quizzes-moblie">
+        {/* <div className="my-quizzes my-quizzes-moblie">
           <h2>📚 Lớp Của Tôi</h2>
           {classes.length > 0 ? (
             <ul>
@@ -109,7 +109,7 @@ const StudentDashboard = () => {
           ) : (
             <p>No quizzes available from your institute.</p>
           )}
-        </div>
+        </div> */}
         <div className="dashboard-flex">
           {/* <section className="dashboard-card quizzes">
             <h2>🔥Bài Kiểm Tra Miễn Phí</h2>
@@ -206,6 +206,12 @@ const StudentDashboard = () => {
 >
   Nhấn để Copy Link
 </button>
+   <h2>🎁 Mã Học Sinh</h2>
+   <h4>{ localStorage.getItem('id')}</h4>
+    <p>Dùng Mã này gửi cho giáo viên để được thêm vào lớp</p>
+            <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('id'))}}>
+      Nhấn để Copy
+    </button> 
           </section>
         </div>
 

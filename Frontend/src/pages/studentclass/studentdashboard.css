@@ -69,9 +69,12 @@
   display: inline-block;
   margin-right: 20px;
   margin-left: 20px;
-  background-color: rgb(71, 236, 56);
+  background-color: #FF9800;
 }
-
+.checkbox-container-cancel{
+  background-color: #4CAF50;
+  font-size: 15px;
+}
 .styled-checkbox {
   margin-right: 8px;
   cursor: pointer;
@@ -200,6 +203,9 @@
  .dashboard-flex{
   flex-direction: column;
   gap:10px
+ }
+ .dashboard-class-container .leaderboard{
+   order: 2;
  }
  /* .my-quizzes{
   display: none;

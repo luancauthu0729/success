@@ -21,10 +21,10 @@ function MyVerticallyCenteredModal(props) {
           {props.title}
         </Modal.Title>
           {/* <Button onClick={props.onHide}>Bảng Xếp Hạng</Button> */}
-      <div className="checkbox-container">
+  <div className={`checkbox-container ${!props.checkbox?'checkbox-container-cancel':''}`}>
   <label>
-    <input type="checkbox"  className="styled-checkbox"/>
-   Xáo câu
+    <input type="checkbox"  checked={props.checkbox}  onChange={(e) => props.checkOnChange(e.target.checked)}  className="styled-checkbox"/>
+   {props.checkbox?`Đang Trộn`:`Không trộn`} 
   </label>
 </div>
         <Button onClick={()=>{props.onHide; navigate('/studentquestion/' + props.categoryId+"/"+props.category);} }>Làm bài</Button>
@@ -50,6 +50,7 @@ const StudentClass = () => {
   const { classId } = useParams();
   const [categories, setCategories] = useState([]);
   const [leaderCategories, setLeaderCategories] = useState([]);
+  const [checkbox, setCheckBox] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
   const [infoClass, setInfoClass]= useState({});
   // const [scores, setScores] = useState([]);
@@ -166,7 +167,7 @@ const StudentClass = () => {
               Xem Toàn Bộ
             </Link>
           </section>
-          <section className="dashboard-card leaderboard">
+          <section className="dashboard-card">
             <h2>🎓  Thông Tin Lớp Học</h2>
             <h5> {`🧑‍🏫Giáo Viên : ${infoClass.teacherName}`}</h5>
             <h5> {`📖Tên Lớp : ${infoClass.className}`}</h5>
@@ -214,10 +215,12 @@ const StudentClass = () => {
                   <><MyVerticallyCenteredModal
                   show={modalShow}
                   onHide={() => setModalShow(false)}
+                  checkOnChange={(data)=>{setCheckBox(data)}}
                   title={quiz.category}
                   category={quiz.category}
                   categoryId={quiz._id}
                   data={leaderCategories}
+                  checkbox={checkbox}
                 />
                   <li
                     className="cannotclickbtn"
