@@ -45,7 +45,7 @@ module.exports.signupstudent = async (req, res) => {
       school,
       password: hashedPassword,
       myReferralCode,
-      referralCode, // Lưu referralCode vào DB
+      referralCode:referralCode?referralCode:'', // Lưu referralCode vào DB
     });
 
     return res.status(200).json({ message: 'Student Signup Successful', referralCode });
@@ -130,7 +130,25 @@ module.exports.studentLogin = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
+module.exports.studentGetInfo = async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    let user = await studentSignUp.findById(req.user.userId);
+     user.password=undefined;
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+module.exports.studentUpdateInfo = async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    const  user = await studentSignUp.findByIdAndUpdate(req.user.userId,req.body, { new: true });
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 module.exports.teacherLogin = async (req, res) => {
   try {
     const { email, password } = req.body;

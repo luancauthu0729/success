@@ -167,7 +167,7 @@ const CategoryManagement = () => {
             {categories.map(category => (
               <li key={category._id}>
                 <Link
-                  to={`/teacherquestion/${category.category}`}
+                  to={`/teacherquestion/${category._id}/${category.category}`}
                   className="category-link"
                 >
                   {category.category} | {classes.find(classs => classs._id === category.classId)?.className || 'None'}

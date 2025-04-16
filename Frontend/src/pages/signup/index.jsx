@@ -44,10 +44,10 @@ const Signup = () => {
   const handleSubmit = async e => {
     e.preventDefault();
 
-    if (!formData.isGuest && !formData.instituteCode) {
-      toast.error('Institute Code is required for student signup.');
-      return;
-    }
+    // if (!formData.isGuest && !formData.instituteCode) {
+    //   toast.error('Institute Code is required for student signup.');
+    //   return;
+    // }
 
     if (formData.password !== formData.confirmpassword) {
       toast.error("Passwords don't match");
@@ -70,12 +70,12 @@ const Signup = () => {
     <div className="login-section">
       <ToastContainer position="top-right" autoClose={3000} />
       <div className="signup-container">
-        <h2>Sign Up as a Student</h2>
+        <h2>Đăng Ký cho Học Sinh</h2>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
             name="fname"
-            placeholder="First Name"
+            placeholder="Họ"
             value={formData.fname}
             onChange={handleChange}
             required
@@ -83,7 +83,7 @@ const Signup = () => {
           <input
             type="text"
             name="lname"
-            placeholder="Last Name"
+            placeholder="Tên"
             value={formData.lname}
             onChange={handleChange}
             required
@@ -99,7 +99,7 @@ const Signup = () => {
           <input
             type="password"
             name="password"
-            placeholder="Password"
+            placeholder="Mật Khẩu"
             value={formData.password}
             onChange={handleChange}
             required
@@ -107,7 +107,7 @@ const Signup = () => {
           <input
             type="password"
             name="confirmpassword"
-            placeholder="Confirm Password"
+            placeholder="Nhập lại Mật Khẩu"
             value={formData.confirmpassword}
             onChange={handleChange}
             required
@@ -115,7 +115,7 @@ const Signup = () => {
           <input
             type="text"
             name="school"
-            placeholder="School"
+            placeholder="THCS Hồi Đó"
             value={formData.school}
             onChange={handleChange}
             required
@@ -123,12 +123,12 @@ const Signup = () => {
           <input
             type="text"
             name="referralCode"
-            placeholder="Referral Code"
+            placeholder="Mã giới Thiệu (không bắt buộc)"
             value={formData.referralCode}
             onChange={handleChange}
-            required
+            // required
           />
-          {!formData.isGuest && (
+          {/* {!formData.isGuest && (
             <input
               type="text"
               name="instituteCode"
@@ -137,8 +137,8 @@ const Signup = () => {
               onChange={handleChange}
               required
             />
-          )}
-          <label className="checkbox-label">
+          )} */}
+          {/* <label className="checkbox-label">
             <input
               type="checkbox"
               name="isGuest"
@@ -146,11 +146,11 @@ const Signup = () => {
               onChange={handleChange}
             />
             Sign up as a Guest
-          </label>
-          <button type="submit">Sign Up</button>
+          </label> */}
+          <button type="submit">Đăng Ký</button>
         </form>
         <Link to="/login" className="accountnot">
-          Already have an account? Login
+          Bạn đã có tài khoản? Đăng nhập
         </Link>
       </div>
     </div>

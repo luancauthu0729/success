@@ -94,8 +94,8 @@ const TeacherDashboard = () => {
             <h2>👩‍🎓 Học Sinh Của Bạn</h2>
             {students.length > 0 ? (
               <>
-                <ul>
-                  {students.map((student, i) => (
+                {/* <ul>
+                  {students.slice(0, 5).map((student, i) => (
                     <li key={student._id}>
                       <strong>{i + 1}. </strong>
                       <strong>
@@ -103,7 +103,7 @@ const TeacherDashboard = () => {
                       </strong>
                     </li>
                   ))}
-                </ul>
+                </ul> */}
                 <p onClick={() => navigate('/studentlist')} className="view-more-btn">
                   Xem Tất Cả Học Sinh 
                 </p>
@@ -194,20 +194,25 @@ const TeacherDashboard = () => {
             <h2>📚 Quản Lý Nội Dung</h2>
             <p>Xem trước và chỉnh sửa các bài kiểm tra</p>
             <p>Quản lý các bài kiểm tra thuộc các lớp khác nhau</p>
-            <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
-              Xem Môn
-            </p>
+            <div className='teacher-dashboard-btn-content'>
             <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
-              Xem Lớp
+              Chủ đề
             </p>
+            <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
+              Lớp Học
+            </p>
+            </div>
+         
+            
           </section>
           <section className="dashboard-card leaderboard">
             <h2>🎁 Mã Giới Thiệu</h2>
             <h4>{ localStorage.getItem('myReferralCode')}</h4>
             <p>Dùng mã này để giới thiệu bạn bè</p>
+            <div className='dashboard-teachers-refferal'>
             <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
       Nhấn để Copy
-    </button>
+          </button>
     <button 
   className="view-more" 
   onClick={() => {
@@ -219,6 +224,8 @@ const TeacherDashboard = () => {
 >
   Nhấn để Copy Link
 </button>
+            </div>
+     
           </section>
         </div>
       </div>

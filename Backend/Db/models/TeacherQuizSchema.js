@@ -7,6 +7,7 @@ const TeacherQuizSchema = Schema({
   category: { type: String, default: 'G K' },
   explanation:{type:String,default:''},
   instituteCode: { type: String, required: true },
+  categoryId: { type: String, required: true },
   createdBy: { type: String, required: true },
 });
 const Question = model('teacherquestions', TeacherQuizSchema);

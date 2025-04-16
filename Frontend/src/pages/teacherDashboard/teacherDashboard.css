@@ -95,7 +95,9 @@
   color: #3949ab;
   text-decoration: underline;
 }
-
+.dashboard-teachers-refferal{
+  display: flex;
+}
 .view-more-btn {
   display: inline-block;
   margin-top: 12px;
@@ -103,11 +105,15 @@
   font-size: 14px;
   font-weight: bold;
   text-decoration: none;
-  padding: 8px 15px;
+  padding: 10px 15px;
   border: 2px solid #007bff;
   border-radius: 6px;
   transition: background 0.3s ease, color 0.3s ease;
-  margin-left: 10px;
+ 
+}
+.teacher-dashboard-btn-content{
+  display: flex;
+  gap: 15px;
 }
 .view-more-btn-add {
   /* display: inline-block; */
@@ -120,6 +126,7 @@
   border: 2px solid #007bff;
   border-radius: 6px;
   transition: background 0.3s ease, color 0.3s ease;
+  margin-left: 10px;
 }
 .view-more-btn:hover {
   background: #007bff;

@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import  { MathJax } from 'better-react-mathjax'
 const StudentAnswer = () => {
-  const { category } = useParams();
+  const { categoryId } = useParams();
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
 
@@ -31,7 +31,7 @@ const StudentAnswer = () => {
         }
 
         const response = await axios.get(
-          `/teacherquestions/my-questions/${category}`,
+          `/teacherquestions/my-questions/${categoryId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -47,7 +47,7 @@ const StudentAnswer = () => {
     };
 
     fetchQuestions();
-  }, [category]);
+  }, [categoryId]);
 
   const handleAnswer = selectedOption => {
     const updatedSelectedOptions = [...selectedOptions];

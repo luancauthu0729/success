@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 const StudentScore = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { score, category, count,totalScore } = location.state || {};
+  const { score, category, count,totalScore,categoryId,correctanswer ,totalQuest} = location.state || {};
   const username = localStorage.getItem('username');
   const studentId = localStorage.getItem('id');
   const instituteCode = localStorage.getItem('code');
@@ -14,10 +14,13 @@ const StudentScore = () => {
     axios.post('/score/add', {
       name: username,
       score,
-      maxscore: count,
+      maxscore: totalScore,
+      correctanswer,
+      totalQuest,
       category,
       studentId,
       instituteCode,
+      categoryId
     });
   };
 
@@ -27,7 +30,7 @@ const StudentScore = () => {
   };
   const goAnswer = () => {
     scorepost();
-    navigate(`/studentanswer/${category}`);
+    navigate(`/studentanswer/${categoryId}`);
   };
   return (
     <div className="scorePage-body">
@@ -45,6 +48,9 @@ const StudentScore = () => {
           </p>
           <p>
             <strong>Total Question:</strong> {count}
+          </p>
+          <p>
+            <strong>Total Correct: </strong> {correctanswer}
           </p>
         </div>
         <div className="scorePage-buttons-container">

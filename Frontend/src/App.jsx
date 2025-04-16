@@ -28,6 +28,7 @@ import CourseListPage from './pages/ListCourse/CourseListPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import CourseDetail from './pages/DetailCourse/CourseDetail';
 import ParticipantPage from './pages/studentdashboardCate';
+import StudentClass from './pages/studentclass';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -155,6 +156,7 @@ const App = () => {
           <Route path="/quiz/:id" element={<Quiz />} />
           <Route path="/results" element={<Result />} />
           <Route path="/studentdashboard" element={<StudentDashboard />} />
+          <Route path="/studentclass/:classId" element={< StudentClass/>} />
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
           <Route path="/teacherparticipant" element={<ParticipantPage />} />
           <Route path="/studentlist" element={<StudentList />} />
@@ -164,10 +166,10 @@ const App = () => {
           <Route path="/teacherclass" element={<ClassManagement />} />
           <Route path="/listcourse" element={<CourseListPage />} />
           <Route path="/detailcourse" element={<CourseDetail />} />
-          <Route path="/studentquestion/:category" element={<StudentQuestion />} />
+          <Route path="/studentquestion/:categoryId/:category" element={<StudentQuestion />} />
           <Route path="/studentscore" element={<StudentScore />} />
-          <Route path="/studentanswer/:category" element={<StudentAnswer />} />
-          <Route path="/teacherquestion/:category" element={<QuestionManagement />} />
+          <Route path="/studentanswer/:categoryId" element={<StudentAnswer />} />
+          <Route path="/teacherquestion/:categoryId/:category" element={<QuestionManagement />} />
         </Route>
 
         <Route path="/leaderboard" element={<Leaderboard />} />

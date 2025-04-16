@@ -6,7 +6,7 @@ import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
 import { Globe } from 'phosphor-react';
 const StudentQuestion = () => {
-  const { category } = useParams();
+  const { categoryId,category } = useParams();
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -36,7 +36,6 @@ const StudentQuestion = () => {
  
         handleHideAnswer();
 
-
     }
   };
   const handleHoldAnswer = ()=>{
@@ -53,7 +52,7 @@ const StudentQuestion = () => {
         }
 
         const response = await axios.get(
-          `/teacherquestions/my-questions/${category}`,
+          `/teacherquestions/my-questions/${categoryId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -70,7 +69,7 @@ const StudentQuestion = () => {
     };
 
     fetchQuestions();
-  }, [category]);
+  }, [categoryId]);
 
   const handleAnswer = selectedOption => {
     const updatedSelectedOptions = [...selectedOptions];
@@ -118,6 +117,7 @@ const StudentQuestion = () => {
         username,
         answers,
         category: category,
+        categoryId:categoryId
       });
       navigate('/studentscore', {
         state: {
@@ -125,6 +125,10 @@ const StudentQuestion = () => {
           category: category,
           count: currentQuestion + 1,
           totalScore: response.data.totalScore,
+          categoryId:categoryId,
+          correctanswer: response.data.correctanswer,
+          totalQuest:response.data.totalQuest
+          
         },
       });
     } catch (error) {

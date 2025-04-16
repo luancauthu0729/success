@@ -9,6 +9,7 @@ const signUpSchema = Schema({
   role:{type: String,default:"teacher"},
   myReferralCode:{type: String, require:true, default:""} ,
   referralCode:{type: String, require:true, default:""} ,
+  createdAt: { type: Date, default: Date.now } 
 });
 const UserSignUp = model('TeacherSignUp', signUpSchema);
 

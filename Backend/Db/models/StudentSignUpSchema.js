@@ -2,15 +2,17 @@ const { Schema, model } = require('mongoose');
 const Institute = require('./InstituteSchema');
 
 const signUpSchema = Schema({
-  fname: { type: String, require: true },
-  lname: { type: String, require: true },
-  email: { type: String, require: true },
-  password: { type: String, require: true },
-  instituteCode: [{ type: String, require: true,default:[] }] ,
-  role:{ type: String, require: true,default:"student" },
-  school:{type: String, require:true, default:"Trường Đời"} ,
-  myReferralCode:{type: String, require:true, default:""} ,
-  referralCode:{type: String, require:true, default:""} ,
+  fname: { type: String, required: true },
+  lname: { type: String, required: true },
+  email: { type: String, required: true },
+  password: { type: String, required: true },
+  instituteCode: [{ type: String, required: true, default: [] }],
+  role: { type: String, required: true, default: "student" },
+  school: { type: String, required: true, default: "Trường Đời" },
+  myReferralCode: { type: String, required: true, default: "" },
+  referralCode: { type: String, default: "" },
+  gender: { type: Number, required: true, default: 0 },
+  createdAt: { type: Date, default: Date.now } 
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);
 

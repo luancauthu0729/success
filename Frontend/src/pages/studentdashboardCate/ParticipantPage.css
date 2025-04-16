@@ -1,6 +1,8 @@
 .participant-page {
   font-family: Arial, sans-serif;
   padding: 20px;
+  background-color: #fff9c4;
+  border-radius: 10px;
 }
 
 .title {
@@ -11,6 +13,7 @@
 .participant-table {
   width: 100%;
   border-collapse: collapse;
+  height: 300px;
 }
 
 .participant-table th,

@@ -7,9 +7,9 @@ const classes = require('../Db/models/ClassSchema');
 
 const router = express.Router();
 
-router.post('/add/:category', checkToken, async (req, res) => {
+router.post('/add/:categoryId', checkToken, async (req, res) => {
   try {
-    const { question, options, correctanswer,explanation } = req.body;
+    const { question, options, correctanswer,explanation,categoryId } = req.body;
     if (!req.user || req.user.role !== 'teacher') {
       return res.status(403).json({ message: 'Unauthorized' });
     }
@@ -21,6 +21,7 @@ router.post('/add/:category', checkToken, async (req, res) => {
       explanation,
       category: req.params.category,
       instituteCode: req.user.code,
+      categoryId,
       createdBy: req.user.userId,
     });
 
@@ -33,7 +34,7 @@ router.post('/add/:category', checkToken, async (req, res) => {
   }
 });
 
-router.get('/my-questions/:category', checkToken, async (req, res) => {
+router.get('/my-questions/:categoryId', checkToken, async (req, res) => {
   try {
     // console.log("User Code:", req.user.code);
 
@@ -48,10 +49,10 @@ router.get('/my-questions/:category', checkToken, async (req, res) => {
 
     // Tìm thông tin category
     const category = await Categorys.findOne({ 
-      category: req.params.category, 
+      _id: req.params.categoryId, 
       instituteCode: { $in: code }
     });
-
+console.log(category);
     if (!category) {
       return res.status(404).json({ message: "Category không tồn tại hoặc bạn không có quyền truy cập." });
     }
@@ -67,13 +68,13 @@ router.get('/my-questions/:category', checkToken, async (req, res) => {
     if (userRole === 'student' && !classData.studentIds.includes(userId)) {
       return res.status(403).json({ message: "Bạn không thuộc lớp học chứa category này." });
     }
-
+ console.log(req.params.categoryId)
+ console.log(code)
     // Truy vấn danh sách câu hỏi
     const questions = await Question.find({
-      instituteCode: { $in: code },
-      category: req.params.category,
+      categoryId:req.params.categoryId,
     });
-
+  console.log(questions);
     // console.log(questions);
     res.json(questions);
   } catch (err) {
@@ -83,12 +84,12 @@ router.get('/my-questions/:category', checkToken, async (req, res) => {
 
 router.post('/score', async (req, res) => {
   try {
-    const { username, answers, category } = req.body;
+    const { username, answers, category,categoryId } = req.body;
 
     let score = 0;
     let correctanswer=0
-    const totalScore = (await Categorys.findOne({category})).score;
-    const totalQuest = (await Question.find({ category })).length;
+    const totalScore = (await Categorys.findById(categoryId)).score;
+    const totalQuest = (await Question.find({ categoryId })).length;
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
@@ -101,7 +102,7 @@ router.post('/score', async (req, res) => {
       }
     }
 
-    res.json({ username, score, category,totalScore,totalQuest });
+    res.json({ username, score, category,totalScore,totalQuest,categoryId,correctanswer });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to calculate score' });

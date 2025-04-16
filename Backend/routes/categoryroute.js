@@ -71,6 +71,17 @@ router.get('/default', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get('/:classId', checkToken, async (req, res) => {
+  
+  const {classId} = req.params
+  console.log(classId);
+  try {
+    const categories = await Category.find({ classId});
+    res.status(200).json(categories);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 router.delete('/delete/:id', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {

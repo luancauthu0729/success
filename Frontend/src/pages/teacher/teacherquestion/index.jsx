@@ -8,7 +8,7 @@ import * as XLSX from 'xlsx';
 const QuestionManagement = () => {
   const questionInputRef = useRef(null);
   const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
-  const { category } = useParams();
+  const { categoryId,category } = useParams();
   const [questions, setQuestions] = useState([]);
   const [newQuestion, setNewQuestion] = useState('');
   const [options, setOptions] = useState(['', '', '', '']);
@@ -21,7 +21,7 @@ const QuestionManagement = () => {
   const fetchQuestions = async () => {
     try {
       const response = await axios.get(
-        `/teacherquestions/my-questions/${category}`,
+        `/teacherquestions/my-questions/${categoryId}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -36,7 +36,7 @@ const QuestionManagement = () => {
 
   useEffect(() => {
     fetchQuestions();
-  }, [category]);
+  }, [categoryId]);
 
   const handleEditQuestion = question => {
     setEditMode(true);
@@ -106,8 +106,9 @@ const QuestionManagement = () => {
         }
       } else {
         const response = await axios.post(
-          '/teacherquestions/add/' + category,
+          '/teacherquestions/add/' + categoryId,
           {
+            categoryId,
             category,
             question: newQuestion,
             options,
@@ -191,7 +192,7 @@ const QuestionManagement = () => {
       formattedData.forEach(async (question) => {
         try {
           await axios.post(
-            '/teacherquestions/add/' + category,
+            '/teacherquestions/add/' + categoryId,
             {
               category,
               question: question.question,
