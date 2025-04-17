@@ -33,7 +33,7 @@
 
 .progress-bar-container {
   width: 100%;
-  background-color: #f3f3f3;
+  background-color: #9b1a1a;
   border-radius: 10px;
   height: 20px;
 }
@@ -61,9 +61,13 @@
   justify-content: center;
   align-items: center;
   gap: 30px;
+  height: 100%;
 }
 .CircularProgressbar {
   width:100px;
+}
+.table-hide-pc{
+  display: none;
 }
 .CircularProgressbarContainer{
   display: flex;
@@ -79,7 +83,8 @@
   }
   .td-progress-bar{
     border-bottom:none !important;
-    display: block;
+   
+    height: 98%;
   }
   .checkbox-container{
     width: 120px;
@@ -98,7 +103,10 @@
    .CircularProgressbarContainer{
     width: 50px !important;
     height: 50px !important;
-   }
+    flex-direction: column;
+    gap:5px;
+    justify-content: flex-end;
+   }s
    thead{
     font-size: 11px;
    }
@@ -108,10 +116,16 @@
    .participant-page{
     padding:10px
    }
+   .table-hide-pc{
+    display: block;
+   }
  }
  @media (max-width: 990px) {
   .table-hide-mobile{
    display: none;
+  }
+  .CircularProgressbarContainer-text{
+    font-size: 8px;
   }
   .table-open-mobile{
    display: block;
@@ -120,8 +134,8 @@
    text-align: center !important;
   }
   .CircularProgressbarContainer{
-   width: 50px !important;
-   height: 50px !important;
+   width: 60px !important;
+   height: 60px !important;
   }
   thead{
    font-size: 11px;

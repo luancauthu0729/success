@@ -65,7 +65,8 @@ console.log(mydata)
                     ></div>
                   </div>
                   <div style={{ width: 100, height: 100 }} className='CircularProgressbarContainer'>
-                  <CircularProgressbar value={accuracy} text={`${participant.correctanswer}/${participant.totalQuest}`} />
+                  <CircularProgressbar value={accuracy} text={`${accuracy+"%"}`} />
+                   <div className='CircularProgressbarContainer-text table-hide-pc'>{participant.correctanswer}/{participant.totalQuest}</div>
                  </div>
              
                   {/* {accuracy}%  */}
