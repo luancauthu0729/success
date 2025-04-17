@@ -19,7 +19,7 @@
 .participant-table th,
 .participant-table td {
   border-top: 1px solid #ddd; /* Viền trên */
-  border-bottom: 1px solid #ddd; /* Viền dưới */
+  /* border-bottom: 1px solid #ddd; */
   border-left: none;  /* Loại bỏ viền trái */
   border-right: none;
   padding: 10px;
@@ -76,6 +76,9 @@
 .Accuracy-title{
  text-align: right !important;
 }
+.participant-table td{
+  font-size: 20px;
+}
 @media (max-width: 990px) {
   .table-hide-mobile{
    display: none;
@@ -109,11 +112,12 @@
     word-break: break-word;
   }
   .modal-content .lb-category{
-    font-size: 10px;
+    font-size: 9px;
     gap:5px;
     /* justify-content:space-around; */
     margin-top:0px;
     margin-bottom: 10px;
+    grid-template-columns: repeat(4, 1fr);
   }
   .participant-table td{
     padding: 5px;
@@ -162,7 +166,7 @@
  }
 
 
- @media (max-height: 750px) {
+ @media (max-height: 750px) and (max-width: 600px) {
   /* thead{
     font-size: 5px;
    } */
@@ -172,5 +176,12 @@
    .participant-table td {
     font-size: 8px;
    }
+   .checkbox-container{ 
+    font-size: 12px !important;
+   }
+   .modal-content .lb-category{
+    font-size: 9px;
+
+  }
  
  }
