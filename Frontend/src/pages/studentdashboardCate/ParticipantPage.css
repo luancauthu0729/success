@@ -110,8 +110,8 @@
   }
   .modal-content .lb-category{
     font-size: 10px;
-    gap:10px;
-    justify-content:space-around;
+    gap:5px;
+    /* justify-content:space-around; */
     margin-top:0px;
     margin-bottom: 10px;
   }
