@@ -12,7 +12,9 @@ const signUpSchema = Schema({
   myReferralCode: { type: String, required: true, default: "" },
   referralCode: { type: String, default: "" },
   gender: { type: Number, required: true, default: 0 },
-  createdAt: { type: Date, default: Date.now } 
+  createdAt: { type: Date, default: Date.now } ,
+  province: { type: String, required: true,default:"Quận Chúa" },
+  district: { type: String, required: true ,default:"Tỉnh Cơn Mê"},
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);
 

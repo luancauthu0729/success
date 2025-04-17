@@ -11,7 +11,7 @@ const instituteRoute = require('./instituteroute');
 const listRoute = require('./listroute');
 const scoreRoute = require('./scoreroute');
 const classRoute = require('./classroute')
-
+const schoolRoute =require('./schoolroute')
 router.use('/questions', questionroute);
 router.use('/leaderboard', leaderboardroute);
 router.use('/user', usersignroute);
@@ -22,5 +22,5 @@ router.use('/categories', categoryRoute);
 router.use('/class', classRoute);
 router.use('/list', listRoute);
 router.use('/score', scoreRoute);
-
+router.use('/school',schoolRoute)
 module.exports = router;
