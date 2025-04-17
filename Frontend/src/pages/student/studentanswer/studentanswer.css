@@ -216,7 +216,7 @@
 }
 .student-answer-container .explanation{
  position: relative;
- text-align: start;
+ text-align: justify;
 }
 .Explanation-content{
   user-select: none !important;
