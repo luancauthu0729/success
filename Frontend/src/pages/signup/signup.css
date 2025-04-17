@@ -32,6 +32,16 @@ form input {
   background-color: #ffffff;
 }
 
+form select {
+  width: 95%;
+  padding: 10px;
+  margin: 6px 0;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  transition: border 0.3s ease-in-out;
+  background-color: #ffffff;
+}
 form input:focus {
   border-color: #007bff;
   outline: none;

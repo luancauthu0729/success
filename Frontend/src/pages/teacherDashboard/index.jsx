@@ -196,10 +196,10 @@ const TeacherDashboard = () => {
             <p>Quản lý các bài kiểm tra thuộc các lớp khác nhau</p>
             <div className='teacher-dashboard-btn-content'>
             <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
-              Chủ đề
+              Lớp Học
             </p>
             <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
-              Lớp Học
+            Chủ đề 
             </p>
             </div>
          

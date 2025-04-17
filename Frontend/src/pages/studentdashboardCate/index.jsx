@@ -42,7 +42,7 @@ console.log(mydata)
             <th className='Accuracy-title'>Tỉ lệ</th>
             {/* <th>Điểm</th> */}
             <th>Tổng Điểm</th>
-            <th>Lượt làm bài</th>
+            <th>Chuyên Cần</th>
             <th>Trường</th>
           </tr>
         </thead>
@@ -83,7 +83,7 @@ console.log(mydata)
             
             );
           })}
-                  <tr style={{
+          {mydata.id?(              <tr style={{
         position: 'sticky',
         bottom: 0,
         background: '#ffe082',
@@ -111,8 +111,9 @@ console.log(mydata)
                 {/* <td>{mydata[0].correctanswer}/{mydata[0].totalQuest}</td> */}
                 <td>{mydata[0].score}</td>
                 <td>{mydata[0].count} lần</td>
-                <td>{mydata[0].user.school} lần</td>
-      </tr>
+                <td>{mydata[0].user.school}</td>
+      </tr>):''}
+    
         </tbody>
       </table>
     </div>

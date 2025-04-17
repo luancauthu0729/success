@@ -183,17 +183,36 @@
 @media (max-width: 600px) {
  .dashboard-flex{
   flex-direction: column;
-  gap:10px
+  gap: 30px;
+  order: 4;
+ }
+ .dashboard-main{
+  display: flex;
+  flex-direction: column;
+ 
  }
  /* .my-quizzes{
   display: none;
  } */
- .my-quizzes-moblie{
+ /* .my-quizzes-moblie{
   display: block;
   width: 100%;
   margin-left: 0;
- }
-
+ } */
+.my-quizzes {
+  order: 3;
+  margin-left: 0px !important;
+  width: 100% !important;
+}
+.dashboard-header{
+  order: 2;
+}
+.profile-container{
+  order: 2;
+}
+.dashboard-title{
+  order: 1;
+}
  .dashboard-card{
   width: 100%;
  }

@@ -39,6 +39,44 @@ function MyVerticallyCenteredModal(props) {
           dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac
           consectetur ac, vestibulum at eros.
         </p> */}
+               <div className="lb-category">
+        <p
+            className='Biology selected' 
+            // onClick={() => lbcategoryselect('Biology')}
+          >
+            Cá Nhân
+          </p>
+          <p
+            className='Biology' 
+            // onClick={() => lbcategoryselect('Biology')}
+          >
+            Cấp Trường
+          </p>
+          <p
+            className='Mathematics'
+            // onClick={() => lbcategoryselect('Mathematics')}
+          >
+            Cấp Huyện
+          </p>
+          <p
+            className='Physics'
+            // onClick={() => lbcategoryselect('Physics')}
+          >
+            Cấp Tỉnh
+          </p>
+          {/* <p
+            className='Chemistry'
+            // onClick={() => lbcategoryselect('Chemistry')}
+          >
+            Chemistry
+          </p> */}
+          {/* <p
+            className={ GeneralKnowledge ? 'selected' : ''}
+            onClick={() => lbcategoryselect('GeneralKnowledge')}
+          >
+            G. K
+          </p> */}
+        </div>
         <ParticipantPage data={props.data}/>
       </Modal.Body>
       

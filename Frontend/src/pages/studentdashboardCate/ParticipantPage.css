@@ -77,10 +77,14 @@
     font-size: 20px;
     word-break: break-word;
   }
+  .td-progress-bar{
+    border-bottom:none !important;
+    display: block;
+  }
   .checkbox-container{
     width: 120px;
     /* height: 50px; */
-    text-align: center;
+    text-align: center ;
   }
    .table-hide-mobile{
     display: none;

@@ -11,21 +11,70 @@ const StudentDashboard = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [gender, setGender] = useState(0);
+  const [school, setSchool] = useState('');
+  const [province, setProvince] = useState('');
+  const [district, setDistrict] = useState('');
+  const [provinces, setProvinces] = useState([]);
+  const [districts, setDistricts] = useState([]);
+  const [schools, setSchools] = useState([]);
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
   // Hàm để lưu thông tin đã chỉnh sửa vào localStorage
   const handleSave = async() => {
     try {
-       const response = await axios.put('/user',{ gender: gender, fname: name.split(' ')[0],lname:name.split(" ").slice(1).join(" ")}, {
+      console.log(school)
+      console.log(!(province && school&& district));
+   
+      if(!(provinces.length && school&& districts.length)){
+        alert('Thiếu Dữ Liệu, vui lòng kiểm tra lại');
+        return
+      }
+       const response = await axios.put('/user',{ province,school,district,gender: gender, fname: name.split(' ')[0],lname:name.split(" ").slice(1).join(" ")}, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('token')}`,
       },
      });    
      alert('Cập nhật Thành Công');
-     fetchStudent();
+    //  fetchStudent();
+    window.location.reload();
     } catch (error) {
-      alert('TĐã có Lỗi xảy ra!');
+      alert('Đã có Lỗi xảy ra!');
       setError('Failed to fetch categories');
     }
   };
+  useEffect(() => {
+    axios.get('/school/provinces')
+      .then(res => setProvinces(res.data.provinces))
+      .catch(err => console.error(err));
+  }, []);
+
+  useEffect(() => {
+    if (province) {
+      axios.get(`/school/districts/${encodeURIComponent(province)}`)
+        .then(res => {
+          setDistricts(res.data.districts);
+          if (!isFirstLoad) {
+            setSchool('');
+            setDistrict(``) // reset chỉ khi không phải lần đầu
+          }
+          setIsFirstLoad(false);
+          // setDistrict(``)
+          setSchools([]);
+        })
+        .catch(err => console.error(err));
+    }
+  }, [province]);
+  useEffect(() => {
+    if (district) {
+      axios.get(`/school/by-district/${encodeURIComponent(district)}`)
+        .then(res => {
+          if (!isFirstLoad) {
+            setSchool(''); // reset chỉ khi không phải lần đầu
+          }
+          setSchools(res.data.schools);
+        })
+        .catch(err => console.error(err));
+    }
+  }, [district]);
   // const fetchCategories = async () => {
   //   try {
   //     const response = await axios.get('/categories/all', {
@@ -64,6 +113,9 @@ const StudentDashboard = () => {
       setGender(response.data.gender)
       setStudentID(response.data._id)
       setName(`${response.data.fname} ${response.data.lname}`)
+      setSchool(`${response.data.school}`)
+      setDistrict(`${response.data.district}`)
+      setProvince(`${response.data.province}`)
     } catch (err) {
       setError('Failed to fetch categories');
     }
@@ -179,7 +231,34 @@ const StudentDashboard = () => {
             placeholder="Nhập Email"
           />
         </div>
-
+        <div className="profile-item">
+          <label >Trường</label>
+          <select name="school" value={school}onChange={(e) => setSchool(e.target.value)} disabled={!district} required>
+            <option value="">-- Chọn Trường --</option>
+            {schools.map((s, i) => (
+              <option key={i} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        <div className="profile-item">
+          <label >Huyện</label>
+          <select name="district" value={district} onChange={(e) => setDistrict(e.target.value)}  disabled={!province} required>
+            <option value="">-- Chọn Huyện --</option>
+            {districts.map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
+          </select>
+        </div>
+        <div className="profile-item">
+          <label >Tỉnh</label>
+          <select name="province" value={province}   onChange={(e) => setProvince(e.target.value)}  required>
+            <option value="">-- Chọn Tỉnh --</option>
+            {provinces.map((p) => (
+              <option key={p} value={p}>{p}</option>
+            ))}
+          </select>
+        </div>
+   
         </div>
       
 
