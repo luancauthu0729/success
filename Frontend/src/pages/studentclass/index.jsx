@@ -105,6 +105,7 @@ const StudentClass = () => {
   const [checkbox, setCheckBox] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
   const [infoClass, setInfoClass]= useState({});
+  const [selectedCategory, setSelectedCategory] = useState(null);
   // const [scores, setScores] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -262,22 +263,24 @@ const StudentClass = () => {
                 //     s.category === quiz.category &&
                 //     s.studentId === localStorage.getItem('id')
                 // );
-
+                console.log(quiz._id)
                 return (
-                  <><MyVerticallyCenteredModal
-                  show={modalShow}
-                  onHide={() => setModalShow(false)}
-                  checkOnChange={(data)=>{setCheckBox(data)}}
-                  title={quiz.category}
-                  category={quiz.category}
-                  categoryId={quiz._id}
-                  data={leaderCategories}
-                  checkbox={checkbox}
-                />
+                  <>
+                <MyVerticallyCenteredModal
+                      show={modalShow && selectedCategory && selectedCategory._id === quiz._id} // Show modal for specific quiz
+                      onHide={() => setModalShow(false)}
+                      checkOnChange={(data) => { setCheckBox(data); }}
+                      title={quiz.category}
+                      category={quiz.category}
+                      categoryId={quiz._id}
+                      data={leaderCategories}
+                      checkbox={checkbox}
+                    />
                   <li
                     className="cannotclickbtn"
                     key={quiz._id}
                     onClick={() => {
+                      setSelectedCategory(quiz);
                       fetchLeaderCategories(quiz._id);
                       setModalShow(true)
                       // navigate('/studentquestion/' + quiz.category);
