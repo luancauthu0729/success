@@ -52,11 +52,12 @@ const StudentDashboard = () => {
           setDistricts(res.data.districts);
           if (!isFirstLoad) {
             setSchool('');
-            setDistrict(``) // reset chỉ khi không phải lần đầu
+            setDistrict(``)
+            setSchools([]); // reset chỉ khi không phải lần đầu
           }
-          setIsFirstLoad(false);
+       
           // setDistrict(``)
-          setSchools([]);
+       
         })
         .catch(err => console.error(err));
     }
@@ -68,6 +69,7 @@ const StudentDashboard = () => {
           if (!isFirstLoad) {
             setSchool(''); // reset chỉ khi không phải lần đầu
           }
+          setIsFirstLoad(false);
           setSchools(res.data.schools);
         })
         .catch(err => console.error(err));
