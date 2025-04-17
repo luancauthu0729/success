@@ -252,6 +252,9 @@
   overflow-wrap: break-word;
   word-break: break-word;
   background-color: #320d3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
 }
 .answer-section-question::before {
