@@ -9,7 +9,6 @@ const StudentScore = () => {
   const username = localStorage.getItem('username');
   const studentId = localStorage.getItem('id');
   const instituteCode = localStorage.getItem('code');
-
   const scorepost = () => {
     axios.post('/score/add', {
       name: username,

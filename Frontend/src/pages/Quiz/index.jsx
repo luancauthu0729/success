@@ -71,7 +71,6 @@ const Quiz = () => {
     try {
       const username = localStorage.getItem('username');
       const token = localStorage.getItem('token');
-      console.log(token)
       const response = await axios.post(
         '/questions/submit',
         {

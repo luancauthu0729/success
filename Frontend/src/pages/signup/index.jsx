@@ -74,7 +74,6 @@ const Signup = () => {
 
   const handleChange = e => {
     const { name, value, type, checked } = e.target;
-    console.log(name,value)
     setFormData(prevState => ({
       ...prevState,
       [name]: type === 'checkbox' ? checked : value,

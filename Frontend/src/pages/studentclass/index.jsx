@@ -27,7 +27,21 @@ function MyVerticallyCenteredModal(props) {
    {props.checkbox?`Đang Trộn`:`Không trộn`} 
   </label>
 </div>
-        <Button onClick={()=>{props.onHide; navigate('/studentquestion/' + props.categoryId+"/"+props.category);} }>Làm bài</Button>
+        <Button onClick={()=>{
+          props.onHide; 
+          // navigate('/studentscore', {
+          //   state: {
+          //     score: response.data.score,
+          //     category: category,
+          //     count: currentQuestion + 1,
+          //     totalScore: response.data.totalScore,
+          //     categoryId:categoryId,
+          //     correctanswer: response.data.correctanswer,
+          //     totalQuest:response.data.totalQuest
+              
+          //   },
+          // });
+          navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}`);} }>Làm bài</Button>
       </Modal.Header>
       {/* <Modal.Footer>
     

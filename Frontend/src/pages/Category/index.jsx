@@ -17,8 +17,8 @@ const Category = () => {
         },
       });
 
-      // Set the categories data
-      console.log(response.data);
+
+
       setCategories(response.data);
     } catch (err) {
       // Error handling if the fetch fails

@@ -68,7 +68,7 @@ const TeacherDashboard = () => {
         }
       );
       alert('Thêm học sinh thành công!');
-      console.log(response.data);
+
     } catch (error) {
       console.error('Lỗi khi thêm học sinh:', error);
       alert('Có lỗi xảy ra khi thêm học sinh');

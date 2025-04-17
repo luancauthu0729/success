@@ -1,6 +1,6 @@
 import './studentquestion.css';
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
@@ -15,7 +15,9 @@ const StudentQuestion = () => {
   const  [hideAnswer,setHideAnswer] = useState(true);
   const  [holdAnswer,setHoldAnswer] = useState(false);
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const shuffle =  JSON.parse(queryParams.get('shuffle'));
   const shuffleArray = array => {
     for (let i = array.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -23,16 +25,13 @@ const StudentQuestion = () => {
     }
     return array;
   };
-  // const clickTimeout = useRef(null);
 
   const handleClick = (e) => {
     // Nếu nhấn lần đầu, chờ 250ms xem có nhấn tiếp không
-    console.log(e.detail)
     if (e.detail===2) {
-      console.log("doiuble")
+
       handleHoldAnswer(); // Đây là double click
     } else {
-      console.log("single")
  
         handleHideAnswer();
 
@@ -58,7 +57,7 @@ const StudentQuestion = () => {
           }
         );
 
-        setQuestions(shuffleArray(response.data));
+        setQuestions(shuffle?shuffleArray(response.data):response.data);
         setTimeout(()=>{
           setLoading(false);
         },1000)
@@ -111,7 +110,6 @@ const StudentQuestion = () => {
 
   const handleFinish = async () => {
     try {
-      console.log(answers);
       const username = localStorage.getItem('username');
       const response = await axios.post('/teacherquestions/score', {
         username,

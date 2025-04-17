@@ -87,7 +87,6 @@ const StudentAnswer = () => {
 
   const handleFinish = async () => {
     try {
-      console.log(answers);
       const username = localStorage.getItem('username');
       const response = await axios.post('/teacherquestions/score', {
         username,

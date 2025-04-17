@@ -21,8 +21,6 @@ const StudentDashboard = () => {
   // Hàm để lưu thông tin đã chỉnh sửa vào localStorage
   const handleSave = async() => {
     try {
-      console.log(school)
-      console.log(!(province && school&& district));
    
       if(!(provinces.length && school&& districts.length)){
         alert('Thiếu Dữ Liệu, vui lòng kiểm tra lại');

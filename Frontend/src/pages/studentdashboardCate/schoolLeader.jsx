@@ -26,11 +26,9 @@ const SchoolLeader = ({data}) => {
   let myindex =10
   const mydatatest= data.filter(i=>i.studentId==localStorage.getItem('id'))
    if(mydatatest.length!=0){
-    console.log('có vào đây ?',mydatatest.length)
     mydata=data.filter((i,index)=>i.studentId==localStorage.getItem('id'))
     myindex = data.findIndex(i => i.studentId == localStorage.getItem('id'));
    }
-console.log(mydata)
   return (
     <div className="participant-page">
       {/* <h1 className="title">Bảng Xếp Hạng</h1> */}
