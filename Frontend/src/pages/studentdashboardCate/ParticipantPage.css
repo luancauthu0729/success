@@ -76,9 +76,48 @@
 .Accuracy-title{
  text-align: right !important;
 }
+@media (max-width: 990px) {
+  .table-hide-mobile{
+   display: none;
+  }
+  .CircularProgressbarContainer-text{
+    font-size: 8px;
+  }
+  .table-open-mobile{
+   display: block;
+  }
+  .Accuracy-title{
+   text-align: center !important;
+  }
+  .CircularProgressbarContainer{
+   width: 60px !important;
+   height: 60px !important;
+  }
+  thead{
+   font-size: 11px;
+  }
+  .modal-body{
+   padding: 10px;
+  }
+  .participant-page{
+   padding:10px
+  }
+}
 @media (max-width: 600px) {
   .modal-title{
     font-size: 20px;
+    word-break: break-word;
+  }
+  .modal-content .lb-category{
+    font-size: 10px;
+    gap:10px;
+    justify-content:space-around;
+    margin-top:0px;
+    margin-bottom: 10px;
+  }
+  .participant-table td{
+    padding: 5px;
+    font-size: 10px;
     word-break: break-word;
   }
   .td-progress-bar{
@@ -106,9 +145,10 @@
     flex-direction: column;
     gap:5px;
     justify-content: flex-end;
-   }s
+   }
+
    thead{
-    font-size: 11px;
+    font-size: 9px ;
    }
    .modal-body{
     padding: 10px;
@@ -120,33 +160,7 @@
     display: block;
    }
  }
- @media (max-width: 990px) {
-  .table-hide-mobile{
-   display: none;
-  }
-  .CircularProgressbarContainer-text{
-    font-size: 8px;
-  }
-  .table-open-mobile{
-   display: block;
-  }
-  .Accuracy-title{
-   text-align: center !important;
-  }
-  .CircularProgressbarContainer{
-   width: 60px !important;
-   height: 60px !important;
-  }
-  thead{
-   font-size: 11px;
-  }
-  .modal-body{
-   padding: 10px;
-  }
-  .participant-page{
-   padding:10px
-  }
-}
+
 
  @media (max-height: 750px) {
   /* thead{
@@ -156,7 +170,7 @@
       font-size: 7px;
      }
    .participant-table td {
-    font-size: 10px;
+    font-size: 8px;
    }
  
  }

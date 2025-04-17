@@ -72,7 +72,7 @@ const ParticipantPage = ({data}) => {
                   {/* {accuracy}%  */}
                 </td>
                 {/* <td>{participant.correctanswer}/{participant.totalQuest}</td> */}
-                <td>{participant.score}</td>
+                <td>{Number(participant.score).toFixed(0)}</td>
                 <td>{participant.count} lần</td>
                 <td>{participant.user.school}</td>
                 {/* <td>
@@ -110,7 +110,7 @@ const ParticipantPage = ({data}) => {
                   {/* {accuracy}%  */}
                 </td>
                 {/* <td>{mydata[0].correctanswer}/{mydata[0].totalQuest}</td> */}
-                <td>{mydata[0].score}</td>
+                <td>{Number(mydata[0].score).toFixed(0)}</td>
                 <td>{mydata[0].count} lần</td>
                 <td>{mydata[0].user.school}</td>
       </tr>):''}
