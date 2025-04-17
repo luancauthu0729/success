@@ -84,7 +84,7 @@ const ParticipantPage = ({data}) => {
             
             );
           })}
-          {mydata.id?(              <tr style={{
+          {mydata[0].studentId?(              <tr style={{
         position: 'sticky',
         bottom: 0,
         background: '#ffe082',
