@@ -243,7 +243,7 @@
   line-height: 1.6; /* Khoảng cách giữa các dòng chữ */
   /* background-image: linear-gradient(white, #f1f1f1);  */
   position: relative;
-  text-align: justify;
+  text-align: justify !important;
   margin-bottom: 20px;
   font-size: 20px;
   height: 200px;
@@ -314,7 +314,17 @@
 .student-answer-container .options-section::-webkit-scrollbar-thumb:hover {
   background: #555; /* Màu của thanh cuộn khi hover */
 }
-
+.answer-section-question  span{
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+ .student-answer-container .explanation span{
+  height: 100%;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
 
 @media (max-width: 600px) {
   .student-answer-container .options-section{

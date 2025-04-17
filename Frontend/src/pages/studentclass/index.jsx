@@ -14,6 +14,7 @@ function MyVerticallyCenteredModal(props) {
       size="lg"
       aria-labelledby="contained-modal-title-vcenter"
       centered
+      fullscreen={true}
       dialogClassName="modal-90w"
     >
       <Modal.Header closeButton>

@@ -13,7 +13,7 @@
 .participant-table {
   width: 100%;
   border-collapse: collapse;
-  height: 300px;
+  height: 100%;
 }
 
 .participant-table th,
@@ -108,7 +108,7 @@
 }
 @media (max-width: 600px) {
   .modal-title{
-    font-size: 20px;
+    font-size: 15px;
     word-break: break-word;
   }
   .modal-content .lb-category{
@@ -132,6 +132,7 @@
   .checkbox-container{
     width: 120px;
     /* height: 50px; */
+    font-size: 13px !important;
     text-align: center ;
   }
    .table-hide-mobile{
@@ -170,6 +171,9 @@
   /* thead{
     font-size: 5px;
    } */
+   .modal-title {
+    font-size: 10px;
+   }
     thead{
       font-size: 7px;
      }
