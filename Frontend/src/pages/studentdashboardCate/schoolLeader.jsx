@@ -70,7 +70,7 @@ const SchoolLeader = ({data}) => {
                   {/* {accuracy}%  */}
                 </td>
                 {/* <td>{participant.correctanswer}/{participant.totalQuest}</td> */}
-                <td>{participant.score}</td>
+                <td>{String(Number(participant.score).toFixed(0))}</td>
                 <td>{participant.count} lần</td>
                 <td>{participant.district}</td>
                 {/* <td>
