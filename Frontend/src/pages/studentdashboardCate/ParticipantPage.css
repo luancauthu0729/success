@@ -15,7 +15,16 @@
   border-collapse: collapse;
   height: 100%;
 }
-
+.participant-table thead select{
+  border: none;
+  background-color: inherit;
+  font-weight: 600;
+}
+.participant-table thead select:focus{
+  outline: none;
+  border: none;
+  background-color: inherit;
+}
 .participant-table th,
 .participant-table td {
   border-top: 1px solid #ddd; /* Viền trên */

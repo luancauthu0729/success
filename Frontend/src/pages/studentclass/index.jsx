@@ -257,6 +257,7 @@ const StudentClass = () => {
       // console.log(sortDistrict(responseSchools.data));
       // const res = await axios.get('/score');
       // setScores(res.data);
+      setModalShow(true)
     } catch (err) {
       setError('Failed to fetch categories');
     }
@@ -410,7 +411,7 @@ const StudentClass = () => {
                     onClick={() => {
                       setSelectedCategory(quiz);
                       fetchLeaderCategories(quiz._id);
-                      setModalShow(true)
+                      
                       // navigate('/studentquestion/' + quiz.category);
                     }}
                   >

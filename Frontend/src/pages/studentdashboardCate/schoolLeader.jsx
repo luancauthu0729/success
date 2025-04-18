@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ParticipantPage.css';  // Tạo một file CSS riêng cho bảng
 import { CircularProgressbar } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 const SchoolLeader = ({data}) => {
+      const [dataDraw, setData] = useState(data);
+      const [datafilter, setDatafilter] = useState('');
   let mydata = [
     {
       // _id: new ObjectId('67ff08f96ad2238172d6e322'),
@@ -23,12 +25,19 @@ const SchoolLeader = ({data}) => {
       }
     }
   ]
+     useEffect(()=>{
+      if(datafilter!=''){
+        setData(data.filter(i=>i.district===datafilter))
+      }else{
+        setData(data)
+      }
+     },[datafilter])
   let myindex =10
-  const mydatatest= data.filter(i=>i.school==localStorage.getItem('school'))
+  const mydatatest= dataDraw.filter(i=>i.school==localStorage.getItem('school'))
   console.log("datatest",mydatatest)
    if(mydatatest.length!=0){
-    mydata=data.filter((i,index)=>i.school==localStorage.getItem('school'));
-    myindex = data.findIndex(i => i.school == localStorage.getItem('school'));
+    mydata=dataDraw.filter((i,index)=>i.school==localStorage.getItem('school'));
+    myindex = dataDraw.findIndex(i => i.school == localStorage.getItem('school'));
    }
   return (
     <div className="participant-page">
@@ -42,11 +51,22 @@ const SchoolLeader = ({data}) => {
             {/* <th>Điểm</th> */}
             <th>Tổng Điểm</th>
             <th>Chuyên Cần</th>
-            <th>Huyện</th>
+            <th> 
+              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter}>
+              <option value={''}>
+              Huyện
+              </option>
+              {[...new Set(data.map(i => i.district))].map((v, index) => (
+  <option key={index} value={v}>
+    {v}
+  </option>
+))}
+           
+            </select></th>
           </tr>
         </thead>
         <tbody>
-          {data.map((participant, index) => {
+          {dataDraw.map((participant, index) => {
             const accuracy = ((participant.correctanswer / participant.totalQuest) * 100).toFixed(0);
             return (
               <>
