@@ -6,6 +6,7 @@ const router = express.Router();
 const StudentSignUp= require("../Db/models/StudentSignUpSchema")
 const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
 const Score = require('../Db/models/ScoreSchema');
+const { ObjectId } = require('mongoose').Types;
 // const classes = require('../Db/models/ClassSchema');
 router.post('/add', checkToken, async (req, res) => {
   try {
@@ -80,6 +81,70 @@ router.get('/student', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get('/category/leaderboardschools/:categoryId', async (req, res) => {
+  const { categoryId } = req.params;
+
+  try {
+    // Bước 1: Lọc tất cả các điểm theo categoryId
+    const scores = await Score.find({ categoryId: categoryId });
+    console.log(scores);
+    if (!scores || scores.length === 0) {
+      return res.status(200).json([]);
+    }
+
+    // Bước 2: Lấy thông tin học sinh qua studentId từ bảng UserSignUp
+    const studentIds = scores.map(score => new ObjectId(score.studentId));
+    const students = await StudentSignUp.find({ _id: { $in: studentIds } });
+
+    // Bước 3: Tính toán tổng số câu hỏi (totalQuest) và số câu trả lời đúng (correctanswer) cho mỗi trường
+    const schoolStats = {};
+
+    scores.forEach(score => {
+      const student = students.find(s => s._id.toString() === score.studentId.toString());
+      if (student) {
+        const school = student.school;
+
+        if (!schoolStats[school]) {
+          schoolStats[school] = {
+            totalQuest: 0,
+            score:'0',
+            count:0,
+            correctanswer: 0,
+            province:student.province,
+            district: student.district,
+          };
+        }
+
+        schoolStats[school].totalQuest += score.totalQuest;
+        schoolStats[school].correctanswer += score.correctanswer;
+        schoolStats[school].score = String(Number(schoolStats[school].score)+Number(score.score));
+        schoolStats[school].count += score.count;
+      }
+    });
+
+    // Bước 4: Xếp hạng các trường
+    const sortedSchools = Object.keys(schoolStats).map(school => ({
+      school,
+      ...schoolStats[school]
+    }));
+
+    // Sắp xếp trường theo số câu trả lời đúng (correctanswer) và số câu hỏi (totalQuest) (có thể thêm các tiêu chí khác nếu cần)
+    sortedSchools.sort((a, b) => {
+      console.log(a.score,b.score)
+      if (Number(b.score)!== Number(a.score)) {
+        return Number(b.score )- Number(a.score);
+      }
+      return a.count - b.count; // Nếu số câu trả lời đúng bằng nhau, sắp xếp theo tổng câu hỏi
+    });
+
+    // Trả về kết quả
+    res.status(200).json(sortedSchools);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching rankings." });
+  }
+});
+
 router.get('/category/leaderboard/:categoryId', async (req, res) => {
   const { categoryId } = req.params; // Lấy categoryId từ query string
 
@@ -102,7 +167,7 @@ router.get('/category/leaderboard/:categoryId', async (req, res) => {
         },
       },
       {
-        $sort: { scoreNum: -1, count: -1 }, // Sắp xếp theo điểm và count
+        $sort: { scoreNum: -1, count: 1 }, // Sắp xếp theo điểm và count
       },
       {
         // Chuyển đổi studentId (string) thành ObjectId

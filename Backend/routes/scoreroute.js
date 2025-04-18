@@ -4,7 +4,7 @@ const router = express.Router();
 
 router.post('/add', async (req, res) => {
   try {
-    const { categoryId, score ,studentId} = req.body;
+    const { categoryId, score ,studentId,correctanswer} = req.body;
      console.log(score,studentId)
     //  console.log(await Score.findOne({ categoryId,studentId }).score)
     // Kiểm tra xem category đã tồn tại chưa
@@ -15,9 +15,10 @@ router.post('/add', async (req, res) => {
       const plusScore= String(Number(existingScore.score)+score);
       console.log("co ton tai khong",plusScore)
    await Score.findOneAndUpdate(
-        { categoryId }, // Tìm theo category
+        { categoryId,studentId }, // Tìm theo category
         {
           $set: {
+            correctanswer,
             score: plusScore// Chuyển score từ chuỗi thành số, cộng dồn và chuyển lại thành chuỗi
           }, // Cập nhật trường score
           $inc: { count: 1 }, // Tăng giá trị của trường count lên 1

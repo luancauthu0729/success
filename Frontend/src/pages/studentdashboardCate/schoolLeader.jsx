@@ -24,10 +24,11 @@ const SchoolLeader = ({data}) => {
     }
   ]
   let myindex =10
-  const mydatatest= data.filter(i=>i.studentId==localStorage.getItem('id'))
+  const mydatatest= data.filter(i=>i.school==localStorage.getItem('school'))
+  console.log("datatest",mydatatest)
    if(mydatatest.length!=0){
-    mydata=data.filter((i,index)=>i.studentId==localStorage.getItem('id'))
-    myindex = data.findIndex(i => i.studentId == localStorage.getItem('id'));
+    mydata=data.filter((i,index)=>i.school==localStorage.getItem('school'));
+    myindex = data.findIndex(i => i.school == localStorage.getItem('school'));
    }
   return (
     <div className="participant-page">
@@ -36,7 +37,7 @@ const SchoolLeader = ({data}) => {
         <thead>
           <tr>
              <th>Hạng</th>
-            <th>Tên</th>
+            <th>Tên Trường</th>
             <th className='Accuracy-title'>Tỉ lệ</th>
             {/* <th>Điểm</th> */}
             <th>Tổng Điểm</th>
@@ -54,7 +55,7 @@ const SchoolLeader = ({data}) => {
   {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' :``}
   {index+1}
 </td>
-                <td>{`${participant.user.fname} ${participant.user.lname}`}</td>
+                <td>{`${participant.school}`}</td>
                 <td className='td-progress-bar'>
                   <div className="progress-bar-container table-hide-mobile">
                     <div
@@ -71,7 +72,7 @@ const SchoolLeader = ({data}) => {
                 {/* <td>{participant.correctanswer}/{participant.totalQuest}</td> */}
                 <td>{participant.score}</td>
                 <td>{participant.count} lần</td>
-                <td>{participant.user.school}</td>
+                <td>{participant.district}</td>
                 {/* <td>
                   <button className="evaluate-button">Evaluate</button>
                 </td> */}
@@ -81,7 +82,7 @@ const SchoolLeader = ({data}) => {
             
             );
           })}
-          {mydata.id?(              <tr style={{
+          {mydata[0].school?(<tr style={{
         position: 'sticky',
         bottom: 0,
         background: '#ffe082',
@@ -92,7 +93,7 @@ const SchoolLeader = ({data}) => {
   {myindex === 0 ? '🥇' : myindex === 1 ? '🥈' : myindex === 2 ? '🥉' :``}
   {myindex+1}
 </td>
-        <td>{mydata[0].user.fname+" "+mydata[0].user.lname}</td>
+        <td>{mydata[0].school}</td>
                 <td className='td-progress-bar'>
                   <div className="progress-bar-container table-hide-mobile">
                     <div
@@ -109,7 +110,7 @@ const SchoolLeader = ({data}) => {
                 {/* <td>{mydata[0].correctanswer}/{mydata[0].totalQuest}</td> */}
                 <td>{mydata[0].score}</td>
                 <td>{mydata[0].count} lần</td>
-                <td>{mydata[0].user.school}</td>
+                <td>{mydata[0].district}</td>
       </tr>):''}
     
         </tbody>

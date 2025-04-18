@@ -26,6 +26,10 @@ const Login = ({ logged }) => {
       localStorage.setItem('role', response.data.role);
       localStorage.setItem('id', response.data.userId);
       localStorage.setItem('myReferralCode', response.data.myReferralCode);
+      localStorage.setItem('school', response.data.school);
+      localStorage.setItem('district', response.data.district);
+      localStorage.setItem('province', response.data.province);
+      
       const instituteCode = response.data.code;
       if (instituteCode.length != 0) {
         const res = await axios.get('/institute', {

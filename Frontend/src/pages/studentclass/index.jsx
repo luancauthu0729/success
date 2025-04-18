@@ -5,6 +5,9 @@ import './studentdashboard.css';
 import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
 import ParticipantPage from '../studentdashboardCate';
+import SchoolLeader from '../studentdashboardCate/schoolLeader';
+import DistrictLeader from '../studentdashboardCate/districtLeader';
+import ProvinceLeader from '../studentdashboardCate/provinceLeader';
 
 function MyVerticallyCenteredModal(props) {
   const navigate = useNavigate();
@@ -56,26 +59,26 @@ function MyVerticallyCenteredModal(props) {
         </p> */}
                <div className="lb-category">
         <p
-            className='Biology selected' 
-            // onClick={() => lbcategoryselect('Biology')}
+            className={`Biology ${props.selectedLeader=='personal'?'selected':''}`} 
+            onClick={() => props.setSelectedLeader('personal')}
           >
             Cá Nhân
           </p>
           <p
-            className='Biology' 
-            // onClick={() => lbcategoryselect('Biology')}
+            className={`Biology ${props.selectedLeader=='biology'?'selected':''}`}  
+            onClick={() => props.setSelectedLeader('biology')}
           >
             Cấp Trường
           </p>
           <p
-            className='Mathematics'
-            // onClick={() => lbcategoryselect('Mathematics')}
+            className={`Mathematics ${props.selectedLeader=='mathematics'?'selected':''}`}
+            onClick={() => props.setSelectedLeader('mathematics')}
           >
             Cấp Huyện
           </p>
           <p
-            className='Physics'
-            // onClick={() => lbcategoryselect('Physics')}
+            className={`Physics ${props.selectedLeader=='physics'?'selected':''}`}
+            onClick={() => props.setSelectedLeader('physics')}
           >
             Cấp Tỉnh
           </p>
@@ -92,21 +95,129 @@ function MyVerticallyCenteredModal(props) {
             G. K
           </p> */}
         </div>
-        <ParticipantPage data={props.data}/>
+        {props.selectedLeader=='personal'?<ParticipantPage data={props.data}/>:''}
+        {props.selectedLeader=='biology'?<SchoolLeader data={props.data1}/>:''}
+        {props.selectedLeader=='mathematics'?<DistrictLeader data={props.data2}/>:''}
+        {props.selectedLeader=='physics'?<ProvinceLeader data={props.data3}/>:''}
       </Modal.Body>
       
     
     </Modal>
   );
 }
+const sortDistrict = (data)=>{
+  const districtStats = {};
+
+  data.forEach(school => {
+      const district = school.district;
+      const score = parseInt(school.score, 10); // Chuyển đổi score từ string sang số
+
+      // Nếu huyện chưa có trong districtStats, tạo mới
+      if (!districtStats[district]) {
+          districtStats[district] = {
+              totalSchools: 0,
+              totalQuest: 0,
+              score:'0',
+              count:0,
+              correctanswer: 0,
+              province:school.province,
+               // Số lượng trường trong huyện
+          };
+      }
+
+      // Cộng điểm của trường vào huyện
+      districtStats[district].score = String(Number(districtStats[district].score)+Number(school.score));
+      districtStats[district].totalQuest += school.totalQuest;
+      districtStats[district].count += school.count;
+      districtStats[district].correctanswer += school.correctanswer;
+      districtStats[district].totalSchools += 1;
+  });
+
+  // Bước 2: Chuyển đối districtStats thành mảng và sắp xếp theo tổng điểm
+  const sortedDistricts = Object.keys(districtStats).map(district => ({
+      district: district,
+      count: districtStats[district].count,
+      score: districtStats[district].score,
+      correctanswer: districtStats[district].correctanswer,
+      totalSchools: districtStats[district].totalSchools,
+      totalQuest:districtStats[district].totalQuest,
+      province:districtStats[district].province,
+  }));
+
+  // Sắp xếp theo tổng điểm, từ cao xuống thấp
+  sortedDistricts.sort((a, b) => {
+    if (Number(b.score)!== Number(a.score)) {
+      return Number(b.score )- Number(a.score);
+    }
+    return a.count - b.count; // Nếu số câu trả lời đúng bằng nhau, sắp xếp theo tổng câu hỏi
+  });
+
+  // Trả về kết quả
+ return sortedDistricts
+}
+
+const sortProvince = (data)=>{
+  const provinceStats = {};
+
+  data.forEach(school => {
+      const province = school.province;
+      const score = parseInt(school.score, 10); // Chuyển đổi score từ string sang số
+
+      // Nếu huyện chưa có trong districtStats, tạo mới
+      if (!provinceStats[province]) {
+        provinceStats[province] = {
+              totalSchools: 0,
+              totalQuest: 0,
+              score:'0',
+              count:0,
+              correctanswer: 0,
+              province:school.province,
+               // Số lượng trường trong huyện
+          };
+      }
+
+      // Cộng điểm của trường vào huyện
+      provinceStats[province].score = String(Number(provinceStats[province].score)+Number(school.score));
+      provinceStats[province].totalQuest += school.totalQuest;
+      provinceStats[province].count += school.count;
+      provinceStats[province].correctanswer += school.correctanswer;
+      provinceStats[province].totalSchools += 1;
+  });
+
+  // Bước 2: Chuyển đối districtStats thành mảng và sắp xếp theo tổng điểm
+  const sortedDistricts = Object.keys(provinceStats).map(province => ({
+      district: province,
+      count: provinceStats[province].count,
+      score: provinceStats[province].score,
+      correctanswer: provinceStats[province].correctanswer,
+      totalSchools: provinceStats[province].totalSchools,
+      totalQuest:provinceStats[province].totalQuest,
+      province:provinceStats[province].province,
+  }));
+
+  // Sắp xếp theo tổng điểm, từ cao xuống thấp
+  sortedDistricts.sort((a, b) => {
+    if (Number(b.score)!== Number(a.score)) {
+      return Number(b.score )- Number(a.score);
+    }
+    return a.count - b.count; // Nếu số câu trả lời đúng bằng nhau, sắp xếp theo tổng câu hỏi
+  });
+
+  // Trả về kết quả
+ return sortedDistricts
+}
 const StudentClass = () => {
   const { classId } = useParams();
   const [categories, setCategories] = useState([]);
   const [leaderCategories, setLeaderCategories] = useState([]);
+  const [leaderSchoolCategories, setLeaderSchoolCategories] = useState([]);
+  const [leaderDistrictCategories, setLeaderDistrictCategories] = useState([]);
+  const [leaderProvinceCategories, setLeaderProvinceCategories] = useState([]);
   const [checkbox, setCheckBox] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
   const [infoClass, setInfoClass]= useState({});
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedLeader, setSelectedLeader] = useState('personal');
   // const [scores, setScores] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -132,7 +243,18 @@ const StudentClass = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
+      const responseSchools = await axios.get(`class/category/leaderboardschools/${categoryId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
       setLeaderCategories(response.data.data);
+      setLeaderSchoolCategories(responseSchools.data);
+      const data1 = sortDistrict(responseSchools.data)
+      setLeaderDistrictCategories(data1);
+      const data2= sortProvince(data1);
+      setLeaderProvinceCategories(data2)
+      // console.log(sortDistrict(responseSchools.data));
       // const res = await axios.get('/score');
       // setScores(res.data);
     } catch (err) {
@@ -141,7 +263,7 @@ const StudentClass = () => {
   };
   const fetchInfoClass = async () => {
     try {
-      const response = await axios.get(`/class//info/${classId}`, {
+      const response = await axios.get(`/class/info/${classId}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
@@ -276,6 +398,11 @@ const StudentClass = () => {
                       categoryId={quiz._id}
                       data={leaderCategories}
                       checkbox={checkbox}
+                      selectedLeader={selectedLeader}
+                      setSelectedLeader={(data)=>setSelectedLeader(data)}
+                      data1={leaderSchoolCategories}
+                      data2={leaderDistrictCategories}
+                      data3={leaderProvinceCategories}
                     />
                   <li
                     className="cannotclickbtn"
