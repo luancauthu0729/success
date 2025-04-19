@@ -52,9 +52,9 @@ const SchoolLeader = ({data}) => {
             <th>Tổng Điểm</th>
             <th>Chuyên Cần</th>
             <th> 
-              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter}>
+              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter} className='custom-select'>
               <option value={''}>
-              Huyện
+              Huyện 🔽
               </option>
               {[...new Set(data.map(i => i.district))].map((v, index) => (
   <option key={index} value={v}>

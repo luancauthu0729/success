@@ -51,9 +51,9 @@ const DistrictLeader = ({data}) => {
             <th>Tổng Điểm</th>
             <th>Chuyên Cần</th>
             <th> 
-              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter}>
+              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter} className='custom-select'>
               <option value={''}>
-              Tỉnh
+              Tỉnh 🔽
               </option>
               {[...new Set(data.map(i => i.province))].map((v, index) => (
   <option key={index} value={v}>

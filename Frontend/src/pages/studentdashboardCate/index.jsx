@@ -58,9 +58,9 @@ const ParticipantPage = ({data}) => {
             <th>Chuyên Cần</th>
            
             <th> 
-              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter}>
+              <select onChange={(e)=>setDatafilter(e.target.value)} value={datafilter} className='custom-select'>
               <option value={''}>
-              Trường
+              Trường 🔽
               </option>
               {[...new Set(data.map(i => i.user.school))].map((v, index) => (
   <option key={index} value={v}>

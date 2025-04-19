@@ -25,6 +25,12 @@
   border: none;
   background-color: inherit;
 }
+.custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+}
 .participant-table th,
 .participant-table td {
   border-top: 1px solid #ddd; /* Viền trên */
