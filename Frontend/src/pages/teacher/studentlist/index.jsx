@@ -81,7 +81,7 @@ const StudentList = () => {
                       scores.map(s =>
                         s.studentId === student._id ? (
                           <p key={s.studentId}>
-                            {String(Number(s.score.toFixed(2)))}/{s.maxscore}
+                            {String(Number(s.score).toFixed(2))}/{s.maxscore}
                           </p>
                         ) : null
                       )
