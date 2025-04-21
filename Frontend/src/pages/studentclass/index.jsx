@@ -31,6 +31,12 @@ function MyVerticallyCenteredModal(props) {
    {props.checkbox?`Đang Trộn`:`Không trộn`} 
   </label>
 </div>
+<div className={`checkbox-container ${!props.checkboxfeedBack?'checkbox-container-cancel':''}`}>
+  <label>
+    <input type="checkbox"  checked={props.checkboxfeedBack}  onChange={(e) => props.checkOnChangeFeedBack(e.target.checked)}  className="styled-checkbox"/>
+   {props.checkboxfeedBack?`Hiển thị kết quả`:`Không hiển thị kết quả`} 
+  </label>
+</div>
         <Button onClick={()=>{
           props.onHide; 
           // navigate('/studentscore', {
@@ -45,7 +51,7 @@ function MyVerticallyCenteredModal(props) {
               
           //   },
           // });
-          navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}`);} }>Làm bài</Button>
+          navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}&feedback=${props.checkboxfeedBack}`);} }>Làm bài</Button>
       </Modal.Header>
       {/* <Modal.Footer>
     
@@ -214,6 +220,7 @@ const StudentClass = () => {
   const [leaderDistrictCategories, setLeaderDistrictCategories] = useState([]);
   const [leaderProvinceCategories, setLeaderProvinceCategories] = useState([]);
   const [checkbox, setCheckBox] = useState(true);
+  const [checkboxfeedBack, setCheckBoxFeedBack] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
   const [infoClass, setInfoClass]= useState({});
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -394,11 +401,14 @@ const StudentClass = () => {
                       show={modalShow && selectedCategory && selectedCategory._id === quiz._id} // Show modal for specific quiz
                       onHide={() => setModalShow(false)}
                       checkOnChange={(data) => { setCheckBox(data); }}
+                      checkOnChangeFeedBack={(data)=>setCheckBoxFeedBack(data)}
+                      checkOn
                       title={quiz.category}
                       category={quiz.category}
                       categoryId={quiz._id}
                       data={leaderCategories}
                       checkbox={checkbox}
+                      checkboxfeedBack={checkboxfeedBack}
                       selectedLeader={selectedLeader}
                       setSelectedLeader={(data)=>setSelectedLeader(data)}
                       data1={leaderSchoolCategories}
