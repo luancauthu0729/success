@@ -5,6 +5,7 @@ import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
 import { Globe } from 'phosphor-react';
+import { Button, Modal } from 'react-bootstrap';
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -17,7 +18,12 @@ const StudentQuestion = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
+  const [showModal, setShowModal] = useState(false); // Thêm state để kiểm tra hiển thị modal
+  const [modalMessage, setModalMessage] = useState('');
+  const [isCorrect, setIsCorrect] = useState(true);
   const shuffle =  JSON.parse(queryParams.get('shuffle'));
+  const feedback =  JSON.parse(queryParams.get('feedback'));
+  
   const shuffleArray = array => {
     for (let i = array.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -85,10 +91,26 @@ const StudentQuestion = () => {
       updatedAnswers[existingAnswerIndex].selectedoption = selectedOption;
       setAnswers(updatedAnswers);
     } else {
+
       setAnswers([
         ...answers,
         { questionid: questionId, selectedoption: selectedOption },
       ]);
+   if(feedback){
+    const correctAnswer = questions[currentQuestion].correctanswer;
+    console.log(selectedOption)
+    console.log(questions[currentQuestion])
+    const isCorrect = selectedOption === correctAnswer;
+    setIsCorrect(isCorrect)
+    setModalMessage(questions[currentQuestion].explanation);
+    setShowModal(true);
+   }
+    // Mở modal khi có đáp án
+  
+      // Sau 2 giây, đóng modal tự động
+      // setTimeout(() => {
+      //   setShowModal(false);
+      // }, 2000);
     }
   };
  const handleHideAnswer  =()=>{
@@ -145,6 +167,12 @@ const StudentQuestion = () => {
       </div>
     );
   }
+  const modalStyle = {
+    backgroundColor: '#320d3d',  // Màu nền Modal
+    color: '#f1f1f1',
+    border: 'none',  // Màu chữ trong Modal
+    boxShadow: 'rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px' 
+  };
   return (
     <div className="student-question">
       <div className="student-question-container">
@@ -203,14 +231,15 @@ const StudentQuestion = () => {
           </div>
        
           <div className="navigation-section">
-          <button
+          {feedback?'':<>
+            <button
             onClick={handlePrev}
             disabled={currentQuestion === 0}
             className="nav-button"
           >
             &lt; Trở Về
-          </button>
-          <button
+          </button> 
+            <button
             onClick={handleNext}
             disabled={currentQuestion + 1 === questions.length}
             className="nav-button"
@@ -222,9 +251,46 @@ const StudentQuestion = () => {
               Nộp Bài
             </button>
           )}
+          </>}
+        
+    
         </div>
         </div>
-      
+        <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"   contentClassName='modalcontent'  keyboard={false}>
+        <Modal.Header>
+          <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>{isCorrect?'Đúng!':'Sai!'}</Modal.Title>
+        </Modal.Header >
+        <Modal.Body>
+              <MathJax>
+              <div
+                style={{ maxHeight: '300px', overflowY: 'auto' }}
+                className="scrollable-container-feedback"
+              >
+                <div
+                  className="Explanation-feedback"
+                  dangerouslySetInnerHTML={{
+                    __html:modalMessage.replace(
+                      /\n/g,
+                      '<br/>'
+                    ),
+                  }}
+                />
+              </div>
+            </MathJax>
+          {/* <p>{modalMessage}</p> */}
+        </Modal.Body>
+        <Modal.Footer >
+          <Button variant="secondary"  disabled={currentQuestion + 1 === questions.length} onClick={() => {setShowModal(false) ;handleNext()
+           }}>
+            Tiếp
+          </Button>
+          {currentQuestion + 1 === questions.length && (
+            <Button onClick={handleFinish} className="finish-button">
+              Nộp Bài
+            </Button>
+          )}
+        </Modal.Footer>
+      </Modal>
       </div>
     </div>
   );

@@ -29,6 +29,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import CourseDetail from './pages/DetailCourse/CourseDetail';
 import ParticipantPage from './pages/studentdashboardCate';
 import StudentClass from './pages/studentclass';
+import WaitingRoomPage from './pages/WaitingRoom/WaitingRoomPage';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -160,7 +161,7 @@ const App = () => {
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
           <Route path="/teacherparticipant" element={<ParticipantPage />} />
           <Route path="/studentlist" element={<StudentList />} />
-    
+          <Route path="/waiting" element={<WaitingRoomPage />} />
           <Route path="/teachercategory/:classId" element={<CategoryManagement />} />
           <Route path="/teachercategory" element={<CategoryManagement />} />
           <Route path="/teacherclass" element={<ClassManagement />} />

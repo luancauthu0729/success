@@ -8,5 +8,8 @@ export default defineConfig({
     allowedHosts: ['.successlink.net'], // Cho phép wildcard subdomain hoặc cụ thể như 'successlink.stechvn.org'
     host: true, // Hoặc bạn có thể dùng host: '0.0.0.0' nếu chạy trong LAN
     port: 5173,
+  },
+  optimizeDeps: {
+    exclude: ['moment']
   }
 })
