@@ -240,7 +240,7 @@ const StudentQuestion = () => {
               );
             })}
           </div>):(<div className="options-section options-section-inputvalue">
-                 <input onKeyDown={handleKeyDown} onChange={(e)=>setValueInput(e.target.value)}></input>
+                 <input onKeyDown={handleKeyDown} onChange={(e)=>setValueInput(e.target.value)} placeholder='Điền đáp án...'></input>
           </div>)}
         
           </div>
