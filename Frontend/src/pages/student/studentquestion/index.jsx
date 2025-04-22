@@ -191,7 +191,7 @@ const StudentQuestion = () => {
       <div className="student-question-container">
         {/* <h2>{category} Questions</h2> */}
         <div className="question-section">
-          <div className='question-section-conatiner'>
+          <div className={`question-section-conatiner ${questions[currentQuestion].type==1?'inputvalue':''}`}>
           <div >
         
           <p>{currentQuestion + 1}/{questions.length}</p>{' '}
@@ -239,7 +239,7 @@ const StudentQuestion = () => {
                 </button>
               );
             })}
-          </div>):(<div className="options-section">
+          </div>):(<div className="options-section options-section-inputvalue">
                  <input onKeyDown={handleKeyDown} onChange={(e)=>setValueInput(e.target.value)}></input>
           </div>)}
         
@@ -271,7 +271,7 @@ const StudentQuestion = () => {
     
         </div>
         </div>
-        <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"   contentClassName='modalcontent'  keyboard={false}>
+        <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"   contentClassName='modalcontent' dialogClassName="modaldialog"  keyboard={false}>
         <Modal.Header>
           <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>{isCorrect?'Đúng!':'Sai!'}</Modal.Title>
         </Modal.Header >
