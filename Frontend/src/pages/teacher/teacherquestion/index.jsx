@@ -13,6 +13,7 @@ const QuestionManagement = () => {
   const [newQuestion, setNewQuestion] = useState('');
   const [options, setOptions] = useState(['', '', '', '']);
   const [correctOption, setCorrectOption] = useState('');
+  const [typeQuest, setTypeQuest] = useState(0);
   const [explanation, setExplanation] = useState(''); // Thêm state cho lời giải thích
   const [error, setError] = useState(null);
   const [editMode, setEditMode] = useState(false);
@@ -44,7 +45,8 @@ const QuestionManagement = () => {
     setNewQuestion(question.question);
     setOptions([...question.options]);
     setCorrectOption(question.correctanswer);
-    setExplanation(question.explanation || ''); // Lấy lời giải thích từ câu hỏi nếu có
+    setExplanation(question.explanation || '');
+    setTypeQuest(question.explanation) // Lấy lời giải thích từ câu hỏi nếu có
     setTimeout(() => {
       questionInputRef.current?.focus();
     }, 100);
@@ -53,7 +55,7 @@ const QuestionManagement = () => {
   const handleSaveQuestion = async () => {
     if (
       !newQuestion.trim() ||
-      options.some(opt => opt.trim() === '') ||
+      (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
       !correctOption.trim() ||
       !explanation.trim() // Kiểm tra lời giải thích
     ) {
@@ -65,7 +67,7 @@ const QuestionManagement = () => {
       if (editMode) {
         await axios.patch(
           `/teacherquestions/update/${editingQuestionId}`,
-          { question: newQuestion, options, correctanswer: correctOption, explanation },
+          { question: newQuestion, options, correctanswer: correctOption, explanation,typeQuest },
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -81,7 +83,8 @@ const QuestionManagement = () => {
                   question: newQuestion,
                   options,
                   correctanswer: correctOption,
-                  explanation, // Lưu lời giải thích
+                  explanation,
+                  type:typeQuest // Lưu lời giải thích
                 }
               : q
           )
@@ -113,7 +116,8 @@ const QuestionManagement = () => {
             question: newQuestion,
             options,
             correctanswer: correctOption,
-            explanation, // Gửi lời giải thích
+            explanation,
+            type:typeQuest // Gửi lời giải thích
           },
           {
             headers: {
@@ -175,8 +179,9 @@ const QuestionManagement = () => {
             row[3],  // Option 3
             row[4],  // Option 4
           ],
-          correctanswer: row[5], // Correct Answer
-          explanation: row[6]  // Explanation
+          type:row[5],
+          correctanswer: row[6], // Correct Answer
+          explanation: row[7]  // Explanation
         };
 
         // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
@@ -200,6 +205,7 @@ const QuestionManagement = () => {
               options: question.options,
               correctanswer: question.correctanswer,
               explanation: question.explanation,
+              type:question.type
             },
             {
               headers: {
@@ -226,6 +232,7 @@ const QuestionManagement = () => {
       "Option 2": question.options[1],
       "Option 3": question.options[2],
       "Option 4": question.options[3],
+      "Type":question.type,
       "Correct Answer": question.correctanswer,
       Explanation: question.explanation || "", // Đảm bảo có giải thích
     }));
@@ -267,7 +274,11 @@ const QuestionManagement = () => {
           value={newQuestion}
           onChange={e => setNewQuestion(e.target.value)}
         />
-        <div className="options-input">
+        <select value={typeQuest} onChange={(e)=>setTypeQuest(e.target.value)}>
+          <option value={0}>Trắc Nghiệm</option>
+          <option  value={1}>Tự Luận</option>
+        </select>
+       {typeQuest==0?( <div className="options-input">
           {options.map((option, index) => (
             <input
               key={index}
@@ -281,7 +292,7 @@ const QuestionManagement = () => {
               }}
             />
           ))}
-        </div>
+        </div>):''}
         <input
           type="text"
           placeholder="Enter correct option"
@@ -315,6 +326,9 @@ const QuestionManagement = () => {
               >
                 <p>
                   <strong>Q:</strong> {question.question}
+                </p>
+                <p>
+                  <strong>type:</strong> {question.type==0?'Trắc Nghiệm':"Tự luận"}
                 </p>
                 <ul>
                   {question.options ? (

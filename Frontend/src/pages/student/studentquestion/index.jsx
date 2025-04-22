@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
-import { Globe } from 'phosphor-react';
+import { Globe, Question } from 'phosphor-react';
 import { Button, Modal } from 'react-bootstrap';
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
@@ -23,7 +23,7 @@ const StudentQuestion = () => {
   const [isCorrect, setIsCorrect] = useState(true);
   const shuffle =  JSON.parse(queryParams.get('shuffle'));
   const feedback =  JSON.parse(queryParams.get('feedback'));
-  
+  const [valueInput, setValueInput] = useState('');
   const shuffleArray = array => {
     for (let i = array.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -31,7 +31,14 @@ const StudentQuestion = () => {
     }
     return array;
   };
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // ngăn trình duyệt reload
 
+      console.log(valueInput);
+      handleAnswer(valueInput)
+    }
+  };
   const handleClick = (e) => {
     // Nếu nhấn lần đầu, chờ 250ms xem có nhấn tiếp không
     if (e.detail===2) {
@@ -91,7 +98,7 @@ const StudentQuestion = () => {
       updatedAnswers[existingAnswerIndex].selectedoption = selectedOption;
       setAnswers(updatedAnswers);
     } else {
-
+     
       setAnswers([
         ...answers,
         { questionid: questionId, selectedoption: selectedOption },
@@ -120,6 +127,9 @@ const StudentQuestion = () => {
   const handleNext = () => {
     if (currentQuestion + 1 < questions.length) {
       setCurrentQuestion(currentQuestion + 1);
+      if(questions[currentQuestion].type==1){
+        handleAnswer(valueInput);
+      }
       setHideAnswer(true);
     }
   };
@@ -132,6 +142,9 @@ const StudentQuestion = () => {
 
   const handleFinish = async () => {
     try {
+      if(questions[currentQuestion].type==1){
+        handleAnswer(valueInput);
+      }
       const username = localStorage.getItem('username');
       const response = await axios.post('/teacherquestions/score', {
         username,
@@ -209,8 +222,7 @@ const StudentQuestion = () => {
           </div>
           </div>
       
-        
-          <div className="options-section">
+        {questions[currentQuestion].type==0?(  <div className="options-section">
             {questions[currentQuestion].options.map((option, index) => {
               const isSelected = selectedOptions[currentQuestion] === option;
               const isDimmed =
@@ -227,7 +239,10 @@ const StudentQuestion = () => {
                 </button>
               );
             })}
-          </div>
+          </div>):(<div className="options-section">
+                 <input onKeyDown={handleKeyDown} onChange={(e)=>setValueInput(e.target.value)}></input>
+          </div>)}
+        
           </div>
        
           <div className="navigation-section">
@@ -247,7 +262,7 @@ const StudentQuestion = () => {
             Tiếp &gt;
           </button>
           {currentQuestion + 1 === questions.length && (
-            <button onClick={handleFinish} className="finish-button">
+            <button onClick={handleFinish} className="finish-button" >
               Nộp Bài
             </button>
           )}

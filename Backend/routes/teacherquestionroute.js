@@ -9,7 +9,7 @@ const router = express.Router();
 
 router.post('/add/:categoryId', checkToken, async (req, res) => {
   try {
-    const { question, options, correctanswer,explanation,categoryId } = req.body;
+    const { question, options, correctanswer,explanation,categoryId,type } = req.body;
     if (!req.user || req.user.role !== 'teacher') {
       return res.status(403).json({ message: 'Unauthorized' });
     }
@@ -23,6 +23,7 @@ router.post('/add/:categoryId', checkToken, async (req, res) => {
       instituteCode: req.user.code,
       categoryId,
       createdBy: req.user.userId,
+      type
     });
 
     await newQuestion.save();

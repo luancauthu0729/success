@@ -139,8 +139,7 @@ const StudentAnswer = () => {
         </div>
           </div>
         
-    
-       <div className="options-section">
+    {questions[currentQuestion].type==0?(<div className="options-section">
         {questions[currentQuestion].options.map((option, index) => {
           const correct = option==questions[currentQuestion].correctanswer
           return (
@@ -153,7 +152,16 @@ const StudentAnswer = () => {
           </button>
           );
         })}
-      </div> 
+      </div> ):(<div className="options-section">
+            <button
+            className={`option-button } option-button${1}`}
+          >
+            {questions[currentQuestion].explanation}
+            { <span className="checkmark">&#10004;</span>} {/* Dấu tick xanh */}
+          </button>
+    
+      </div>)}
+    
 
       {/* Hiển thị giải thích chi tiết nếu có lựa chọn */}
       

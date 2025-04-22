@@ -38,7 +38,14 @@
   border-radius: 5px;
   font-size: 16px;
 }
-
+.add-question select {
+  width: 96%;
+  height: 30px;
+  /* padding: 10px; */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
 .options-input {
   display: grid;
   grid-template-columns: 1fr 1fr;
