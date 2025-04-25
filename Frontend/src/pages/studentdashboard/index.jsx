@@ -288,9 +288,11 @@ const StudentDashboard = () => {
    <h2>🎁 Mã Học Sinh</h2>
    <h4>{ localStorage.getItem('id')}</h4>
     <p>Để được thêm vào lớp, sao chép Mã này gửi qua ZALO cho thầy cô:</p>
-     <p>1. Thầy Thành Công: 0961.882.886</p>
-     <p>2. Thầy Phan Hải: 0334.673.134</p>
-     <p>3. Cô Hà Hương: 0865.069.119</p>
+    <ul style={{ paddingLeft: '1.2rem' }}>
+  <li>👨‍🏫 <strong>Thầy Thành Công:</strong> <span style={{ color: '#007bff' }}>0961.882.886</span></li>
+  <li>👨‍🏫 <strong>Thầy Phan Hải:</strong> <span style={{ color: '#007bff' }}>0334.673.134</span></li>
+  <li>👩‍🏫 <strong>Cô Hà Hương:</strong> <span style={{ color: '#007bff' }}>0865.069.119</span></li>
+</ul>
 
 
             <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('id'))}}>
