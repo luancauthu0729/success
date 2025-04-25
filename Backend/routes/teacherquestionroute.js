@@ -115,12 +115,14 @@ router.post('/score', async (req, res) => {
     const { username, answers, category,categoryId } = req.body;
 
     let score = 0;
-    let correctanswer=0
-    const totalScore = (await Categorys.findById(categoryId)).score;
-    const totalQuest = (await Question.find({ categoryId })).length;
+    let correctanswer=0;
+    const cateData =await Categorys.findById(categoryId)
+    const totalScore = cateData.score;
+    const totalQuest =  cateData.groupIds.reduce((sum, item) => sum + item.value, 0);
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
+      console.log(question);
       if (question && question.correctanswer === answer.selectedoption) {
         score+=scoreplus;
         correctanswer++;
