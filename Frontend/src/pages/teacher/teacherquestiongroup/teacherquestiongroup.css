@@ -1,0 +1,190 @@
+.question-container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f3f5fc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.question-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #3949ab;
+  margin-bottom: 0;
+}
+.question-category {
+  color: #5e35b1;
+}
+
+.add-question {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-question textarea {
+  width: 96%;
+  height: 60px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.add-question select {
+  width: 96%;
+  height: 30px;
+  /* padding: 10px; */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.options-input {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.options-input input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.add-question button {
+  background-color: #5e35b1;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.add-question button:hover {
+  background-color: #3949ab;
+}
+
+.error-message {
+  color: red;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.question-list {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.question-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.question-item {
+  background: white;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.question-item ul {
+  padding-left: 20px;
+}
+
+.question-item button {
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin: 5px;
+}
+.question-item .deletebutton {
+  background-color: rgb(255, 111, 33);
+}
+.question-item .editbutton {
+  background-color: rgb(0, 149, 191);
+}
+
+.question-item .deletebutton:hover {
+  background-color: rgb(232, 0, 0);
+}
+.question-item .editbutton:hover {
+  background-color: rgb(0, 96, 164);
+}
+.textareaAnswer{
+  height: 200px !important;
+}
+@media (max-width: 600px) {
+.options-input input{
+  padding: 8px 0px;
+  width: 100%;
+}
+
+}
+/* Container chung cho upload */
+.upload-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Style cho input file */
+.csv-upload {
+  font-size: 16px;
+  padding: 10px 15px;
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.csv-upload:hover {
+  background-color: #e2e6ea;
+  border-color: #0056b3;
+}
+
+/* Container chung cho nút export */
+.export-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Style cho button Export */
+.export-button {
+  font-size: 16px;
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.export-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.export-button:active {
+  background-color: #004085;
+  transform: translateY(0);
+}
+.highlight {
+  background-color: #ffff99; /* Màu nền vàng nhạt */
+  transition: background-color 1s ease-out; /* Hiệu ứng mờ dần trong 1 giây */
+}

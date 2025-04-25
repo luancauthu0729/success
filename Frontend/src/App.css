@@ -3,6 +3,9 @@ body {
   margin: 0;
   padding: 0;
   color: #333;
+  background-image: url(teacherdash.jpeg);
+    background-size: cover;
+    background-position: center;
 }
 html, body {
   height: 100%; /* Đảm bảo phần tử chiếm hết chiều cao */

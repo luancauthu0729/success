@@ -30,6 +30,8 @@ import CourseDetail from './pages/DetailCourse/CourseDetail';
 import ParticipantPage from './pages/studentdashboardCate';
 import StudentClass from './pages/studentclass';
 import WaitingRoomPage from './pages/WaitingRoom/WaitingRoomPage';
+import QuestionGroup from './pages/teacher/teacherquestiongroup';
+import GroupManagement from './pages/teacher/questiongroup';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -164,6 +166,7 @@ const App = () => {
           <Route path="/waiting" element={<WaitingRoomPage />} />
           <Route path="/teachercategory/:classId" element={<CategoryManagement />} />
           <Route path="/teachercategory" element={<CategoryManagement />} />
+          <Route path="/teachergroup" element={<GroupManagement />} />
           <Route path="/teacherclass" element={<ClassManagement />} />
           <Route path="/listcourse" element={<CourseListPage />} />
           <Route path="/detailcourse" element={<CourseDetail />} />
@@ -171,6 +174,7 @@ const App = () => {
           <Route path="/studentscore" element={<StudentScore />} />
           <Route path="/studentanswer/:categoryId" element={<StudentAnswer />} />
           <Route path="/teacherquestion/:categoryId/:category" element={<QuestionManagement />} />
+          <Route path="/teacherquestiongroup/:groupId/:groupName" element={<QuestionGroup />} />
         </Route>
 
         <Route path="/leaderboard" element={<Leaderboard />} />

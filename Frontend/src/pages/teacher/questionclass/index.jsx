@@ -61,11 +61,6 @@ const ClassManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-      // await axios.delete(`/class/deleteall/${category.category}`, {
-      //   headers: {
-      //     Authorization: `Bearer ${localStorage.getItem('token')}`,
-      //   },
-      // });
 
       fetchClasses();
     } catch (err) {

@@ -115,12 +115,6 @@ const CategoryManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-      await axios.delete(`/teacherquestions/deleteall/${category.category}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-      });
-
       fetchCategories();
     } catch (err) {
       setError('Failed to delete category');

@@ -64,7 +64,7 @@ const StudentQuestion = () => {
         }
 
         const response = await axios.get(
-          `/teacherquestions/my-questions/${categoryId}`,
+          `/teacherquestions/studentquestions/${categoryId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }

@@ -1,0 +1,150 @@
+const express = require('express');
+const Category = require('../Db/models/CategorySchema');
+const checkToken = require('../middleware/check-token');
+const router = express.Router();
+const StudentSignUp= require("../Db/models/StudentSignUpSchema")
+const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
+const classes = require('../Db/models/ClassSchema');
+const groupQuestion = require('../Db/models/GroupQuestionSchema');
+router.post('/add', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const { groupName } = req.body;
+    const already = await groupQuestion.findOne({ groupName });
+    if (already) {
+      return res.status(403).json({ message: 'group already exists' });
+    }
+    const newGroup = new groupQuestion({
+      groupName,
+      teacherId:req.user.userId
+    });
+
+    await newGroup.save();
+    res
+      .status(201)
+      .json({ message: 'Group added successfully', newGroup });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.get('/all', checkToken, async (req, res) => {
+  try {
+    // const StudentSignUpData = await StudentSignUp.findById(req.user.userId);
+      // console.log(req.user)
+      // console.log(StudentSignUpData.instituteCode)
+    // const checkStudent = StudentSignUpData?
+
+      // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
+      const groups = await groupQuestion.find({
+        teacherId: req.user.userId
+      });
+  
+      res.status(200).json(groups);
+    
+    
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.get('/category/:categoryId', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const { categoryId } = req.params;
+    const category = await Category.findById(categoryId);
+
+    if (!category) {
+      return res.status(404).json({ message: 'not found' });
+    }
+
+    const groupMap = new Map(); // Dùng để lưu groupId -> value
+    category.groupIds.forEach(item => {
+      groupMap.set(item.groupId.toString(), item.value);
+    });
+
+    const groupIds = Array.from(groupMap.keys());
+    if (groupIds.length === 0) {
+      return res.status(200).json([]);
+    }
+
+    const groups = await groupQuestion.find({
+      _id: { $in: groupIds }
+    });
+
+    // Gắn thêm value tương ứng vào từng group
+    const groupsWithValue = groups.map(group => {
+      const value = groupMap.get(group._id.toString());
+      return {
+        ...group.toObject(),
+        value
+      };
+    });
+
+    res.status(200).json(groupsWithValue);
+
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.get('/default', checkToken, async (req, res) => {
+  try {
+    const categories = await Category.find({ instituteCode: '1'});
+    res.status(200).json(categories);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.get('/:classId', checkToken, async (req, res) => {
+  
+  const {classId} = req.params
+  console.log(classId);
+  try {
+    const categories = await Category.find({ classId});
+    res.status(200).json(categories);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.delete('/delete/:id', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const group = await groupQuestion.findById(req.params.id);
+    if (!group) {
+      return res.status(404).json({ message: 'group not found' });
+    }
+
+    await group.deleteOne();
+    res.json({ message: 'group deleted successfully' });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+// router.delete('/deleteall/:category', checkToken, async (req, res) => {
+//   try {
+//     if (!req.user || req.user.role !== 'teacher') {
+//       return res.status(403).json({ message: 'Unauthorized' });
+//     }
+
+//     const question = await Question.find({ category: req.params.category });
+//     if (!question) {
+//       return res.status(404).json({ message: 'Question not found' });
+//     }
+
+//     await Question.deleteMany({});
+//     res.json({ message: 'Question deleted successfully' });
+//   } catch (err) {
+//     res.status(500).json({ message: err.message });
+//   }
+// });
+
+module.exports = router;

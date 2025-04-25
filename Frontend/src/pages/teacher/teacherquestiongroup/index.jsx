@@ -1,0 +1,375 @@
+import './teacherquestiongroup.css';
+import React, { useState, useEffect, useRef } from 'react';
+import axios from '../../../utils/axios';
+import { useParams } from 'react-router-dom';
+import Papa from 'papaparse'; 
+import { MathJax } from 'better-react-mathjax';
+import * as XLSX from 'xlsx';
+const QuestionGroup = () => {
+  const questionInputRef = useRef(null);
+  const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
+  const { groupId,groupName } = useParams();
+  const [questions, setQuestions] = useState([]);
+  const [newQuestion, setNewQuestion] = useState('');
+  const [options, setOptions] = useState(['', '', '', '']);
+  const [correctOption, setCorrectOption] = useState('');
+  const [typeQuest, setTypeQuest] = useState(0);
+  const [explanation, setExplanation] = useState(''); // Thêm state cho lời giải thích
+  const [error, setError] = useState(null);
+  const [editMode, setEditMode] = useState(false);
+  const [editingQuestionId, setEditingQuestionId] = useState(null);
+
+  const fetchQuestions = async () => {
+    try {
+      const response = await axios.get(
+        `/teacherquestions/my-questions/${groupId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        }
+      );
+      setQuestions(response.data);
+    } catch (err) {
+      setError('Failed to fetch questions');
+    }
+  };
+
+  useEffect(() => {
+    fetchQuestions();
+  }, [groupId]);
+
+  const handleEditQuestion = question => {
+    setEditMode(true);
+    setEditingQuestionId(question._id);
+    setNewQuestion(question.question);
+    setOptions([...question.options]);
+    setCorrectOption(question.correctanswer);
+    setExplanation(question.explanation || '');
+    setTypeQuest(question.explanation) // Lấy lời giải thích từ câu hỏi nếu có
+    setTimeout(() => {
+      questionInputRef.current?.focus();
+    }, 100);
+  };
+
+  const handleSaveQuestion = async () => {
+    if (
+      !newQuestion.trim() ||
+      (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
+      !correctOption.trim() ||
+      !explanation.trim() // Kiểm tra lời giải thích
+    ) {
+      setError('All fields are required.');
+      return;
+    }
+
+    try {
+      if (editMode) {
+        await axios.patch(
+          `/teacherquestions/update/${editingQuestionId}`,
+          { question: newQuestion, options, correctanswer: correctOption, explanation,typeQuest },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          }
+        );
+
+        setQuestions(
+          questions.map(q =>
+            q._id === editingQuestionId
+              ? {
+                  ...q,
+                  question: newQuestion,
+                  options,
+                  correctanswer: correctOption,
+                  explanation,
+                  type:typeQuest // Lưu lời giải thích
+                }
+              : q
+          )
+        );
+
+        setEditMode(false);
+        setEditingQuestionId(null);
+
+        // Cuộn đến câu hỏi vừa chỉnh sửa và làm nền nổi bật trong 1 giây
+        questionRefs.current[editingQuestionId]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+
+        // Thêm lớp 'highlight' vào câu hỏi và sau đó xóa nó sau 1 giây
+        const questionElement = questionRefs.current[editingQuestionId];
+        if (questionElement) {
+          questionElement.classList.add('highlight');
+          setTimeout(() => {
+            questionElement.classList.remove('highlight');
+          }, 1000); // Sau 1 giây, xóa lớp 'highlight'
+        }
+      } else {
+        const response = await axios.post(
+          '/teacherquestions/add/' + groupId,
+          {
+            groupId,
+            groupName,
+            question: newQuestion,
+            options,
+            correctanswer: correctOption,
+            explanation,
+            type:typeQuest // Gửi lời giải thích
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          }
+        );
+        fetchQuestions();
+      }
+
+      setNewQuestion('');
+      setOptions(['', '', '', '']);
+      setCorrectOption('');
+      setExplanation(''); // Reset lời giải thích
+      setError(null);
+    } catch (err) {
+      setError('Failed to save question');
+    }
+  };
+
+  const handleDeleteQuestion = async questionId => {
+    try {
+      await axios.delete(`/teacherquestions/delete/${questionId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+
+      setQuestions(questions.filter(q => q._id !== questionId));
+    } catch (err) {
+      setError('Failed to delete question');
+    }
+  };
+
+  const handleXLSUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Đọc file Excel
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const binaryStr = event.target.result;
+      const workbook = XLSX.read(binaryStr, { type: 'binary' ,codepage: 65001 });
+
+      // Lấy sheet đầu tiên trong workbook
+      const sheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[sheetName];
+
+      // Chuyển sheet thành dữ liệu JSON
+      const data = XLSX.utils.sheet_to_json(sheet, { header: 1 }); // header: 1 nghĩa là không có dòng tiêu đề
+
+      // Lọc và xử lý dữ liệu
+      const formattedData = data.slice(1).map((row) => {
+        const formattedRow = {
+          question: row[0],  // Cột Question
+          options: [
+            row[1],  // Option 1
+            row[2],  // Option 2
+            row[3],  // Option 3
+            row[4],  // Option 4
+          ],
+          type:row[5],
+          correctanswer: row[6], // Correct Answer
+          explanation: row[7]  // Explanation
+        };
+
+        // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
+        const cleanRow = {};
+        Object.keys(formattedRow).forEach(key => {
+          const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
+          cleanRow[cleanKey] = formattedRow[key];
+        });
+
+        return cleanRow;
+      });
+
+      formattedData.forEach(async (question) => {
+        try {
+          await axios.post(
+            '/teacherquestions/add/' + groupId,
+            {
+              groupId,
+              groupName,
+              question: question.question,
+              options: question.options,
+              correctanswer: question.correctanswer,
+              explanation: question.explanation,
+              type:question.type
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+              },
+            }
+          );
+          fetchQuestions(); // Refresh the list after adding the question
+        } catch (err) {
+          console.error('Failed to save question from Excel', err);
+        }
+      });
+    };
+
+    // Đọc file dưới dạng nhị phân
+    reader.readAsBinaryString(file);
+  };
+
+  const exportToXLS = () => {
+    // Dữ liệu câu hỏi
+    const data = questions.map(question => ({
+      Question: question.question,
+      "Option 1": question.options[0],
+      "Option 2": question.options[1],
+      "Option 3": question.options[2],
+      "Option 4": question.options[3],
+      "Type":question.type,
+      "Correct Answer": question.correctanswer,
+      Explanation: question.explanation || "", // Đảm bảo có giải thích
+    }));
+
+    // Tạo worksheet từ dữ liệu
+    const ws = XLSX.utils.json_to_sheet(data);
+
+    // Tạo workbook từ worksheet
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Questions');
+
+    // Xuất workbook thành file Excel (.xlsx)
+    XLSX.writeFile(wb, `questions_${category}.xlsx`);
+  };
+
+  return (
+    <div className="question-container">
+      <h1 className="question-title">📝Quản Lý Nhóm Câu Hỏi </h1>
+      <h2 className="question-category">{groupName}</h2>
+      <div className="upload-container">
+        <input
+          type="file"
+          accept=".xlsx"
+          onChange={handleXLSUpload}
+          className="csv-upload"
+        />
+      </div>
+
+      <div className="export-container">
+        <button onClick={exportToXLS} className="export-button">
+          Xuất Dữ Liệu
+        </button>
+      </div>
+
+      <div className="add-question">
+        <textarea
+          ref={questionInputRef}
+          placeholder="Enter question text"
+          value={newQuestion}
+          onChange={e => setNewQuestion(e.target.value)}
+        />
+        <select value={typeQuest} onChange={(e)=>setTypeQuest(e.target.value)}>
+          <option value={0}>Trắc Nghiệm</option>
+          <option  value={1}>Tự Luận</option>
+        </select>
+       {typeQuest==0?( <div className="options-input">
+          {options.map((option, index) => (
+            <input
+              key={index}
+              type="text"
+              placeholder={`Option ${index + 1}`}
+              value={option}
+              onChange={e => {
+                const newOptions = [...options];
+                newOptions[index] = e.target.value;
+                setOptions(newOptions);
+              }}
+            />
+          ))}
+        </div>):''}
+        <input
+          type="text"
+          placeholder="Enter correct option"
+          value={correctOption}
+          onChange={e => setCorrectOption(e.target.value)}
+        />
+        {/* Textarea cho lời giải thích */}
+        <textarea
+          placeholder="Enter explanation"
+          value={explanation}
+          onChange={e => setExplanation(e.target.value)} // Cập nhật lời giải thích
+          rows="7"
+          cols="100"
+          className='textareaAnswer'
+        />
+        <button onClick={handleSaveQuestion}>
+          {editMode ? 'Update Question' : 'Add Question'}
+        </button>
+      </div>
+
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="question-list">
+        {questions.length > 0 ? (
+          <ul>
+            {questions.map(question => (
+              <li
+                key={question._id}
+                className="question-item"
+                ref={el => (questionRefs.current[question._id] = el)} // Thêm ref cho mỗi câu hỏi
+              >
+                <p>
+                  <strong>Q:</strong> {question.question}
+                </p>
+                <p>
+                  <strong>type:</strong> {question.type==0?'Trắc Nghiệm':"Tự luận"}
+                </p>
+                <ul>
+                  {question.options ? (
+                    question.options.map((opt, i) => <li key={i}>{opt}</li>)
+                  ) : (
+                    <></>
+                  )}
+                </ul>
+                <p>
+                  <strong>Correct:</strong> {question.correctanswer}
+                </p>
+                <p>
+                  <strong>Explanation:</strong> 
+                  <MathJax>
+                  <div dangerouslySetInnerHTML={{ __html: question.explanation.replace(/\n/g, '<br/>') }} />
+                  </MathJax>
+                </p>
+                <button
+                  className="editbutton"
+                  onClick={() => handleEditQuestion(question)}
+                >
+                  ✏️ Edit
+                </button>
+                <button
+                  className="deletebutton"
+                  onClick={() => handleDeleteQuestion(question._id)}
+                >
+                  ❌ Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No questions added yet.</p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default QuestionGroup;
+
+
+

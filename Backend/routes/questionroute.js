@@ -14,38 +14,38 @@ router.get('/bycategory/:category', async (req, res) => {
   }
 });
 
-router.get('/creator', async (req, res) => {
-  try {
-    const questions = await Question.find();
-    res.json(questions);
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to get questions' });
-  }
-});
-router.post('/creator', async (req, res) => {
-  try {
-    const questions = await Question.create(req.body);
-    res.json(questions);
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to get questions' });
-  }
-});
-router.patch('/creator/:id', async (req, res) => {
-  try {
-    const questions = await Question.findByIdAndUpdate(req.params.id, req.body);
-    res.json(questions);
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to get questions' });
-  }
-});
-router.delete('/creator/:id', async (req, res) => {
-  try {
-    const questions = await Question.findByIdAndDelete(req.params.id);
-    res.json(questions);
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to get questions' });
-  }
-});
+// router.get('/creator', async (req, res) => {
+//   try {
+//     const questions = await Question.find();
+//     res.json(questions);
+//   } catch (err) {
+//     res.status(500).json({ message: 'Failed to get questions' });
+//   }
+// });
+// router.post('/creator', async (req, res) => {
+//   try {
+//     const questions = await Question.create(req.body);
+//     res.json(questions);
+//   } catch (err) {
+//     res.status(500).json({ message: 'Failed to get questions' });
+//   }
+// });
+// router.patch('/creator/:id', async (req, res) => {
+//   try {
+//     const questions = await Question.findByIdAndUpdate(req.params.id, req.body);
+//     res.json(questions);
+//   } catch (err) {
+//     res.status(500).json({ message: 'Failed to get questions' });
+//   }
+// });
+// router.delete('/creator/:id', async (req, res) => {
+//   try {
+//     const questions = await Question.findByIdAndDelete(req.params.id);
+//     res.json(questions);
+//   } catch (err) {
+//     res.status(500).json({ message: 'Failed to get questions' });
+//   }
+// });
 
 router.post('/submit',checktoken, async (req, res) => {
   try {

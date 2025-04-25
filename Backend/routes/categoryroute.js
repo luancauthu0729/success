@@ -30,7 +30,23 @@ router.post('/add', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.post('/group/add', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
 
+    const { groups,categoryId } = req.body;
+    const add = await Category.findByIdAndUpdate(categoryId,{
+      groupIds:groups
+    });
+    res
+      .status(201)
+      .json({ message: 'Category added groups successfully', add });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 router.get('/all', checkToken, async (req, res) => {
   try {
     const StudentSignUpData = await StudentSignUp.findById(req.user.userId);

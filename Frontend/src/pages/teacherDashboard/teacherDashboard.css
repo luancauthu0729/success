@@ -1,19 +1,19 @@
 .teacher-dashboard-container {
   font-family: 'Poppins', sans-serif;
-  background-color: #e0ffef;
+  /* background-color: #e0ffef; */
   min-height: 81.2vh;
   display: flex;
   justify-content: center;
   padding: 30px;
-  background-image: url('teacherdash.jpeg');
+  /* background-image: url('teacherdash.jpeg');
   background-size: cover;
-  background-position: center;
+  background-position: center; */
 }
 
 .teacher-dashboard-main {
   width: 100%;
   max-width: 1100px;
-  text-align: center;
+  text-align: center; 
 }
 
 .teacher-dashboard-title {
@@ -60,8 +60,10 @@
 .teacher-dashboard-card:hover {
   transform: translateY(-8px);
 }
-
-.teacher-dashboard-card h2 {
+.dashboard-card{
+  background-color: #f6fff7 !important;
+}
+.teacher-dashboard-card h2 {  
   font-size: 24px;
   color: #333;
   margin-bottom: 20px;
@@ -102,7 +104,7 @@
   display: inline-block;
   margin-top: 12px;
   color: #007bff;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
   text-decoration: none;
   padding: 10px 15px;

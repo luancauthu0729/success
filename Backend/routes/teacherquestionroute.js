@@ -4,12 +4,13 @@ const Student = require('../Db/models/StudentSignUpSchema');
 const Categorys = require('../Db/models/CategorySchema');
 const checkToken = require('../middleware/check-token');
 const classes = require('../Db/models/ClassSchema');
+const groupQuestion = require('../Db/models/GroupQuestionSchema');
 
 const router = express.Router();
 
-router.post('/add/:categoryId', checkToken, async (req, res) => {
+router.post('/add/:groupId', checkToken, async (req, res) => {
   try {
-    const { question, options, correctanswer,explanation,categoryId,type } = req.body;
+    const { question, options, correctanswer,explanation,groupId,type ,groupName} = req.body;
     if (!req.user || req.user.role !== 'teacher') {
       return res.status(403).json({ message: 'Unauthorized' });
     }
@@ -19,9 +20,9 @@ router.post('/add/:categoryId', checkToken, async (req, res) => {
       options,
       correctanswer,
       explanation,
-      category: req.params.category,
+      groupName: groupName,
       instituteCode: req.user.code,
-      categoryId,
+      groupId,
       createdBy: req.user.userId,
       type
     });
@@ -34,11 +35,34 @@ router.post('/add/:categoryId', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get('/my-questions/:groupId', checkToken, async (req, res) => {
+  try {
 
-router.get('/my-questions/:categoryId', checkToken, async (req, res) => {
+    const userId = req.user.userId;
+
+    // Tìm thông tin category
+    const group = await groupQuestion.findOne({ 
+      _id: req.params.groupId, 
+      teacherId: userId
+    });
+console.log(group);
+    if (!group) {
+      return res.status(404).json({ message: "Group không tồn tại hoặc bạn không có quyền truy cập." });
+    }
+    // Truy vấn danh sách câu hỏi
+    const questions = await Question.find({
+      groupId:req.params.groupId,
+    });
+  console.log(questions);
+    // console.log(questions);
+    res.json(questions);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
   try {
     // console.log("User Code:", req.user.code);
-
     // Lấy role và ID của user
     const userId = req.user.userId;
     const userRole = req.user.role;
@@ -51,9 +75,7 @@ router.get('/my-questions/:categoryId', checkToken, async (req, res) => {
     // Tìm thông tin category
     const category = await Categorys.findOne({ 
       _id: req.params.categoryId, 
-      instituteCode: { $in: code }
     });
-console.log(category);
     if (!category) {
       return res.status(404).json({ message: "Category không tồn tại hoặc bạn không có quyền truy cập." });
     }
@@ -66,17 +88,22 @@ console.log(category);
     }
 
     // Nếu user là học sinh, kiểm tra xem có trong lớp không
-    if (userRole === 'student' && !classData.studentIds.includes(userId)) {
+    if (!classData.studentIds.includes(userId)) {
       return res.status(403).json({ message: "Bạn không thuộc lớp học chứa category này." });
     }
- console.log(req.params.categoryId)
- console.log(code)
-    // Truy vấn danh sách câu hỏi
-    const questions = await Question.find({
-      categoryId:req.params.categoryId,
-    });
-  console.log(questions);
-    // console.log(questions);
+
+    const questions = [];
+
+    for (const group of category.groupIds) {
+      const { groupId, value } = group;
+    
+      const groupQuestions = await Question.aggregate([
+        { $match: { groupId } },
+        { $sample: { size: value } } // Lấy ngẫu nhiên `value` câu hỏi
+      ]);
+    
+      questions.push(...groupQuestions);
+    }
     res.json(questions);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -156,23 +183,23 @@ router.delete('/delete/:id', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-router.delete('/deleteall/:category', checkToken, async (req, res) => {
-  try {
-    if (!req.user || req.user.role !== 'teacher') {
-      return res.status(403).json({ message: 'Unauthorized' });
-    }
+// router.delete('/deleteall/:category', checkToken, async (req, res) => {
+//   try {
+//     if (!req.user || req.user.role !== 'teacher') {
+//       return res.status(403).json({ message: 'Unauthorized' });
+//     }
 
-    const question = await Question.find({ category: req.params.category });
-    if (!question) {
-      return res.status(404).json({ message: 'Question not found' });
-    }
+//     const question = await Question.find({ category: req.params.category });
+//     if (!question) {
+//       return res.status(404).json({ message: 'Question not found' });
+//     }
 
-    await Question.deleteMany({});
-    res.json({ message: 'Question deleted successfully' });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
+//     await Question.deleteMany({});
+//     res.json({ message: 'Question deleted successfully' });
+//   } catch (err) {
+//     res.status(500).json({ message: err.message });
+//   }
+// });
 
 
 module.exports = router;

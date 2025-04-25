@@ -1,123 +1,76 @@
 import './teacherquestion.css';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
-import { useParams } from 'react-router-dom';
-import Papa from 'papaparse'; 
-import { MathJax } from 'better-react-mathjax';
-import * as XLSX from 'xlsx';
+import {  useParams } from 'react-router-dom';
 const QuestionManagement = () => {
-  const questionInputRef = useRef(null);
-  const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
   const { categoryId,category } = useParams();
-  const [questions, setQuestions] = useState([]);
-  const [newQuestion, setNewQuestion] = useState('');
-  const [options, setOptions] = useState(['', '', '', '']);
-  const [correctOption, setCorrectOption] = useState('');
-  const [typeQuest, setTypeQuest] = useState(0);
-  const [explanation, setExplanation] = useState(''); // Thêm state cho lời giải thích
+  // const [questions, setQuestions] = useState([]);
   const [error, setError] = useState(null);
-  const [editMode, setEditMode] = useState(false);
-  const [editingQuestionId, setEditingQuestionId] = useState(null);
 
-  const fetchQuestions = async () => {
+    const [groups, setGroups] = useState([]);
+    const [groupsSelect, setGroupsSelect] = useState([]);
+    const handleInputChange = (groupId, newValue) => {
+      setGroupsSelect(prevGroups =>
+        prevGroups.map(group =>
+          group._id === groupId
+            ? { ...group, value: Number(newValue) } // đảm bảo là số
+            : group
+        )
+      );
+    };
+  const fetchGroupSelect = async () => {
     try {
       const response = await axios.get(
-        `/teacherquestions/my-questions/${categoryId}`,
+        `/groupquestions/category/${categoryId}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         }
       );
-      setQuestions(response.data);
+      setGroupsSelect(response.data);
+      fetchGroup(response.data);
     } catch (err) {
       setError('Failed to fetch questions');
     }
   };
-
+  const fetchGroup = async (data) => {
+    try {
+      const groupsSelectIds = data.map(item => item._id.toString()); 
+      const response = await axios.get('/groupquestions/all', {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+ 
+        setGroups(response.data.filter(group => 
+          !groupsSelectIds.includes(group._id.toString())
+        ));
+  
+    } catch (err) {
+      setError('Failed to fetch categories');
+    }
+  };
   useEffect(() => {
-    fetchQuestions();
+    fetchGroupSelect();
+  
   }, [categoryId]);
 
-  const handleEditQuestion = question => {
-    setEditMode(true);
-    setEditingQuestionId(question._id);
-    setNewQuestion(question.question);
-    setOptions([...question.options]);
-    setCorrectOption(question.correctanswer);
-    setExplanation(question.explanation || '');
-    setTypeQuest(question.explanation) // Lấy lời giải thích từ câu hỏi nếu có
-    setTimeout(() => {
-      questionInputRef.current?.focus();
-    }, 100);
-  };
+
 
   const handleSaveQuestion = async () => {
-    if (
-      !newQuestion.trim() ||
-      (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
-      !correctOption.trim() ||
-      !explanation.trim() // Kiểm tra lời giải thích
-    ) {
-      setError('All fields are required.');
-      return;
-    }
-
     try {
-      if (editMode) {
-        await axios.patch(
-          `/teacherquestions/update/${editingQuestionId}`,
-          { question: newQuestion, options, correctanswer: correctOption, explanation,typeQuest },
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-          }
-        );
-
-        setQuestions(
-          questions.map(q =>
-            q._id === editingQuestionId
-              ? {
-                  ...q,
-                  question: newQuestion,
-                  options,
-                  correctanswer: correctOption,
-                  explanation,
-                  type:typeQuest // Lưu lời giải thích
-                }
-              : q
-          )
-        );
-
-        setEditMode(false);
-        setEditingQuestionId(null);
-
-        // Cuộn đến câu hỏi vừa chỉnh sửa và làm nền nổi bật trong 1 giây
-        questionRefs.current[editingQuestionId]?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        });
-
-        // Thêm lớp 'highlight' vào câu hỏi và sau đó xóa nó sau 1 giây
-        const questionElement = questionRefs.current[editingQuestionId];
-        if (questionElement) {
-          questionElement.classList.add('highlight');
-          setTimeout(() => {
-            questionElement.classList.remove('highlight');
-          }, 1000); // Sau 1 giây, xóa lớp 'highlight'
-        }
-      } else {
+    console.log(groups)
+   
         const response = await axios.post(
-          '/teacherquestions/add/' + categoryId,
+          '/categories/group/add',
           {
             categoryId,
-            category,
-            question: newQuestion,
-            options,
-            correctanswer: correctOption,
-            explanation,
-            type:typeQuest // Gửi lời giải thích
+            groups:groupsSelect.map((i)=>{
+              return {groupId:i._id,value:i.value}
+                
+              }
+                )
           },
           {
             headers: {
@@ -125,134 +78,32 @@ const QuestionManagement = () => {
             },
           }
         );
-        fetchQuestions();
-      }
-
-      setNewQuestion('');
-      setOptions(['', '', '', '']);
-      setCorrectOption('');
-      setExplanation(''); // Reset lời giải thích
       setError(null);
     } catch (err) {
       setError('Failed to save question');
     }
   };
+ const clickGroup =(newGroup)=>{
+  setGroupsSelect(prev => {
+    if (prev.includes(newGroup)) return prev;
+    return [...prev, newGroup];
+  });
+  setGroups(prev => prev.filter(g => g !== newGroup));
+ }
+ const clickGroupSelect =(newGroup)=>{
+  setGroups(prev => {
+    if (prev.includes(newGroup)) return prev;
+    return [...prev, newGroup];
+  });
+  setGroupsSelect(prev => prev.filter(g => g !== newGroup));
+ }
 
-  const handleDeleteQuestion = async questionId => {
-    try {
-      await axios.delete(`/teacherquestions/delete/${questionId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-      });
-
-      setQuestions(questions.filter(q => q._id !== questionId));
-    } catch (err) {
-      setError('Failed to delete question');
-    }
-  };
-
-  const handleXLSUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    // Đọc file Excel
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const binaryStr = event.target.result;
-      const workbook = XLSX.read(binaryStr, { type: 'binary' ,codepage: 65001 });
-
-      // Lấy sheet đầu tiên trong workbook
-      const sheetName = workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-
-      // Chuyển sheet thành dữ liệu JSON
-      const data = XLSX.utils.sheet_to_json(sheet, { header: 1 }); // header: 1 nghĩa là không có dòng tiêu đề
-
-      // Lọc và xử lý dữ liệu
-      const formattedData = data.slice(1).map((row) => {
-        const formattedRow = {
-          question: row[0],  // Cột Question
-          options: [
-            row[1],  // Option 1
-            row[2],  // Option 2
-            row[3],  // Option 3
-            row[4],  // Option 4
-          ],
-          type:row[5],
-          correctanswer: row[6], // Correct Answer
-          explanation: row[7]  // Explanation
-        };
-
-        // Xóa khoảng trắng trong tên trường và chuyển sang chữ thường
-        const cleanRow = {};
-        Object.keys(formattedRow).forEach(key => {
-          const cleanKey = key.toLowerCase().replace(/\s+/g, ''); // Xóa khoảng trắng và chuyển thành chữ thường
-          cleanRow[cleanKey] = formattedRow[key];
-        });
-
-        return cleanRow;
-      });
-
-      formattedData.forEach(async (question) => {
-        try {
-          await axios.post(
-            '/teacherquestions/add/' + categoryId,
-            {
-              categoryId,
-              category,
-              question: question.question,
-              options: question.options,
-              correctanswer: question.correctanswer,
-              explanation: question.explanation,
-              type:question.type
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-              },
-            }
-          );
-          fetchQuestions(); // Refresh the list after adding the question
-        } catch (err) {
-          console.error('Failed to save question from Excel', err);
-        }
-      });
-    };
-
-    // Đọc file dưới dạng nhị phân
-    reader.readAsBinaryString(file);
-  };
-
-  const exportToXLS = () => {
-    // Dữ liệu câu hỏi
-    const data = questions.map(question => ({
-      Question: question.question,
-      "Option 1": question.options[0],
-      "Option 2": question.options[1],
-      "Option 3": question.options[2],
-      "Option 4": question.options[3],
-      "Type":question.type,
-      "Correct Answer": question.correctanswer,
-      Explanation: question.explanation || "", // Đảm bảo có giải thích
-    }));
-
-    // Tạo worksheet từ dữ liệu
-    const ws = XLSX.utils.json_to_sheet(data);
-
-    // Tạo workbook từ worksheet
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Questions');
-
-    // Xuất workbook thành file Excel (.xlsx)
-    XLSX.writeFile(wb, `questions_${category}.xlsx`);
-  };
 
   return (
     <div className="question-container">
       <h1 className="question-title">📝 Manage Questions </h1>
       <h2 className="question-category">{category}</h2>
-      <div class="upload-container">
+      {/* <div className="upload-container">
         <input
           type="file"
           accept=".xlsx"
@@ -261,13 +112,13 @@ const QuestionManagement = () => {
         />
       </div>
 
-      <div class="export-container">
+      <div className="export-container">
         <button onClick={exportToXLS} className="export-button">
           Xuất Dữ Liệu
         </button>
-      </div>
+      </div> */}
 
-      <div className="add-question">
+      {/*<div className="add-question">
         <textarea
           ref={questionInputRef}
           placeholder="Enter question text"
@@ -300,22 +151,60 @@ const QuestionManagement = () => {
           onChange={e => setCorrectOption(e.target.value)}
         />
         {/* Textarea cho lời giải thích */}
-        <textarea
+        {/* <textarea
           placeholder="Enter explanation"
           value={explanation}
           onChange={e => setExplanation(e.target.value)} // Cập nhật lời giải thích
           rows="7"
           cols="100"
           className='textareaAnswer'
-        />
-        <button onClick={handleSaveQuestion}>
+        /> */}
+        {/* <button onClick={handleSaveQuestion}>
           {editMode ? 'Update Question' : 'Add Question'}
-        </button>
+        </button> */}
+      {/* </div>} */}
+      <div className='container-group-questions'>
+       
+      <div className="category-list">
+      <h3>Group Hiện Có</h3>
+        {groups.length > 0 ? (
+          <ul>
+            {groups.map(group => (
+              <li key={group._id} onClick={(e)=>clickGroup(group)}>
+                  {group.groupName}
+                {/* <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button> */}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No categories available.</p>
+        )}
       </div>
-
+      <div className="category-list">
+  <h3>Group được chọn</h3>
+  {groupsSelect.length > 0 ? (
+    <ul>
+      {groupsSelect.map((group,index) => (
+        <li key={group._id} onClick={() => clickGroupSelect(group)}>
+          {index+1}. {group.groupName}
+          <input
+            type="number"
+            placeholder="Nhập số"
+            value={group.value || ''}
+            onChange={(e) => handleInputChange(group._id, e.target.value)}
+            onClick={(e) => e.stopPropagation()} // tránh bị dính sự kiện onClick của <li>
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No categories available.</p>
+  )}
+</div>
+      </div>
+  
       {error && <p className="error-message">{error}</p>}
-
-      <div className="question-list">
+      {/* <div className="question-list">
         {questions.length > 0 ? (
           <ul>
             {questions.map(question => (
@@ -364,7 +253,8 @@ const QuestionManagement = () => {
         ) : (
           <p>No questions added yet.</p>
         )}
-      </div>
+      </div> */}
+      <button onClick={handleSaveQuestion}>Lưu</button>
     </div>
   );
 };
