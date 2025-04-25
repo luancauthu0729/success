@@ -201,7 +201,7 @@ const TeacherDashboard = () => {
             <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
             Chủ Đề 
             </p>
-            <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
+            <p onClick={() => navigate('/teachergroup')} className="view-more-btn">
             Nhóm Câu hỏi
             </p>
             </div>
