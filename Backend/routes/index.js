@@ -13,6 +13,7 @@ const scoreRoute = require('./scoreroute');
 const classRoute = require('./classroute')
 const schoolRoute =require('./schoolroute')
 const groupQuestion = require('./groupquestionroute')
+const bundleroute = require('./bundleroute')
 router.use('/questions', questionroute);
 router.use('/leaderboard', leaderboardroute);
 router.use('/user', usersignroute);
@@ -20,6 +21,7 @@ router.use('/institute', instituteRoute);
 
 router.use('/teacherquestions', teacherQuestionRoute);
 router.use('/categories', categoryRoute);
+router.use('/bundles', bundleroute);
 router.use('/groupquestions', groupQuestion);
 router.use('/class', classRoute);
 router.use('/list', listRoute);

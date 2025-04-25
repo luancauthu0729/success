@@ -5,13 +5,18 @@ const router = express.Router();
 const StudentSignUp= require("../Db/models/StudentSignUpSchema")
 const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
 const classes = require('../Db/models/ClassSchema');
+const Bundle = require('../Db/models/BundleSchema');
 router.post('/add', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {
       return res.status(403).json({ message: 'Unauthorized' });
     }
 
-    const { category,classId } = req.body;
+    const { category,bundleId ,score} = req.body;
+    const bundle =  await Bundle.findById(bundleId);
+    if (!bundle) {
+      return res.status(403).json({ message: 'Bundle not exists' });
+    }
     const already = await Category.findOne({ category });
     if (already) {
       return res.status(403).json({ message: 'Category already exists' });
@@ -19,7 +24,10 @@ router.post('/add', checkToken, async (req, res) => {
     const newCategory = new Category({
       category,
       instituteCode: req.user.code,
-      classId
+      classId:bundle.classId,
+      bundleId,
+      score,
+      teacherId:req.user.userId
     });
 
     await newCategory.save();
@@ -49,31 +57,14 @@ router.post('/group/add', checkToken, async (req, res) => {
 });
 router.get('/all', checkToken, async (req, res) => {
   try {
-    const StudentSignUpData = await StudentSignUp.findById(req.user.userId);
-    const TeacherSignUpData = await teacherSignUp.findById(req.user.userId);
-      // console.log(req.user)
-      // console.log(StudentSignUpData.instituteCode)
-    // const checkStudent = StudentSignUpData?
-    if(StudentSignUpData){
+    
       // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
-      const classData =  await classes.find({
-        studentIds: { $in: StudentSignUpData._id}
-      });
-      const classIds = classData.map(cls => cls._id);
       const categories = await Category.find({
-        // instituteCode: { $in: StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode },
-        classId: { $in: classIds.length > 0 ? classIds : [] }
+        teacherId:req.user.userId
       });
   
       res.status(200).json(categories);
-    }else{
-      // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
-      const categories = await Category.find({
-        instituteCode: { $in: StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode }
-      });
-  
-      res.status(200).json(categories);
-    }
+
     
   } catch (err) {
     res.status(500).json({ message: err.message });

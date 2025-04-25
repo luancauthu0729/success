@@ -5,6 +5,8 @@ const categorySchema = Schema({
   instituteCode: { type: String, require: true },
   score: { type: Number, require: true,default:10 },
   classId:{ type:String, require:true },
+  bundleId:{type:String,require:true},
+  teacherId:{type:String,require:true},
   price:{type:Number,require:true, default:50000},
   groupIds: [
     {

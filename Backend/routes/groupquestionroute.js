@@ -6,6 +6,7 @@ const StudentSignUp= require("../Db/models/StudentSignUpSchema")
 const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
 const classes = require('../Db/models/ClassSchema');
 const groupQuestion = require('../Db/models/GroupQuestionSchema');
+const Question = require('../Db/models/TeacherQuizSchema');
 router.post('/add', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {
@@ -42,8 +43,17 @@ router.get('/all', checkToken, async (req, res) => {
       const groups = await groupQuestion.find({
         teacherId: req.user.userId
       });
-  
-      res.status(200).json(groups);
+      const results = await Promise.all(
+        groups.map(async (group) => {
+          const count = await Question.countDocuments({ groupId: group._id.toString() });
+      
+          return {
+            ...group._doc, // lấy dữ liệu gốc
+            questionCount: count,
+          };
+        })
+      );
+      res.status(200).json(results);
     
     
   } catch (err) {
@@ -85,8 +95,17 @@ router.get('/category/:categoryId', checkToken, async (req, res) => {
         value
       };
     });
-
-    res.status(200).json(groupsWithValue);
+    const results = await Promise.all(
+      groupsWithValue.map(async (group) => {
+        const count = await Question.countDocuments({ groupId: group._id.toString() });
+    
+        return {
+          ...group, // lấy dữ liệu gốc
+          questionCount: count,
+        };
+      })
+    );
+    res.status(200).json(results);
 
   } catch (err) {
     res.status(500).json({ message: err.message });
