@@ -15,10 +15,10 @@ router.post('/add', checkToken, async (req, res) => {
     }
 
     const { className } = req.body;
-    const already = await Class.findOne({ className });
-    if (already) {
-      return res.status(403).json({ message: 'classes already exists' });
-    }
+    // const already = await Class.findOne({ className });
+    // if (already) {
+    //   return res.status(403).json({ message: 'classes already exists' });
+    // }
     const newClass = new Class({
       className,
       instituteCode: req.user.code,

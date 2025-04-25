@@ -17,10 +17,10 @@ router.post('/add', checkToken, async (req, res) => {
     if (!bundle) {
       return res.status(403).json({ message: 'Bundle not exists' });
     }
-    const already = await Category.findOne({ category });
-    if (already) {
-      return res.status(403).json({ message: 'Category already exists' });
-    }
+    // const already = await Category.findOne({ category });
+    // if (already) {
+    //   return res.status(403).json({ message: 'Category already exists' });
+    // }
     const newCategory = new Category({
       category,
       instituteCode: req.user.code,

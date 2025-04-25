@@ -122,7 +122,6 @@ router.post('/score', async (req, res) => {
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
-      console.log(question);
       if (question && question.correctanswer === answer.selectedoption) {
         score+=scoreplus;
         correctanswer++;

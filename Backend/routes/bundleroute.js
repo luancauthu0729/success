@@ -13,10 +13,10 @@ router.post('/add', checkToken, async (req, res) => {
     }
 
     const { bundleName,classId } = req.body;
-    const already = await Bundle.findOne({ bundleName });
-    if (already) {
-      return res.status(403).json({ message: 'Bundle already exists' });
-    }
+    // const already = await Bundle.findOne({ bundleName });
+    // if (already) {
+    //   return res.status(403).json({ message: 'Bundle already exists' });
+    // }
     const newBundle = new Bundle({
       bundleName,
       teacherId: req.user.userId,
