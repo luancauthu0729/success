@@ -198,8 +198,11 @@ const TeacherDashboard = () => {
             <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
               Lớp Học
             </p>
+            <p onClick={() => navigate('/teacherbundle')} className="view-more-btn">
+              Bộ Đề
+            </p>
             <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
-            Chủ Đề 
+            Đề Thi
             </p>
             <p onClick={() => navigate('/teachergroup')} className="view-more-btn">
             Nhóm Câu hỏi

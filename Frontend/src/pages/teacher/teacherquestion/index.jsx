@@ -2,6 +2,7 @@ import './teacherquestion.css';
 import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
 import {  useParams } from 'react-router-dom';
+import { Button } from 'react-bootstrap';
 const QuestionManagement = () => {
   const { categoryId,category } = useParams();
   // const [questions, setQuestions] = useState([]);
@@ -84,6 +85,7 @@ const QuestionManagement = () => {
     }
   };
  const clickGroup =(newGroup)=>{
+  console.log(newGroup)
   setGroupsSelect(prev => {
     if (prev.includes(newGroup)) return prev;
     return [...prev, newGroup];
@@ -91,6 +93,7 @@ const QuestionManagement = () => {
   setGroups(prev => prev.filter(g => g !== newGroup));
  }
  const clickGroupSelect =(newGroup)=>{
+  console.log(newGroup)
   setGroups(prev => {
     if (prev.includes(newGroup)) return prev;
     return [...prev, newGroup];
@@ -171,7 +174,7 @@ const QuestionManagement = () => {
           <ul>
             {groups.map(group => (
               <li key={group._id} onClick={(e)=>clickGroup(group)}>
-                  {group.groupName}
+                  {group.groupName} | Hiện Có:{group.questionCount}
                 {/* <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button> */}
               </li>
             ))}
@@ -191,7 +194,10 @@ const QuestionManagement = () => {
             type="number"
             placeholder="Nhập số"
             value={group.value || ''}
-            onChange={(e) => handleInputChange(group._id, e.target.value)}
+            onChange={(e) =>{
+              const inputValue = parseInt(e.target.value, 10);
+              const safeValue = Math.min(inputValue, group.questionCount);
+              handleInputChange(group._id, safeValue)}}
             onClick={(e) => e.stopPropagation()} // tránh bị dính sự kiện onClick của <li>
           />
         </li>
@@ -254,7 +260,7 @@ const QuestionManagement = () => {
           <p>No questions added yet.</p>
         )}
       </div> */}
-      <button onClick={handleSaveQuestion}>Lưu</button>
+      <Button onClick={handleSaveQuestion} className='buttonsavequestion'>Lưu Thay đổi</Button>
     </div>
   );
 };

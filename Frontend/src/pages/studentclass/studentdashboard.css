@@ -44,7 +44,13 @@
   gap: 20px;
   margin-top: 20px;
 }
+/* .accordion-button{
 
+  background-color: #bae681;
+} */
+.accordion-button{
+  background-color: #c4b5fd;
+}
 .dashboard-card {
   background: white;
   border-radius: 12px;

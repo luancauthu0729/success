@@ -70,7 +70,7 @@ const ClassManagement = () => {
 
   return (
     <div className="category-container">
-      <h1 className="category-title">📚 Manage Class</h1>
+      <h1 className="category-title">📚  Quản Lý Lớp Học</h1>
 
       <div className="add-category">
         <div className='add-category-input'>
@@ -99,7 +99,7 @@ const ClassManagement = () => {
             {Classs.map(classs => (
               <li key={classs._id}>
                 <Link
-                  to={`/teachercategory/${classs._id}`}
+                  to={`/teacherbundle/${classs._id}`}
                   className="category-link"
                 >
                   {classs.className}

@@ -42,14 +42,14 @@ const CategoryManagement = () => {
       // Nếu có category từ URL, lọc categories tương ứng
       if (classId && !selectedClass) {
         const filteredCategories = response.data.filter(
-          category => category.classId === classId
+          category => category.bundleId === classId
         );
         setCategories(filteredCategories);
       } else if(selectedClass ){
   
         // Nếu không có category từ URL, lấy tất cả categories
         const filteredCategories = response.data.filter(
-          category => category.classId === selectedClass
+          category => category.bundleId === selectedClass
         );
 
         setCategories(filteredCategories);
@@ -63,7 +63,7 @@ const CategoryManagement = () => {
 
   const fetchClasses = async () => {
     try {
-      const response = await axios.get('/class/all', {
+      const response = await axios.get('/bundles/all', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
@@ -90,7 +90,7 @@ const CategoryManagement = () => {
     try {
       await axios.post(
         '/categories/add',
-        { category: newCategory, score: scoreCategory, classId: selectedClass },
+        { category: newCategory, score: scoreCategory, bundleId: selectedClass },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -123,7 +123,7 @@ const CategoryManagement = () => {
 
   return (
     <div className="category-container">
-      <h1 className="category-title">📚 Manage Categories</h1>
+      <h1 className="category-title">📚 Quản Lý Đề</h1>
 
       <div className="add-category">
         <div className="add-category-input">
@@ -140,10 +140,10 @@ const CategoryManagement = () => {
             onChange={e => setScoreCategory(e.target.value)}
           />
           <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
-            <option value="">Select Class</option>
+            <option value="">Select Bundle</option>
             {classes.map(cls => (
               <option key={cls._id} value={cls._id}>
-                {cls.className}
+                {cls.bundleName}
               </option>
             ))}
           </select>

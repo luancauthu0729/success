@@ -8,6 +8,7 @@ import ParticipantPage from '../studentdashboardCate';
 import SchoolLeader from '../studentdashboardCate/schoolLeader';
 import DistrictLeader from '../studentdashboardCate/districtLeader';
 import ProvinceLeader from '../studentdashboardCate/provinceLeader';
+import { Accordion } from 'react-bootstrap';
 
 function MyVerticallyCenteredModal(props) {
   const navigate = useNavigate();
@@ -215,6 +216,7 @@ const sortProvince = (data)=>{
 const StudentClass = () => {
   const { classId } = useParams();
   const [categories, setCategories] = useState([]);
+  const [bundles, setBundles] = useState([]);
   const [leaderCategories, setLeaderCategories] = useState([]);
   const [leaderSchoolCategories, setLeaderSchoolCategories] = useState([]);
   const [leaderDistrictCategories, setLeaderDistrictCategories] = useState([]);
@@ -239,6 +241,21 @@ const StudentClass = () => {
       setCategories(response.data);
       // const res = await axios.get('/score');
       // setScores(res.data);
+    } catch (err) {
+      setError('Failed to fetch categories');
+    }
+  };
+  const fetchBundles = async () => {
+    try {
+      const response = await axios.get(`/bundles/${classId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      setBundles(response.data);
+      // const res = await axios.get('/score');
+      // setScores(res.data);
+      fetchCategories()
     } catch (err) {
       setError('Failed to fetch categories');
     }
@@ -291,7 +308,7 @@ const StudentClass = () => {
     });
   };
   useEffect(() => {
-    fetchCategories();
+    fetchBundles();
     fetchInfoClass();
   }, []);
 
@@ -385,15 +402,14 @@ const StudentClass = () => {
         </div>
 
         <div className="my-quizzes">
-          <h2>📚  Bài Kiểm Tra Của Bạn</h2>
-          {categories.length > 0 ? (
-            <ul>
-              {categories.map(quiz => {
-                // const studentScore = scores.find(
-                //   s =>
-                //     s.category === quiz.category &&
-                //     s.studentId === localStorage.getItem('id')
-                // );
+          <h2>📚  Bộ Đề Của lớp</h2>
+          {bundles.length > 0 ? (
+                <Accordion>
+                  {bundles.map((bundle,index)=>(<Accordion.Item key={bundle._id} eventKey={index}>
+                  <Accordion.Header>{bundle.bundleName}</Accordion.Header>
+                  <Accordion.Body>
+                  {categories.filter(i=>i.bundleId===bundle._id).length >0?<ul>
+              {categories.filter(i=>i.bundleId===bundle._id).map(quiz => {
                 console.log(quiz._id)
                 return (
                   <>
@@ -415,7 +431,7 @@ const StudentClass = () => {
                       data2={leaderDistrictCategories}
                       data3={leaderProvinceCategories}
                     />
-                  <li
+            <li
                     className="cannotclickbtn"
                     key={quiz._id}
                     onClick={() => {
@@ -430,7 +446,12 @@ const StudentClass = () => {
                   </>
                 );
               })}
-            </ul>
+            </ul>:(<p>Chưa có đề</p>)}
+                  </Accordion.Body>
+                </Accordion.Item>))}
+          
+              </Accordion>
+
           ) : (
             <p>No quizzes available from your institute.</p>
           )}

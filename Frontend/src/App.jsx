@@ -32,6 +32,7 @@ import StudentClass from './pages/studentclass';
 import WaitingRoomPage from './pages/WaitingRoom/WaitingRoomPage';
 import QuestionGroup from './pages/teacher/teacherquestiongroup';
 import GroupManagement from './pages/teacher/questiongroup';
+import BundleManagement from './pages/teacher/questionbundle';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -165,7 +166,9 @@ const App = () => {
           <Route path="/studentlist" element={<StudentList />} />
           <Route path="/waiting" element={<WaitingRoomPage />} />
           <Route path="/teachercategory/:classId" element={<CategoryManagement />} />
-          <Route path="/teachercategory" element={<CategoryManagement />} />
+          <Route path="/teachercategory" element={<CategoryManagement />} />\
+          <Route path="/teacherbundle/:classId" element={<BundleManagement />} />
+          <Route path="/teacherbundle" element={<BundleManagement />} />
           <Route path="/teachergroup" element={<GroupManagement />} />
           <Route path="/teacherclass" element={<ClassManagement />} />
           <Route path="/listcourse" element={<CourseListPage />} />
