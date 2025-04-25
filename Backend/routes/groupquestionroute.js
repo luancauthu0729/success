@@ -14,10 +14,10 @@ router.post('/add', checkToken, async (req, res) => {
     }
 
     const { groupName } = req.body;
-    const already = await groupQuestion.findOne({ groupName });
-    if (already) {
-      return res.status(403).json({ message: 'group already exists' });
-    }
+    // const already = await groupQuestion.findOne({ groupName });
+    // if (already) {
+    //   return res.status(403).json({ message: 'group already exists' });
+    // }
     const newGroup = new groupQuestion({
       groupName,
       teacherId:req.user.userId
