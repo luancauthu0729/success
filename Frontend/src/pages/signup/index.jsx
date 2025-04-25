@@ -106,6 +106,15 @@ const Signup = () => {
           <input type="text" name="fname" placeholder="Họ" value={formData.fname} onChange={handleChange} required />
           <input type="text" name="lname" placeholder="Tên" value={formData.lname} onChange={handleChange} required />
           <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+          <input
+  type="tel"
+  name="phonenumber"
+  placeholder="Số Điện Thoại"
+  value={formData.phonenumber}
+  onChange={handleChange}
+  required
+  pattern="[0-9]{10,15}"
+/>
           <input type="password" name="password" placeholder="Mật Khẩu" value={formData.password} onChange={handleChange} required />
           <input type="password" name="confirmpassword" placeholder="Nhập lại Mật Khẩu" value={formData.confirmpassword} onChange={handleChange} required />
 

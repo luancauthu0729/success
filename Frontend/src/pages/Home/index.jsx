@@ -1,17 +1,67 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './home.css';
-
+import { Modal, Button } from 'react-bootstrap';
 const Home = () => {
   const navigate = useNavigate();
   const signupbtn = () => {
     navigate('/signup');
   };
+  const [show, setShow] = useState(true);
+  const handleClose = () => setShow(false);
   return (
     <div className="home">
+       <Modal show={show} onHide={handleClose} centered size="lg">
+      <Modal.Header closeButton>
+        <Modal.Title>📢 THÔNG BÁO CẬP NHẬT CHỨC NĂNG LUYỆN ĐỀ</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <p><strong>Chào các bạn học sinh thân mến,</strong></p>
+
+        <p>
+          Nhằm nâng cao trải nghiệm luyện tập và chuẩn bị thi hiệu quả hơn, nền tảng của chúng ta vừa được cập nhật với nhiều tính năng mới:
+        </p>
+
+        <ul>
+          <li>🔄 <strong>Xáo trộn đề</strong>, tạo nhiều mã đề khác nhau</li>
+          <li>✍️ <strong>Phần tự luận</strong> có thể viết trực tiếp trên hệ thống</li>
+          <li>🧠 <strong>Chấm – chữa bài tự luận</strong> tiện lợi</li>
+          <li>🖥️ <strong>Giao diện luyện đề</strong> hiện đại, phong phú hơn</li>
+        </ul>
+
+        <p>
+          💡 <strong>Lưu ý:</strong> Do thay đổi <em>cấu trúc lõi</em> của hệ thống để hỗ trợ các chức năng mới, các <strong>tài khoản cũ</strong> sẽ <span style={{ color: 'red' }}>không thể sử dụng</span> tính năng luyện đề theo mã đề.
+        </p>
+
+        <p>
+          Để đồng bộ dữ liệu, các thầy cô – dù rất tiếc – đã quyết định <strong>xóa toàn bộ dữ liệu cũ</strong>.
+          Điều này giúp các bạn <em>không cần phải liên hệ thủ công</em> mà vẫn có thể sử dụng lại Gmail quen thuộc để tạo tài khoản mới.
+        </p>
+
+        <p>
+          🎯 <strong>Việc cần làm:</strong><br />
+          👉 Vui lòng tạo lại tài khoản mới<br />
+          👉 Gửi <strong>ID tài khoản</strong> cho thầy/cô để được hỗ trợ nhanh nhất
+        </p>
+
+        <p>
+          💥 <strong>Đặc biệt:</strong> Từ <u>tuần sau</u>, các bạn sẽ được <span style={{ color: 'green', fontWeight: 'bold' }}>luyện đề theo mã đề hoàn toàn miễn phí!</span>
+        </p>
+
+        <p><strong>Rất mong các bạn thông cảm</strong> cho sự bất tiện nhỏ này và cùng đồng hành với nền tảng mới – <span style={{ fontWeight: 'bold', color: '#007bff' }}>mạnh hơn, xịn hơn, học dễ hơn</span>!</p>
+
+        <p><em>Thân mến,</em></p>
+      </Modal.Body>
+      <Modal.Footer>
+        <Button variant="primary" onClick={handleClose}>
+          Đã hiểu
+        </Button>
+      </Modal.Footer>
+    </Modal>
+
       <div className="home-body">
         <img className="idea-img" src="idea.png" alt="" />
-        <h1>Welcome to  Quizly</h1>
+        <h1>Welcome to  Success Quiz</h1>
         <p>
         Khám phá trải nghiệm bài kiểm tra tuyệt vời, nơi bạn có thể thử thách kiến thức của mình trên nhiều chủ đề thú vị. Cùng tham gia và xem bạn có thể đạt được bao nhiêu điểm. Quizly là nơi học tập vui vẻ, bổ ích, và một chút cạnh tranh thân thiện dành cho bạn!
         </p>

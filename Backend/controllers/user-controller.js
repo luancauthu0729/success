@@ -25,7 +25,7 @@ const generateUniqueReferralCode = async () => {
 
 module.exports.signupstudent = async (req, res) => {
   try {
-    const { fname, lname, email, password, confirmpassword, school, isGuest,referralCode,district,province } = req.body;
+    const { fname, lname, email, password, confirmpassword, school, isGuest,referralCode,district,province,phonenumber } = req.body;
 
     if (await studentSignUp.findOne({ email })) {
       return res.status(400).json({ message: 'Email already exists' });
@@ -46,7 +46,8 @@ module.exports.signupstudent = async (req, res) => {
       password: hashedPassword,
       myReferralCode,
       district,province ,
-      referralCode:referralCode?referralCode:'', // Lưu referralCode vào DB
+      referralCode:referralCode?referralCode:'',
+      phonenumber // Lưu referralCode vào DB
     });
 
     return res.status(200).json({ message: 'Student Signup Successful', referralCode });

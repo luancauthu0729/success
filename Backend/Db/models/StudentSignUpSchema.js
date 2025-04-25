@@ -6,6 +6,7 @@ const signUpSchema = Schema({
   lname: { type: String, required: true },
   email: { type: String, required: true },
   password: { type: String, required: true },
+  phonenumber:{type:Number,require},
   instituteCode: [{ type: String, required: true, default: [] }],
   role: { type: String, required: true, default: "student" },
   school: { type: String, required: true, default: "Trường Đời" },
