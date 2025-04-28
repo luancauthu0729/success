@@ -81,6 +81,15 @@ router.get('/student', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.put('/:classId',async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    const  classs = await Class.findByIdAndUpdate(req.params.classId,req.body, { new: true });
+    res.status(200).json(classs);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+})
 router.get('/category/leaderboardschools/:categoryId', async (req, res) => {
   const { categoryId } = req.params;
 

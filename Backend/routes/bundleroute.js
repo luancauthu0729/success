@@ -31,6 +31,15 @@ router.post('/add', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.put('/:bundleId',async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    const  bundle = await Bundle.findByIdAndUpdate(req.params.bundleId,req.body, { new: true });
+    res.status(200).json(bundle);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+})
 router.post('/group/add', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {

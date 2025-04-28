@@ -7,7 +7,8 @@ const GroupManagement = () => {
   const [groups, setGroups] = useState([]);
   const [newGroup, setNewGroup] = useState(''); // Danh sách lớp học // Lớp được chọn
   const [error, setError] = useState(null);
-
+  const [editingId, setEditingId] = useState(null);
+  const [editValue, setEditValue] = useState('');
   useEffect(() => {
     fetchCategories();
   }, []);
@@ -40,7 +41,25 @@ const GroupManagement = () => {
   //     setError('Failed to fetch classes');
   //   }
   // };
+  const handleEdit =  async (group) => {
+    try {
+      if (editingId === group._id) {
+        await axios.put(`/groupquestions/${group._id}`,{groupName:editValue}, {
+          headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        });
+        fetchCategories()
+        setEditingId(null);
+      } else {
+        setEditingId(group._id);
+        setEditValue(group.groupName);
+      }
+    } catch (error) {
+      setError("error")
+    }
 
+  };
   const handleAddCategory = async () => {
     if (!newGroup.trim()) {
       setError('Group name cannot be empty');
@@ -115,24 +134,34 @@ const GroupManagement = () => {
       {error && <p className="error-message">{error}</p>}
 
       <div className="category-list">
-        {groups.length > 0 ? (
-          <ul>
-            {groups.map(group => (
-              <li key={group._id}>
+      {groups.length > 0 ? (
+        <ul>
+          {groups.map(group => (
+            <li key={group._id}>
+              {editingId === group._id ? (
+                <input
+                  value={editValue}
+                  onChange={(e) => setEditValue(e.target.value)}
+                />
+              ) : (
                 <Link
                   to={`/teacherquestiongroup/${group._id}/${group.groupName}`}
                   className="category-link"
                 >
                   {group.groupName}
                 </Link>
-                <button onClick={() => handleDeleteCategory(group)}>❌ Delete</button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>No group available.</p>
-        )}
-      </div>
+              )}
+              <button onClick={() => handleEdit(group)}>
+                ✏️ {editingId === group._id ? 'Confirm' : 'Edit'}
+              </button>
+              <button onClick={() => handleDeleteCategory(group)}>❌ Delete</button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No group available.</p>
+      )}
+    </div>
     </div>
   );
 };

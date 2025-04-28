@@ -38,6 +38,15 @@ router.post('/add', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.put('/:categoryId',async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    const  category = await Category.findByIdAndUpdate(req.params.categoryId,req.body, { new: true });
+    res.status(200).json(category);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+})
 router.post('/group/add', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {

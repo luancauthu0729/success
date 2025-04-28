@@ -31,7 +31,15 @@ router.post('/add', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-
+router.put('/:groupId',async (req, res) => {
+  try {
+    // const { email, password } = req.body;
+    const  group = await groupQuestion.findByIdAndUpdate(req.params.groupId,req.body, { new: true });
+    res.status(200).json(group);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+})
 router.get('/all', checkToken, async (req, res) => {
   try {
     // const StudentSignUpData = await StudentSignUp.findById(req.user.userId);

@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 const ClassManagement = () => {
   const [Classs, setClasss] = useState([]);
   const [newClassname, setNewClassname] = useState('');
+  const [editingId, setEditingId] = useState(null);
+  const [editValue, setEditValue] = useState('');
   // const [scoreCategory, setScoreCategory] = useState('');
   const [error, setError] = useState(null);
 
@@ -67,7 +69,43 @@ const ClassManagement = () => {
       setError('Failed to delete category');
     }
   };
+  const handleEdit = async(classs) => {
+    try {
+      if (editingId === classs._id) {
+            await axios.put(`/class/${classs._id}`,{className:editValue}, {
+         headers: {
+         Authorization: `Bearer ${localStorage.getItem('token')}`,
+         },
+       });
+        console.log('New value:', editValue);
+        setEditingId(null);
+        fetchClasses() // Thoát chế độ chỉnh sửa
+      } else {
+        setEditingId(classs._id); // Bật chế độ chỉnh sửa
+        setEditValue(classs.className); // Khởi tạo giá trị input
+      }
+    } catch (error) {
+      setError('Failed to delete category');
+    }
 
+  };
+  // const handleEdit = async category => {
+  //   try {
+  //     // await axios.delete(`/class/delete/${category._id}`, {
+  //     //   headers: {
+  //     //     Authorization: `Bearer ${localStorage.getItem('token')}`,
+  //     //   },
+  //     // });
+  //        if(edit){
+  //       console.log('data')
+  //        }else{
+  //         setEdit(true);
+  //        }
+  //     fetchClasses();
+  //   } catch (err) {
+  //     setError('Failed to delete category');
+  //   }
+  // };
   return (
     <div className="category-container">
       <h1 className="category-title">📚  Quản Lý Lớp Học</h1>
@@ -95,21 +133,30 @@ const ClassManagement = () => {
 
       <div className="category-list">
         {Classs.length > 0 ? (
-          <ul>
-            {Classs.map(classs => (
-              <li key={classs._id}>
-                <Link
-                  to={`/teacherbundle/${classs._id}`}
-                  className="category-link"
-                >
-                  {classs.className}
-                </Link>
-                <button onClick={() => handleDeleteCategory(classs)}>
-                  ❌ Delete
-                </button>
-              </li>
-            ))}
-          </ul>
+  <ul>
+  {Classs.map(classs => (
+    <li key={classs._id}>
+      {editingId === classs._id ? (
+        <input
+          value={editValue}
+          onChange={(e) => setEditValue(e.target.value)}
+        />
+      ) : (
+        <Link to={`/teacherbundle/${classs._id}`} className="category-link">
+          {classs.className}
+        </Link>
+      )}
+
+      <button onClick={() => handleEdit(classs)}>
+        ✏️ {editingId === classs._id ? 'Confirm' : 'Edit'}
+      </button>
+
+      <button onClick={() => handleDeleteCategory(classs)}>
+        ❌ Delete
+      </button>
+    </li>
+  ))}
+</ul>
         ) : (
           <p>No Class available.</p>
         )}

@@ -108,6 +108,7 @@
   font-weight: bold;
   font-size: 16px;
   transition: all 0.3s ease-in-out;
+  margin-left: 10px;
 }
 
 .category-list button:hover {

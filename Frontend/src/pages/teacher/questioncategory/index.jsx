@@ -11,7 +11,8 @@ const CategoryManagement = () => {
   const [classes, setClasses] = useState([]); // Danh sách lớp học
   const [selectedClass, setSelectedClass] = useState(''); // Lớp được chọn
   const [error, setError] = useState(null);
-
+  const [editingId, setEditingId] = useState(null);
+  const [editValue, setEditValue] = useState('');
   useEffect(() => {
     fetchCategories();
     fetchClasses();
@@ -60,7 +61,27 @@ const CategoryManagement = () => {
       setError('Failed to fetch categories');
     }
   };
+  const handleEdit =  async(category) => {
+    try {
+      if (editingId === category._id) {
+        await axios.put(`/categories/${category._id}`,{category:editValue}, {
+          headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        });
+       
+      
+        setEditingId(null);
+        fetchCategories();
+      } else {
+        setEditingId(category._id);
+        setEditValue(category.category);
+      }
+    } catch (error) {
+      setError("error")
+    }
 
+  };
   const fetchClasses = async () => {
     try {
       const response = await axios.get('/bundles/all', {
@@ -155,24 +176,34 @@ const CategoryManagement = () => {
       {error && <p className="error-message">{error}</p>}
 
       <div className="category-list">
-        {categories.length > 0 ? (
-          <ul>
-            {categories.map(category => (
-              <li key={category._id}>
+      {categories.length > 0 ? (
+        <ul>
+          {categories.map(category => (
+            <li key={category._id}>
+              {editingId === category._id ? (
+                <input
+                  value={editValue}
+                  onChange={(e) => setEditValue(e.target.value)}
+                />
+              ) : (
                 <Link
                   to={`/teacherquestion/${category._id}/${category.category}`}
                   className="category-link"
                 >
-                  {category.category} | {classes.find(classs => classs._id === category.classId)?.className || 'None'}
+                  {category.category} | {classes.find(classs => classs._id === category.bundleId)?.bundleName || 'None'}
                 </Link>
-                <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>No categories available.</p>
-        )}
-      </div>
+              )}
+              <button onClick={() => handleEdit(category)}>
+                ✏️ {editingId === category._id ? 'Confirm' : 'Edit'}
+              </button>
+              <button onClick={() => handleDeleteCategory(category)}>❌ Delete</button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No categories available.</p>
+      )}
+    </div>
     </div>
   );
 };

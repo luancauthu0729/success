@@ -10,7 +10,8 @@ const BundleManagement = () => {
   const [classes, setClasses] = useState([]); // Danh sách lớp học
   const [selectedClass, setSelectedClass] = useState(''); // Lớp được chọn
   const [error, setError] = useState(null);
-
+  const [editingId, setEditingId] = useState(null);
+  const [editValue, setEditValue] = useState('');
   useEffect(() => {
     fetchCategories();
     fetchClasses();
@@ -59,7 +60,25 @@ const BundleManagement = () => {
       setError('Failed to fetch categories');
     }
   };
-
+  const handleEdit =async (bundle) => {
+    try {
+      if (editingId === bundle._id) {
+            await axios.put(`/bundles/${bundle._id}`,{bundleName:editValue}, {
+         headers: {
+         Authorization: `Bearer ${localStorage.getItem('token')}`,
+         },
+       });
+        console.log('New value:', editValue);
+        setEditingId(null);
+        fetchCategories() // Thoát chế độ chỉnh sửa
+      } else {
+        setEditingId(bundle._id); // Bật chế độ chỉnh sửa
+        setEditValue(bundle.bundleName); // Khởi tạo giá trị input
+      }
+    } catch (error) {
+      setError('Failed to delete category');
+    }
+  };
   const fetchClasses = async () => {
     try {
       const response = await axios.get('/class/all', {
@@ -147,14 +166,24 @@ const BundleManagement = () => {
           <ul>
             {categories.map(bundle => (
               <li key={bundle._id}>
+              {editingId === bundle._id ? (
+                <input
+                  value={editValue}
+                  onChange={(e) => setEditValue(e.target.value)}
+                />
+              ) : (
                 <Link
                   to={`/teachercategory/${bundle._id}/`}
                   className="category-link"
                 >
                   {bundle.bundleName} | {classes.find(classs => classs._id === bundle.classId)?.className || 'None'}
                 </Link>
-                <button onClick={() => handleDeleteCategory(bundle)}>❌ Delete</button>
-              </li>
+              )}
+              <button onClick={() => handleEdit(bundle)}>
+                ✏️ {editingId === bundle._id ? 'Confirm' : 'Edit'}
+              </button>
+              <button onClick={() => handleDeleteCategory(bundle)}>❌ Delete</button>
+            </li>
             ))}
           </ul>
         ) : (
