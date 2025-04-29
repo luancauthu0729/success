@@ -97,10 +97,23 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
     for (const group of category.groupIds) {
       const { groupId, value } = group;
     
+      // Truy vấn groupQuestion để lấy thông tin type và comprehension
+      const groupMeta = await groupQuestion.findById(groupId).lean();
+    
+      if (!groupMeta) continue;
+    
       const groupQuestions = await Question.aggregate([
         { $match: { groupId } },
-        { $sample: { size: value } } // Lấy ngẫu nhiên `value` câu hỏi
+        { $sample: { size: value } }
       ]);
+    
+      // Nếu type === 1 thì thêm comprehension vào từng câu hỏi
+      if (groupMeta.type === 1 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup=groupMeta.type
+        });
+      }
     
       questions.push(...groupQuestions);
     }

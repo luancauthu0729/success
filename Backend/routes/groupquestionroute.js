@@ -13,20 +13,63 @@ router.post('/add', checkToken, async (req, res) => {
       return res.status(403).json({ message: 'Unauthorized' });
     }
 
-    const { groupName } = req.body;
+    const { groupName,type } = req.body;
     // const already = await groupQuestion.findOne({ groupName });
     // if (already) {
     //   return res.status(403).json({ message: 'group already exists' });
     // }
     const newGroup = new groupQuestion({
       groupName,
-      teacherId:req.user.userId
+      teacherId:req.user.userId,
+      type,
     });
 
     await newGroup.save();
     res
       .status(201)
       .json({ message: 'Group added successfully', newGroup });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.post('/add/comprehension', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const { comprehension,groupId} = req.body;
+    // const already = await groupQuestion.findOne({ groupName });
+    // if (already) {
+    //   return res.status(403).json({ message: 'group already exists' });
+    // }
+     const newGroup = await groupQuestion.findByIdAndUpdate(groupId,{comprehension})
+
+    res
+      .status(201)
+      .json({ message: 'Group update successfully', newGroup });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.get('/comprehension/:groupId', checkToken, async (req, res) => {
+  try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Unauthorized' });
+    }
+
+    const {groupId} = req.params;
+    // const already = await groupQuestion.findOne({ groupName });
+    // if (already) {
+    //   return res.status(403).json({ message: 'group already exists' });
+    // }
+     const Group = await groupQuestion.findById(groupId);
+   if (!Group) {
+      return res.status(404).json({ message: 'group not found' });
+    }
+  return  res
+      .status(200)
+      .json(Group); 
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
