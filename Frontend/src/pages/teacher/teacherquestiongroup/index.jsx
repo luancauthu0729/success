@@ -8,9 +8,10 @@ import * as XLSX from 'xlsx';
 const QuestionGroup = () => {
   const questionInputRef = useRef(null);
   const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
-  const { groupId,groupName } = useParams();
+  const { groupId,groupName,type } = useParams();
   const [questions, setQuestions] = useState([]);
   const [newQuestion, setNewQuestion] = useState('');
+  const [newComprehension, setNewComprehension] = useState('');
   const [options, setOptions] = useState(['', '', '', '']);
   const [correctOption, setCorrectOption] = useState('');
   const [typeQuest, setTypeQuest] = useState(0);
@@ -34,9 +35,24 @@ const QuestionGroup = () => {
       setError('Failed to fetch questions');
     }
   };
-
+  const fetchComprehension = async () => {
+    try {
+      const response = await axios.get(
+        `/groupquestions/comprehension/${groupId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        }
+      );
+      setNewComprehension(response.data.comprehension);
+    } catch (err) {
+      setError('Failed to fetch questions');
+    }
+  };
   useEffect(() => {
     fetchQuestions();
+    fetchComprehension();
   }, [groupId]);
 
   const handleEditQuestion = question => {
@@ -132,6 +148,37 @@ const QuestionGroup = () => {
       setOptions(['', '', '', '']);
       setCorrectOption('');
       setExplanation(''); // Reset lời giải thích
+      setError(null);
+    } catch (err) {
+      setError('Failed to save question');
+    }
+  };
+  const handleSaveComprehension = async () => {
+    // if (
+    //   !newQuestion.trim() ||
+    //   (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
+    //   !correctOption.trim() ||
+    //   !explanation.trim() // Kiểm tra lời giải thích
+    // ) {
+    //   setError('All fields are required.');
+    //   return;
+    // }
+
+    try {
+   
+        const response = await axios.post(
+          '/groupquestions/add/comprehension',
+          {
+            groupId,
+            comprehension:newComprehension
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          }
+        );
+        fetchQuestions();
       setError(null);
     } catch (err) {
       setError('Failed to save question');
@@ -266,7 +313,18 @@ const QuestionGroup = () => {
           Xuất Dữ Liệu
         </button>
       </div>
+       {type==1?( <div className="add-question">
+        <textarea
+          placeholder="Enter Comprehension text"
+          value={newComprehension}
+          onChange={e => setNewComprehension(e.target.value)}
+        />
 
+  
+        <button onClick={handleSaveComprehension}>
+           Add Comprehension
+        </button>
+      </div>):''}
       <div className="add-question">
         <textarea
           ref={questionInputRef}

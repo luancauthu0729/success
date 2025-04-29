@@ -5,7 +5,8 @@ import { Link } from 'react-router-dom';
 
 const GroupManagement = () => {
   const [groups, setGroups] = useState([]);
-  const [newGroup, setNewGroup] = useState(''); // Danh sách lớp học // Lớp được chọn
+  const [newGroup, setNewGroup] = useState('');
+  const [selectedType, setSelectedType] = useState(0);  // Danh sách lớp học // Lớp được chọn
   const [error, setError] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
@@ -69,7 +70,7 @@ const GroupManagement = () => {
     try {
       await axios.post(
         '/groupquestions/add',
-        { groupName: newGroup},
+        { groupName: newGroup,type:selectedType},
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -112,20 +113,17 @@ const GroupManagement = () => {
             value={newGroup}
             onChange={e => setNewGroup(e.target.value)}
           />
-          {/* <input
-            type="number"
-            placeholder="Enter total score"
-            value={scoreCategory}
-            onChange={e => setScoreCategory(e.target.value)}
-          /> */}
-          {/* <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
-            <option value="">Select Class</option>
-            {classes.map(cls => (
-              <option key={cls._id} value={cls._id}>
-                {cls.className}
+          
+          <select value={selectedType} onChange={e => setSelectedType(e.target.value)}>
+            <option value="">Select Type</option>
+          
+              <option key={0} value={0}>
+                Thường
               </option>
-            ))}
-          </select> */}
+              <option key={1} value={1}>
+                Bài Đọc
+              </option>
+          </select>
         </div>
 
         <button onClick={handleAddCategory}>Thêm Nhóm</button>
@@ -145,10 +143,10 @@ const GroupManagement = () => {
                 />
               ) : (
                 <Link
-                  to={`/teacherquestiongroup/${group._id}/${group.groupName}`}
+                  to={`/teacherquestiongroup/${group._id}/${group.groupName}/${group.type}`}
                   className="category-link"
                 >
-                  {group.groupName}
+                  {group.groupName} |  {group.type==0?"Câu Thường":"Bài Đọc"} 
                 </Link>
               )}
               <button onClick={() => handleEdit(group)}>

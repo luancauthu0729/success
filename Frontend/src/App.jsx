@@ -177,7 +177,7 @@ const App = () => {
           <Route path="/studentscore" element={<StudentScore />} />
           <Route path="/studentanswer/:categoryId" element={<StudentAnswer />} />
           <Route path="/teacherquestion/:categoryId/:category" element={<QuestionManagement />} />
-          <Route path="/teacherquestiongroup/:groupId/:groupName" element={<QuestionGroup />} />
+          <Route path="/teacherquestiongroup/:groupId/:groupName/:type" element={<QuestionGroup />} />
         </Route>
 
         <Route path="/leaderboard" element={<Leaderboard />} />

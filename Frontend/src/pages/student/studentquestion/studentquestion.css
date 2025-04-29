@@ -283,6 +283,14 @@
 /* .question-section-question-translate:hover{
    transform: scale(1.5);
 } */
+
+.question-section-question-comprehension{
+  position: absolute !important;
+  bottom:-10px;
+  right: -5px;
+  cursor: pointer;
+  color: #e0e0e0;
+}
  .scrollable-container-feedback{
 
  }

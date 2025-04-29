@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
-import { Globe, Question } from 'phosphor-react';
+import { Globe, Question ,BookOpen} from 'phosphor-react';
 import { Button, Modal } from 'react-bootstrap';
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
@@ -19,6 +19,8 @@ const StudentQuestion = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const [showModal, setShowModal] = useState(false); // Thêm state để kiểm tra hiển thị modal
+
+  const [showModalCon, setShowModalCon] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [isCorrect, setIsCorrect] = useState(true);
   const shuffle =  JSON.parse(queryParams.get('shuffle'));
@@ -49,6 +51,9 @@ const StudentQuestion = () => {
         handleHideAnswer();
 
     }
+  };
+  const handleClickCon = (e) => {
+    setShowModalCon(!showModalCon);
   };
   const handleHoldAnswer = ()=>{
      setHoldAnswer(true);
@@ -199,6 +204,10 @@ const StudentQuestion = () => {
           <div className={`question-section-question-translate ${holdAnswer?'holdTransalate':hideAnswer?'':'selectedTransalate'}`} onClick={handleClick}>
           <Globe size={27} />
             </div>
+            {questions[currentQuestion].typeGroup==1?(      <div className={`question-section-question-comprehension`} onClick={handleClickCon}>
+      <BookOpen size={27} />
+            </div>):''} 
+      
             <MathJax>
               <div
                 style={{ maxHeight: '300px', overflowY: 'auto' }}
@@ -306,6 +315,41 @@ const StudentQuestion = () => {
           )}
         </Modal.Footer>
       </Modal>
+    {questions[currentQuestion].typeGroup==1?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)} centered   contentClassName='modalcontent' dialogClassName="modaldialog">
+        <Modal.Header>
+          <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>Đọc đoạn văn</Modal.Title>
+        </Modal.Header >
+        <Modal.Body>
+              <MathJax>
+              <div
+                style={{ maxHeight: '300px', overflowY: 'auto' }}
+                className="scrollable-container-feedback"
+              >
+                <div
+                  className="Explanation-feedback"
+                  dangerouslySetInnerHTML={{
+                    __html:questions[currentQuestion].comprehension.replace(
+                      /\n/g,
+                      '<br/>'
+                    ),
+                  }}
+                />
+              </div>
+            </MathJax>
+          {/* <p>{modalMessage}</p> */}
+        </Modal.Body>
+        <Modal.Footer >
+          {/* <Button variant="secondary"  disabled={currentQuestion + 1 === questions.length} onClick={() => {setShowModal(false) ;handleNext()
+           }}>
+            Tiếp
+          </Button>
+          {currentQuestion + 1 === questions.length && (
+            <Button onClick={handleFinish} className="finish-button">
+              Nộp Bài
+            </Button>
+          )} */}
+        </Modal.Footer>
+      </Modal>):''} 
       </div>
     </div>
   );
