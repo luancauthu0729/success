@@ -41,7 +41,6 @@ h1 {
   display: flex;
   justify-content: center;
   
-
 }
 .scorePage-buttons button {
   padding: 10px 20px;
@@ -77,4 +76,18 @@ h1 {
 
 .scorePage-buttons-answer button:hover {
   background: #0056b3;
+}
+
+@media (max-width: 600px){
+  .scorePage-buttons-container button{
+    font-size: 14px;
+    
+  }
+}
+@media (max-height: 750px) {
+  .scorePage-buttons-container button{
+    font-size: 10px;
+    
+  }
+ 
 }

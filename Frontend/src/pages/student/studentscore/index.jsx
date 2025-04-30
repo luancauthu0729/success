@@ -9,8 +9,8 @@ const StudentScore = () => {
   const username = localStorage.getItem('username');
   const studentId = localStorage.getItem('id');
   const instituteCode = localStorage.getItem('code');
-  const scorepost = () => {
-    axios.post('/score/add', {
+  const scorepost = async() => {
+   await axios.post('/score/add', {
       name: username,
       score,
       maxscore: totalScore,
@@ -30,6 +30,10 @@ const StudentScore = () => {
   const goAnswer = () => {
     scorepost();
     navigate(`/studentanswer/${categoryId}`);
+  };
+  const goBack = () => {
+    scorepost();
+    navigate(-1);
   };
   return (
     <div className="scorePage-body">
@@ -58,6 +62,9 @@ const StudentScore = () => {
         </div>
         <div className="scorePage-buttons-answer">
           <button onClick={goAnswer}>Xem Đáp Án</button>
+        </div>
+        <div className="scorePage-buttons-answer">
+          <button onClick={goBack}>Làm Lại</button>
         </div>
         </div>
       
