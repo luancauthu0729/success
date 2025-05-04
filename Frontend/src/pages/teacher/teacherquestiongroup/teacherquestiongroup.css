@@ -51,7 +51,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-
+.text-style-buttons button{
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
 .options-input input {
   padding: 8px;
   border: 1px solid #ddd;

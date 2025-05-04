@@ -295,8 +295,10 @@
 
  }
  .Explanation-feedback{
-     word-wrap: break-word;
-     word-break: break-all;
+     white-space: normal; /* Cho phép văn bản tự động xuống dòng */
+  word-wrap: break-word; /* Cắt từ dài xuống dòng */
+  word-break: break-word; /* Cắt từ dài khi cần thiết để tránh tràn */
+  line-height: 1.5;
      font-family: 'Roboto', sans-serif;
      text-align: center;
  }

@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import Papa from 'papaparse'; 
 import { MathJax } from 'better-react-mathjax';
 import * as XLSX from 'xlsx';
+import { Button } from 'react-bootstrap';
 const QuestionGroup = () => {
   const questionInputRef = useRef(null);
   const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
@@ -20,6 +21,32 @@ const QuestionGroup = () => {
   const [editMode, setEditMode] = useState(false);
   const [editingQuestionId, setEditingQuestionId] = useState(null);
 
+  const handleTextStyle = (style) => {
+    const textarea = questionInputRef.current;
+    const selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
+    
+    if (!selectedText) return; // Nếu không có văn bản được chọn, không làm gì cả
+
+    let newText = selectedText;
+
+    switch (style) {
+      case 'bold':
+        newText = `<b>${selectedText}</b>`;
+        break;
+      case 'italic':
+        newText = `<i>${selectedText}</i>`;
+        break;
+      case 'underline':
+        newText = `<u>${selectedText}</u>`;
+        break;
+      default:
+        return;
+    }
+
+    // Cập nhật văn bản trong textarea
+    const newValue = textarea.value.slice(0, textarea.selectionStart) + newText + textarea.value.slice(textarea.selectionEnd);
+    setNewQuestion(newValue);
+  };
   const fetchQuestions = async () => {
     try {
       const response = await axios.get(
@@ -313,6 +340,11 @@ const QuestionGroup = () => {
           Xuất Dữ Liệu
         </button>
       </div>
+      <div className="text-style-buttons">
+          <Button onClick={() => handleTextStyle('bold')}>B</Button>
+          <Button onClick={() => handleTextStyle('italic')}>I</Button>
+          <Button onClick={() => handleTextStyle('underline')}>U</Button>
+        </div>
        {type==1?( <div className="add-question">
         <textarea
           placeholder="Enter Comprehension text"
@@ -383,7 +415,7 @@ const QuestionGroup = () => {
                 ref={el => (questionRefs.current[question._id] = el)} // Thêm ref cho mỗi câu hỏi
               >
                 <p>
-                  <strong>Q:</strong> {question.question}
+                  <strong>Q:</strong> <div dangerouslySetInnerHTML={{ __html: question.question }}/>
                 </p>
                 <p>
                   <strong>type:</strong> {question.type==0?'Trắc Nghiệm':"Tự luận"}

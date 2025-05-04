@@ -68,7 +68,7 @@ const QuestionManagement = () => {
           {
             categoryId,
             groups:groupsSelect.map((i)=>{
-              return {groupId:i._id,value:i.value}
+              return {groupId:i._id,value:i.value,type:i.type}
                 
               }
                 )

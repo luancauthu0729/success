@@ -155,7 +155,8 @@ const StudentQuestion = () => {
         username,
         answers,
         category: category,
-        categoryId:categoryId
+        categoryId:categoryId,
+        questions
       });
       navigate('/studentscore', {
         state: {

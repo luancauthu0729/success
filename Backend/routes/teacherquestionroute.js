@@ -93,45 +93,74 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
     }
 
     const questions = [];
-
-    for (const group of category.groupIds) {
-      const { groupId, value } = group;
+    const type1GroupIndexes = []; // Lưu index trong category.groupIds
     
-      // Truy vấn groupQuestion để lấy thông tin type và comprehension
+    // Bước 1: Duyệt qua groupIds theo thứ tự và phân loại
+    const groupMetas = [];
+    
+    for (let i = 0; i < category.groupIds.length; i++) {
+      const { groupId, value } = category.groupIds[i];
       const groupMeta = await groupQuestion.findById(groupId).lean();
-    
       if (!groupMeta) continue;
+    
+      if (groupMeta.type === 1) {
+        type1GroupIndexes.push(i); // Lưu lại vị trí của group type=1
+      }
+    
+      groupMetas.push({
+        index: i,
+        groupId,
+        value,
+        groupMeta
+      });
+    }
+    
+    // Bước 2: Random chọn duy nhất 1 group có type=1 nếu có nhiều
+    let selectedType1Index = null;
+    if (type1GroupIndexes.length > 0) {
+      const randomIndex = Math.floor(Math.random() * type1GroupIndexes.length);
+      selectedType1Index = type1GroupIndexes[randomIndex];
+    }
+    
+    // Bước 3: Duyệt lại theo thứ tự và lấy câu hỏi
+    for (const groupData of groupMetas) {
+      const { index, groupId, value, groupMeta } = groupData;
+    
+      // Bỏ qua các group type=1 không được chọn
+      if (groupMeta.type === 1 && index !== selectedType1Index) {
+        continue;
+      }
     
       const groupQuestions = await Question.aggregate([
         { $match: { groupId } },
         { $sample: { size: value } }
       ]);
     
-      // Nếu type === 1 thì thêm comprehension vào từng câu hỏi
       if (groupMeta.type === 1 && groupMeta.comprehension) {
         groupQuestions.forEach(q => {
           q.comprehension = groupMeta.comprehension;
-          q.typeGroup=groupMeta.type
+          q.typeGroup = groupMeta.type;
         });
       }
     
       questions.push(...groupQuestions);
     }
-    res.json(questions);
+    
+   return res.json(questions);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+   return res.status(500).json({ message: err.message });
   }
 });
 
 router.post('/score', async (req, res) => {
   try {
-    const { username, answers, category,categoryId } = req.body;
+    const { username, answers, category,categoryId ,questions} = req.body;
 
     let score = 0;
     let correctanswer=0;
     const cateData =await Categorys.findById(categoryId)
     const totalScore = cateData.score;
-    const totalQuest =  cateData.groupIds.reduce((sum, item) => sum + item.value, 0);
+    const totalQuest =  questions.length;
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
