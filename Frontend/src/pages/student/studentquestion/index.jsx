@@ -205,7 +205,7 @@ const StudentQuestion = () => {
           <div className={`question-section-question-translate ${holdAnswer?'holdTransalate':hideAnswer?'':'selectedTransalate'}`} onClick={handleClick}>
           <Globe size={27} />
             </div>
-            {questions[currentQuestion].typeGroup==1?(      <div className={`question-section-question-comprehension`} onClick={handleClickCon}>
+            {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?(      <div className={`question-section-question-comprehension`} onClick={handleClickCon}>
       <BookOpen size={27} />
             </div>):''} 
       
@@ -316,7 +316,7 @@ const StudentQuestion = () => {
           )}
         </Modal.Footer>
       </Modal>
-    {questions[currentQuestion].typeGroup==1?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)} centered   contentClassName='modalcontent' dialogClassName="modaldialog">
+    {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)} centered   contentClassName='modalcontent' dialogClassName="modaldialog">
         <Modal.Header>
           <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>Đọc đoạn văn</Modal.Title>
         </Modal.Header >

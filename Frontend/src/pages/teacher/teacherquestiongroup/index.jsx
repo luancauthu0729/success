@@ -370,7 +370,7 @@ const QuestionGroup = () => {
           <Button onClick={() => handleTextStyle('italic')}>I</Button>
           <Button onClick={() => handleTextStyle('underline')}>U</Button>
         </div>
-       {type==1?( <div className="add-question">
+       {type==1||type==2||type==3?( <div className="add-question">
         <textarea
           placeholder="Enter Comprehension text"
           value={newComprehension}

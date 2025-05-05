@@ -121,8 +121,15 @@ const GroupManagement = () => {
                 Thường
               </option>
               <option key={1} value={1}>
-                Bài Đọc
+              Đọc đoạn văn và viết trả lời câu hỏi
               </option>
+              <option key={2} value={2}>
+              Bài Đọc Chọn ACBD điền chỗ trống
+              </option>
+              <option key={3} value={3}>
+              Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD
+              </option>
+
           </select>
         </div>
 
@@ -146,7 +153,13 @@ const GroupManagement = () => {
                   to={`/teacherquestiongroup/${group._id}/${group.groupName}/${group.type}`}
                   className="category-link"
                 >
-                  {group.groupName} |  {group.type==0?"Câu Thường":"Bài Đọc"} 
+                  {group.groupName} |  {
+    group.type === 0 ? "Thường" :
+    group.type === 1 ? "Đọc đoạn văn và viết trả lời câu hỏi" :
+    group.type === 2 ? "Bài Đọc Chọn ACBD điền chỗ trống" :
+    group.type === 3 ? "Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD" :
+    "Loại bài không xác định"
+  }
                 </Link>
               )}
               <button onClick={() => handleEdit(group)}>

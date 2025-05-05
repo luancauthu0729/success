@@ -62,7 +62,6 @@ console.log(group);
 });
 router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
   try {
-    // console.log("User Code:", req.user.code);
     // Lấy role và ID của user
     const userId = req.user.userId;
     const userRole = req.user.role;
@@ -93,8 +92,12 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
     }
 
     const questions = [];
-    const type1GroupIndexes = []; // Lưu index trong category.groupIds
-    
+    const typeGroupIndexes = {
+      type1: [],  // Lưu index cho type=1
+      type2: [],  // Lưu index cho type=2
+      type3: []   // Lưu index cho type=3
+    };
+
     // Bước 1: Duyệt qua groupIds theo thứ tự và phân loại
     const groupMetas = [];
     
@@ -103,8 +106,13 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
       const groupMeta = await groupQuestion.findById(groupId).lean();
       if (!groupMeta) continue;
     
+      // Phân loại theo type
       if (groupMeta.type === 1) {
-        type1GroupIndexes.push(i); // Lưu lại vị trí của group type=1
+        typeGroupIndexes.type1.push(i);  // Lưu lại vị trí của group type=1
+      } else if (groupMeta.type === 2) {
+        typeGroupIndexes.type2.push(i);  // Lưu lại vị trí của group type=2
+      } else if (groupMeta.type === 3) {
+        typeGroupIndexes.type3.push(i);  // Lưu lại vị trí của group type=3
       }
     
       groupMetas.push({
@@ -114,20 +122,44 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
         groupMeta
       });
     }
-    
-    // Bước 2: Random chọn duy nhất 1 group có type=1 nếu có nhiều
-    let selectedType1Index = null;
-    if (type1GroupIndexes.length > 0) {
-      const randomIndex = Math.floor(Math.random() * type1GroupIndexes.length);
-      selectedType1Index = type1GroupIndexes[randomIndex];
+
+    // Bước 2: Random chọn duy nhất 1 group cho từng loại type nếu có nhiều
+    let selectedTypeIndexes = {
+      type1: null,
+      type2: null,
+      type3: null
+    };
+
+    // Random cho type 1
+    if (typeGroupIndexes.type1.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type1.length);
+      selectedTypeIndexes.type1 = typeGroupIndexes.type1[randomIndex];
     }
-    
+
+    // Random cho type 2
+    if (typeGroupIndexes.type2.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type2.length);
+      selectedTypeIndexes.type2 = typeGroupIndexes.type2[randomIndex];
+    }
+
+    // Random cho type 3
+    if (typeGroupIndexes.type3.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type3.length);
+      selectedTypeIndexes.type3 = typeGroupIndexes.type3[randomIndex];
+    }
+
     // Bước 3: Duyệt lại theo thứ tự và lấy câu hỏi
     for (const groupData of groupMetas) {
       const { index, groupId, value, groupMeta } = groupData;
     
-      // Bỏ qua các group type=1 không được chọn
-      if (groupMeta.type === 1 && index !== selectedType1Index) {
+      // Bỏ qua các group type=1, type=2, type=3 không được chọn
+      if (groupMeta.type === 1 && index !== selectedTypeIndexes.type1) {
+        continue;
+      }
+      if (groupMeta.type === 2 && index !== selectedTypeIndexes.type2) {
+        continue;
+      }
+      if (groupMeta.type === 3 && index !== selectedTypeIndexes.type3) {
         continue;
       }
     
@@ -136,9 +168,29 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
         { $sample: { size: value } }
       ]);
     
+      // Thêm thông tin type và comprehension cho câu hỏi
       if (groupMeta.type === 1 && groupMeta.comprehension) {
         groupQuestions.forEach(q => {
           q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+      if (groupMeta.type === 2 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+      if (groupMeta.type === 3 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+
+      // Thêm thông tin type cho câu hỏi của type 2 và type 3
+      if (groupMeta.type === 2 || groupMeta.type === 3) {
+        groupQuestions.forEach(q => {
           q.typeGroup = groupMeta.type;
         });
       }
@@ -146,9 +198,9 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
       questions.push(...groupQuestions);
     }
     
-   return res.json(questions);
+    return res.json(questions);
   } catch (err) {
-   return res.status(500).json({ message: err.message });
+    return res.status(500).json({ message: err.message });
   }
 });
 
