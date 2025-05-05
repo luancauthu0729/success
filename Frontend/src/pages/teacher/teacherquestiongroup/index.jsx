@@ -20,32 +20,57 @@ const QuestionGroup = () => {
   const [error, setError] = useState(null);
   const [editMode, setEditMode] = useState(false);
   const [editingQuestionId, setEditingQuestionId] = useState(null);
-
+  const optionRefs = useRef([]); 
   const handleTextStyle = (style) => {
-    const textarea = questionInputRef.current;
-    const selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
-    
-    if (!selectedText) return; // Nếu không có văn bản được chọn, không làm gì cả
+    // Apply text style for the question
+    let textarea = questionInputRef.current;
+    let selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
 
-    let newText = selectedText;
-
-    switch (style) {
-      case 'bold':
-        newText = `<b>${selectedText}</b>`;
-        break;
-      case 'italic':
-        newText = `<i>${selectedText}</i>`;
-        break;
-      case 'underline':
-        newText = `<u>${selectedText}</u>`;
-        break;
-      default:
-        return;
+    if (selectedText) {
+      let newText = selectedText;
+      switch (style) {
+        case 'bold':
+          newText = `<b>${selectedText}</b>`;
+          break;
+        case 'italic':
+          newText = `<i>${selectedText}</i>`;
+          break;
+        case 'underline':
+          newText = `<u>${selectedText}</u>`;
+          break;
+        default:
+          return;
+      }
+      const newQuestionValue = textarea.value.slice(0, textarea.selectionStart) + newText + textarea.value.slice(textarea.selectionEnd);
+      setNewQuestion(newQuestionValue);
     }
 
-    // Cập nhật văn bản trong textarea
-    const newValue = textarea.value.slice(0, textarea.selectionStart) + newText + textarea.value.slice(textarea.selectionEnd);
-    setNewQuestion(newValue);
+    // Apply text style for all options
+    options.forEach((option, index) => {
+      let input = optionRefs.current[index];
+      let optionText = input.value.substring(input.selectionStart, input.selectionEnd);
+
+      if (optionText) {
+        let newText = optionText;
+        switch (style) {
+          case 'bold':
+            newText = `<b>${optionText}</b>`;
+            break;
+          case 'italic':
+            newText = `<i>${optionText}</i>`;
+            break;
+          case 'underline':
+            newText = `<u>${optionText}</u>`;
+            break;
+          default:
+            return;
+        }
+
+        const newOptions = [...options];
+        newOptions[index] = input.value.slice(0, input.selectionStart) + newText + input.value.slice(input.selectionEnd);
+        setOptions(newOptions);
+      }
+    });
   };
   const fetchQuestions = async () => {
     try {
@@ -89,7 +114,7 @@ const QuestionGroup = () => {
     setOptions([...question.options]);
     setCorrectOption(question.correctanswer);
     setExplanation(question.explanation || '');
-    setTypeQuest(question.explanation) // Lấy lời giải thích từ câu hỏi nếu có
+    setTypeQuest(question.type) // Lấy lời giải thích từ câu hỏi nếu có
     setTimeout(() => {
       questionInputRef.current?.focus();
     }, 100);
@@ -372,6 +397,7 @@ const QuestionGroup = () => {
           {options.map((option, index) => (
             <input
               key={index}
+              ref={(el) => optionRefs.current[index] = el}
               type="text"
               placeholder={`Option ${index + 1}`}
               value={option}
@@ -422,13 +448,13 @@ const QuestionGroup = () => {
                 </p>
                 <ul>
                   {question.options ? (
-                    question.options.map((opt, i) => <li key={i}>{opt}</li>)
+                    question.options.map((opt, i) => <li key={i}>{ <div dangerouslySetInnerHTML={{ __html: opt }}/>}</li>)
                   ) : (
                     <></>
                   )}
                 </ul>
                 <p>
-                  <strong>Correct:</strong> {question.correctanswer}
+                  <strong>Correct:</strong> { <div dangerouslySetInnerHTML={{ __html: question.correctanswer }}/>}
                 </p>
                 <p>
                   <strong>Explanation:</strong> 
