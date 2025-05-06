@@ -245,7 +245,11 @@ const StudentQuestion = () => {
                     isDimmed ? 'dimmed' : ''
                   } option-button${index + 1}`}
                 >
-                  {option}
+                     <div
+                  dangerouslySetInnerHTML={{
+                    __html:option,
+                  }}
+                />
                 </button>
               );
             })}
