@@ -198,7 +198,9 @@
   width: 100%; /* Đảm bảo container chiếm toàn bộ chiều rộng */
   overflow: hidden; /* Đảm bảo không có cuộn bên trong */
 }
-
+.modaldialog{
+  max-width: 70vw !important;
+}
 /* Căn giữa và làm đẹp cho thông báo */
 .loading-message {
   font-size: 24px;
@@ -267,6 +269,7 @@
   z-index: 1000;
 
 }
+
 .question-section-question-translate{
   position: absolute !important;
   top:-15px;
@@ -301,6 +304,7 @@
   line-height: 1.5;
      font-family: 'Roboto', sans-serif;
      text-align: center;
+     font-size: 24px;
  }
  .modalcontent{
   background-color: #320d3d !important;
@@ -322,6 +326,26 @@
   border: none;
  }
 
+
+ .modalcontent2{
+  background-color: #320d3d !important;
+  color: #f1f1f1 !important;
+  border: none !important;
+  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px
+ }
+ .modalcontent2 .modal-body {
+  border: none !important;
+ }
+ .modalcontent2 .modal-header{
+  border: none;
+ }
+ .modalcontent2 .modal-header .modal-title{
+  width: 100%;
+  text-align: center;
+ }
+ .modalcontent2 .modal-footer{
+  border: none;
+ }
  .student-question-container .modal-content{
   background-color: #320d3d;
  }
@@ -374,12 +398,18 @@ text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
       
       }
 @media (max-width: 600px) {
+  .modaldialog{
+    max-width: 100vw !important;
+  }
  .student-question{
   padding-top: 0px;
   
  }
  .modalcontent .modal-header .modal-title{
   font-size: 20px;
+ }
+ .modalcontent2 .modal-header .modal-title{
+  font-size: 25px;
  }
  .modaldialog{
   margin-top:50px !important;

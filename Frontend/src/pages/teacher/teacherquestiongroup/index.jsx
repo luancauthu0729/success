@@ -8,6 +8,7 @@ import * as XLSX from 'xlsx';
 import { Button } from 'react-bootstrap';
 const QuestionGroup = () => {
   const questionInputRef = useRef(null);
+  const comInputRef = useRef(null);
   const questionRefs = useRef({}); // Tạo một đối tượng ref cho mỗi câu hỏi
   const { groupId,groupName,type } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -44,7 +45,27 @@ const QuestionGroup = () => {
       const newQuestionValue = textarea.value.slice(0, textarea.selectionStart) + newText + textarea.value.slice(textarea.selectionEnd);
       setNewQuestion(newQuestionValue);
     }
+    let textareacom = comInputRef.current;
+    let selectedTextcom = textareacom.value.substring(textareacom.selectionStart, textareacom.selectionEnd);
 
+    if (selectedTextcom) {
+      let newText = selectedTextcom;
+      switch (style) {
+        case 'bold':
+          newText = `<b>${selectedTextcom}</b>`;
+          break;
+        case 'italic':
+          newText = `<i>${selectedTextcom}</i>`;
+          break;
+        case 'underline':
+          newText = `<u>${selectedTextcom}</u>`;
+          break;
+        default:
+          return;
+      }
+      const newQuestionValue = textareacom.value.slice(0, textareacom.selectionStart) + newText + textareacom.value.slice(textareacom.selectionEnd);
+      setNewComprehension(newQuestionValue);
+    }
     // Apply text style for all options
     options.forEach((option, index) => {
       let input = optionRefs.current[index];
@@ -375,6 +396,7 @@ const QuestionGroup = () => {
           placeholder="Enter Comprehension text"
           value={newComprehension}
           onChange={e => setNewComprehension(e.target.value)}
+          ref={comInputRef}
         />
 
   

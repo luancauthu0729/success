@@ -326,7 +326,7 @@ const StudentQuestion = () => {
           )}
         </Modal.Footer>
       </Modal>
-    {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)} centered   contentClassName='modalcontent' dialogClassName="modaldialog">
+    {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)}    contentClassName='modalcontent2' dialogClassName="modaldialog">
         <Modal.Header>
           <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>Đọc đoạn văn</Modal.Title>
         </Modal.Header >
