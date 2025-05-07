@@ -112,7 +112,13 @@ const StudentQuestion = () => {
     const correctAnswer = questions[currentQuestion].correctanswer;
     console.log(selectedOption)
     console.log(questions[currentQuestion])
-    const isCorrect = selectedOption === correctAnswer;
+    const isCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '').split('|').includes(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
+    .replace(/<\/?(i|em)>/gi, '')  
+    .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase());
+    console.log(correctAnswer.toLowerCase().replace(/\s+/g, '').split('|'))
+    console.log(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
+    .replace(/<\/?(i|em)>/gi, '')  
+    .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase())
     setIsCorrect(isCorrect)
     setModalMessage(questions[currentQuestion].explanation);
     setShowModal(true);

@@ -216,7 +216,10 @@ router.post('/score', async (req, res) => {
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
-      if (question && question.correctanswer === answer.selectedoption) {
+    
+      if (question &&   question.correctanswer.toLowerCase().replace(/\s+/g, '').split('|').includes(answer.selectedoption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
+      .replace(/<\/?(i|em)>/gi, '')  
+      .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase())) {
         score+=scoreplus;
         correctanswer++;
         if(correctanswer==totalQuest){

@@ -147,7 +147,11 @@ const StudentAnswer = () => {
             key={index}
             className={`option-button ${correct ? 'correctanswer' : ''} option-button${index + 1}`}
           >
-            {option}
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html:option,
+                  }}
+                />
             {correct && <span className="checkmark">&#10004;</span>} {/* Dấu tick xanh */}
           </button>
           );
