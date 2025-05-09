@@ -114,7 +114,7 @@ const StudentQuestion = () => {
     console.log(questions[currentQuestion])
     const isCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '').split('|').includes(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
     .replace(/<\/?(i|em)>/gi, '')  
-    .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase());
+    .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase());
     console.log(correctAnswer.toLowerCase().replace(/\s+/g, '').split('|'))
     console.log(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
     .replace(/<\/?(i|em)>/gi, '')  

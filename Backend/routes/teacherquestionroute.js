@@ -219,7 +219,7 @@ router.post('/score', async (req, res) => {
     
       if (question &&   question.correctanswer.toLowerCase().replace(/\s+/g, '').split('|').includes(answer.selectedoption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
       .replace(/<\/?(i|em)>/gi, '')  
-      .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase())) {
+      .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase())) {
         score+=scoreplus;
         correctanswer++;
         if(correctanswer==totalQuest){
