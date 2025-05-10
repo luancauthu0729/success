@@ -6,6 +6,7 @@ const StudentSignUp= require("../Db/models/StudentSignUpSchema")
 const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
 const classes = require('../Db/models/ClassSchema');
 const groupQuestion = require('../Db/models/GroupQuestionSchema');
+const { ObjectId } = require('mongodb');
 const Question = require('../Db/models/TeacherQuizSchema');
 router.post('/add', checkToken, async (req, res) => {
   try {
@@ -94,6 +95,7 @@ router.get('/all', checkToken, async (req, res) => {
       const groups = await groupQuestion.find({
         teacherId: req.user.userId
       });
+     
       const results = await Promise.all(
         groups.map(async (group) => {
           const count = await Question.countDocuments({ groupId: group._id.toString() });
@@ -128,21 +130,44 @@ router.get('/category/:categoryId', checkToken, async (req, res) => {
     category.groupIds.forEach(item => {
       groupMap.set(item.groupId.toString(), item.value);
     });
-
+      
     const groupIds = Array.from(groupMap.keys());
+   
     if (groupIds.length === 0) {
       return res.status(200).json([]);
     }
+ 
+  const groupObjectIds = groupIds.map(id => new ObjectId(id));
 
-    const groups = await groupQuestion.find({
-      _id: { $in: groupIds }
-    });
-
+const groups = await groupQuestion.aggregate([
+  {
+    $match: {
+      _id: { $in: groupObjectIds }
+    }
+  },
+  {
+    $addFields: {
+      order: {
+        $indexOfArray: [groupObjectIds, "$_id"]
+      }
+    }
+  },
+  {
+    $sort: {
+      order: 1
+    }
+  },
+  {
+    $project: {
+      order: 0 // loại bỏ trường order khỏi kết quả
+    }
+  }
+]);
     // Gắn thêm value tương ứng vào từng group
     const groupsWithValue = groups.map(group => {
       const value = groupMap.get(group._id.toString());
       return {
-        ...group.toObject(),
+        ...group,
         value
       };
     });
