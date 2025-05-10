@@ -6,6 +6,7 @@ import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
 import { Globe, Question ,BookOpen} from 'phosphor-react';
 import { Button, Modal } from 'react-bootstrap';
+import { Howl } from 'howler';
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -17,15 +18,33 @@ const StudentQuestion = () => {
   const  [holdAnswer,setHoldAnswer] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const [showModal, setShowModal] = useState(false); // Thêm state để kiểm tra hiển thị modal
-
+  const queryParams = new URLSearchParams(location.search); // Thêm state để kiểm tra hiển thị modal
+ const [showModal, setShowModal] = useState(false);
   const [showModalCon, setShowModalCon] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [isCorrect, setIsCorrect] = useState(true);
   const shuffle =  JSON.parse(queryParams.get('shuffle'));
   const feedback =  JSON.parse(queryParams.get('feedback'));
   const [valueInput, setValueInput] = useState('');
+    const soundHover = new Howl({
+        src: [
+          '/hover.mp3'  // Đảm bảo đường dẫn đúng tới thư mục public
+        ],
+        volume: 0.5, // Điều chỉnh âm lượng nếu cần
+      });
+    const soundCorrect = new Howl({
+        src: [
+          '/correct.mp3'  // Đảm bảo đường dẫn đúng tới thư mục public
+        ],
+        volume: 0.5, // Điều chỉnh âm lượng nếu cần
+      });
+          const soundInCorrect = new Howl({
+        src: [
+         // Đảm bảo đường dẫn đúng tới thư mục public
+           '/incorrect.mp3',
+        ],
+        volume: 1, // Điều chỉnh âm lượng nếu cần
+      });
   const shuffleArray = array => {
     for (let i = array.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -122,7 +141,13 @@ const StudentQuestion = () => {
     setIsCorrect(isCorrect)
     setModalMessage(questions[currentQuestion].explanation);
     setShowModal(true);
+    if(isCorrect){
+       soundCorrect.play();
+    }else{
+      soundInCorrect.play();
+    }
    }
+
     // Mở modal khi có đáp án
   
       // Sau 2 giây, đóng modal tự động
@@ -130,6 +155,9 @@ const StudentQuestion = () => {
       //   setShowModal(false);
       // }, 2000);
     }
+        
+
+     
   };
  const handleHideAnswer  =()=>{
   setHideAnswer(!hideAnswer);
@@ -245,6 +273,9 @@ const StudentQuestion = () => {
                 selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
               return (
                 <button
+                onMouseEnter={()=>{
+                  soundHover.play()
+                }}
                   key={index}
                   onClick={() => handleAnswer(option)}
                   className={`option-button ${isSelected ? 'selected' : ''} ${

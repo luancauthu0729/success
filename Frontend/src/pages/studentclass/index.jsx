@@ -221,7 +221,7 @@ const StudentClass = () => {
   const [leaderSchoolCategories, setLeaderSchoolCategories] = useState([]);
   const [leaderDistrictCategories, setLeaderDistrictCategories] = useState([]);
   const [leaderProvinceCategories, setLeaderProvinceCategories] = useState([]);
-  const [checkbox, setCheckBox] = useState(true);
+  const [checkbox, setCheckBox] = useState(false);
   const [checkboxfeedBack, setCheckBoxFeedBack] = useState(true);
   const [modalShow, setModalShow] = React.useState(false);
   const [infoClass, setInfoClass]= useState({});
