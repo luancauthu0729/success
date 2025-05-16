@@ -50,7 +50,7 @@ const Leaderboard = () => {
             ...school,
             averageScore: school.totalScore / school.studentCount
         }))
-        .sort((a, b) => b.averageScore - a.averageScore)
+        .sort((a, b) => b.totalScore - a.totalScore)
         .map((school, index) => ({
             ...school,
             rank: index + 1
@@ -82,7 +82,7 @@ const Leaderboard = () => {
             ...school,
             averageScore: school.totalScore / school.studentCount
         }))
-        .sort((a, b) => b.averageScore - a.averageScore)
+        .sort((a, b) => b.totalScore - a.totalScore)
         .map((school, index) => ({
             ...school,
             rank: index + 1
@@ -113,7 +113,7 @@ const Leaderboard = () => {
             ...school,
             averageScore: school.totalScore / school.studentCount
         }))
-        .sort((a, b) => b.averageScore - a.averageScore)
+        .sort((a, b) => b.totalScore - a.totalScore)
         .map((school, index) => ({
             ...school,
             rank: index + 1
