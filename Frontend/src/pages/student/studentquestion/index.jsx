@@ -5,7 +5,7 @@ import axios from '../../../utils/axios';
 import { MathJax } from 'better-react-mathjax';
 import Loading from '../../loading/index'; // Giả sử bạn có một component Loading
 import { Globe, Question ,BookOpen} from 'phosphor-react';
-import { Button, Modal } from 'react-bootstrap';
+import { Button, Modal, Pagination } from 'react-bootstrap';
 import { Howl } from 'howler';
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
@@ -16,10 +16,12 @@ const StudentQuestion = () => {
   const [loading, setLoading] = useState(true); // Thêm trạng thái loading
   const  [hideAnswer,setHideAnswer] = useState(true);
   const  [holdAnswer,setHoldAnswer] = useState(false);
+   const isAlertingRef = useRef(false); 
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search); // Thêm state để kiểm tra hiển thị modal
  const [showModal, setShowModal] = useState(false);
+  const [showModalPagi, setShowModalPagi] = useState(false);
   const [showModalCon, setShowModalCon] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const [isCorrect, setIsCorrect] = useState(true);
@@ -51,6 +53,10 @@ const StudentQuestion = () => {
       [array[i], array[j]] = [array[j], array[i]];
     }
     return array;
+  };
+  
+  const handleSelect = (index) => {
+    setCurrentQuestion(index);
   };
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
@@ -94,7 +100,7 @@ const StudentQuestion = () => {
           }
         );
 
-        setQuestions(shuffle?shuffleArray(response.data):response.data);
+        setQuestions(shuffle?shuffleArray(response.data.questions):response.data.questions);
         setTimeout(()=>{
           setLoading(false);
         },1000)
@@ -234,7 +240,7 @@ const StudentQuestion = () => {
           <div className={`question-section-conatiner ${questions[currentQuestion].type==1?'inputvalue':''}`}>
           <div >
         
-          <p>{currentQuestion + 1}/{questions.length}</p>{' '}
+          <p onClick={()=>{setShowModalPagi(true)}}>{currentQuestion + 1}/{questions.length}</p>{' '}
           <div className="question-section-question">
           <div className={`question-section-question-translate ${holdAnswer?'holdTransalate':hideAnswer?'':'selectedTransalate'}`} onClick={handleClick}>
           <Globe size={27} />
@@ -392,6 +398,45 @@ const StudentQuestion = () => {
           )} */}
         </Modal.Footer>
       </Modal>):''} 
+
+      <Modal show={showModalPagi} onHide={() => setShowModalPagi(false)} centered    contentClassName='modalcontent' dialogClassName="modaldialog">
+        <Modal.Header>
+          {/* <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>{isCorrect?'Đúng!':'Sai!'}</Modal.Title> */}
+        </Modal.Header >
+        <Modal.Body>
+          <div  className="d-flex flex-wrap justify-content-center mt-3 gap-2"
+        style={{ maxWidth: '100%' }}>
+    <Pagination className="mt-3 justify-content-center"  style={{ display: 'contents'  }} >
+      {questions.map((_, index) => {
+    const answered = selectedOptions[index]; // Kiểm tra đã chọn đáp án chưa
+    return (
+      <Pagination.Item
+
+         className={answered ? 'pagination-item-answered' : ''}      key={index}
+        active={index === currentQuestion}
+        onClick={() => handleSelect(index)}
+        style={answered ? { backgroundColor: 'red', color: 'white' } : {}}
+      >
+        {index + 1}
+      </Pagination.Item>
+    );
+  })}
+      </Pagination>
+          </div>
+       
+        </Modal.Body>
+        {/* <Modal.Footer >
+          <Button variant="secondary"  disabled={currentQuestion + 1 === questions.length} onClick={() => {setShowModal(false) ;handleNext()
+           }}>
+            Tiếp
+          </Button>
+          {currentQuestion + 1 === questions.length && (
+            <Button onClick={handleFinish} className="finish-button">
+              Nộp Bài
+            </Button>
+          )}
+        </Modal.Footer> */}
+      </Modal>
       </div>
     </div>
   );

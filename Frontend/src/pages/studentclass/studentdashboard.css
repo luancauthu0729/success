@@ -187,6 +187,9 @@
   cursor: pointer;
   transition: background 0.3s ease, transform 0.2s ease;
 }
+.cannotclickbtn-exam{
+    background:  #EF5350;
+}
 
 .cannotclickbtn:hover {
   background: #ffeca0;
@@ -206,6 +209,16 @@
   margin-top: 40px;
   padding: 20px;
   margin-left: 25px; */
+}
+.modalExam .modal-header{ 
+
+   background-color: #ECEFF1;
+   display: flex;
+   justify-content: space-around;
+   
+}
+.modalExam .modal-body{ 
+   background-color: #EF5350;
 }
 @media (max-width: 600px) {
  .dashboard-flex{

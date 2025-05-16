@@ -8,6 +8,8 @@ const categorySchema = Schema({
   bundleId:{type:String,require:true},
   teacherId:{type:String,require:true},
   price:{type:Number,require:true, default:50000},
+  durationInSeconds:{type:Number,require:true, default:1000},
+  type:{type:Number,require:true, default:0},
   groupIds: [
     {
       groupId: { type: String, required: true },

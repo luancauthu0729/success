@@ -8,8 +8,10 @@ const CategoryManagement = () => {
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
   const [scoreCategory, setScoreCategory] = useState('');
+  const [duraCategory, setDuraCategory] = useState('');
   const [classes, setClasses] = useState([]); // Danh sách lớp học
-  const [selectedClass, setSelectedClass] = useState(''); // Lớp được chọn
+  const [selectedClass, setSelectedClass] = useState(''); 
+    const [selectedType, setSelectedType] = useState('');// Lớp được chọn
   const [error, setError] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
@@ -111,7 +113,7 @@ const CategoryManagement = () => {
     try {
       await axios.post(
         '/categories/add',
-        { category: newCategory, score: scoreCategory, bundleId: selectedClass },
+        { category: newCategory, score: scoreCategory, bundleId: selectedClass,durationInSeconds:duraCategory,type:selectedType },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -155,11 +157,28 @@ const CategoryManagement = () => {
             onChange={e => setNewCategory(e.target.value)}
           />
           <input
-            type="number"
+            type="number" 
             placeholder="Enter total score"
             value={scoreCategory}
             onChange={e => setScoreCategory(e.target.value)}
           />
+          {selectedType?   <input
+            type="number" 
+            placeholder="Enter Time"
+            value={duraCategory}
+            onChange={e => setDuraCategory(e.target.value)}
+          />:''}
+     
+               <select value={selectedType} onChange={e => setSelectedType(e.target.value)}>
+            <option value="">Select Type</option>
+            
+              <option key={0} value={0}>
+                {'Ôn Luyện'}
+              </option>
+            <option key={1} value={1}>
+                {'Thi Thật'}
+              </option>
+          </select>
           <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
             <option value="">Select Bundle</option>
             {classes.map(cls => (
@@ -190,7 +209,7 @@ const CategoryManagement = () => {
                   to={`/teacherquestion/${category._id}/${category.category}`}
                   className="category-link"
                 >
-                  {category.category} | {classes.find(classs => classs._id === category.bundleId)?.bundleName || 'None'}
+                  {category.category} | {classes.find(classs => classs._id === category.bundleId)?.bundleName || 'None'} | {category.type?'Thi Thật':"Luyện"}
                 </Link>
               )}
               <button onClick={() => handleEdit(category)}>

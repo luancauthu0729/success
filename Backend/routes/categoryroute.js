@@ -12,7 +12,7 @@ router.post('/add', checkToken, async (req, res) => {
       return res.status(403).json({ message: 'Unauthorized' });
     }
 
-    const { category,bundleId ,score} = req.body;
+    const { category,bundleId ,score,durationInSeconds,type} = req.body;
     const bundle =  await Bundle.findById(bundleId);
     if (!bundle) {
       return res.status(403).json({ message: 'Bundle not exists' });
@@ -25,6 +25,8 @@ router.post('/add', checkToken, async (req, res) => {
       category,
       instituteCode: req.user.code,
       classId:bundle.classId,
+      durationInSeconds,
+      type,
       bundleId,
       score,
       teacherId:req.user.userId

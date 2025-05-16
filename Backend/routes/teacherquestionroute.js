@@ -198,7 +198,7 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
       questions.push(...groupQuestions);
     }
     
-    return res.json(questions);
+    return res.json({questions,durationInSeconds:category.durationInSeconds});
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }

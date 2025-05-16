@@ -20,24 +20,26 @@ function MyVerticallyCenteredModal(props) {
       centered
       fullscreen={true}
       dialogClassName="modal-90w"
+      bsPrefix={`modal ${props.type?'modalExam':''}`}
     >
       <Modal.Header closeButton>
         <Modal.Title id="contained-modal-title-vcenter" style={{textAlign:'center'}}>
           {props.title}
         </Modal.Title>
           {/* <Button onClick={props.onHide}>Bảng Xếp Hạng</Button> */}
-  <div className={`checkbox-container ${!props.checkbox?'checkbox-container-cancel':''}`}>
+  {props.type?'':<div className={`checkbox-container ${!props.checkbox?'checkbox-container-cancel':''}`}>
   <label>
     <input type="checkbox"  checked={props.checkbox}  onChange={(e) => props.checkOnChange(e.target.checked)}  className="styled-checkbox"/>
    {props.checkbox?`Đang Trộn`:`Không trộn`} 
   </label>
-</div>
-<div className={`checkbox-container ${!props.checkboxfeedBack?'checkbox-container-cancel':''}`}>
+</div>}
+{props.type?'':<div className={`checkbox-container ${!props.checkboxfeedBack?'checkbox-container-cancel':''}`}>
   <label>
     <input type="checkbox"  checked={props.checkboxfeedBack}  onChange={(e) => props.checkOnChangeFeedBack(e.target.checked)}  className="styled-checkbox"/>
    {props.checkboxfeedBack?`Hiển thị kết quả`:`Không hiển thị kết quả`} 
   </label>
-</div>
+</div>}
+
         <Button onClick={()=>{
           props.onHide; 
           // navigate('/studentscore', {
@@ -52,8 +54,20 @@ function MyVerticallyCenteredModal(props) {
               
           //   },
           // });
-          navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}&feedback=${props.checkboxfeedBack}`);} }>Làm bài</Button>
+          if(props.type){
+               navigate('/studentexam/' + props.categoryId+"/"+props.category);
+          }else{
+        navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}&feedback=${props.checkboxfeedBack}`);
+          }
+  
+          
+          } }>Làm bài</Button>
       </Modal.Header>
+     {props.type?<Modal.Header >
+       <Modal.Title id="contained-modal-title-vcenter" style={{textAlign:'center'}}>
+          Thời gian: {props.durationInSeconds}
+        </Modal.Title>    
+      </Modal.Header>:''}  
       {/* <Modal.Footer>
     
       </Modal.Footer> */}
@@ -111,6 +125,16 @@ function MyVerticallyCenteredModal(props) {
     
     </Modal>
   );
+}
+function formatDuration(durationInSeconds) {
+  const mins = Math.floor(durationInSeconds / 60);
+  const secs = durationInSeconds % 60;
+
+  const parts = [];
+  if (mins > 0) parts.push(`${mins} phút`);
+  if (secs > 0) parts.push(`${secs} giây`);
+
+  return parts.join(' ');
 }
 const sortDistrict = (data)=>{
   const districtStats = {};
@@ -410,7 +434,6 @@ const StudentClass = () => {
                   <Accordion.Body>
                   {categories.filter(i=>i.bundleId===bundle._id).length >0?<ul>
               {categories.filter(i=>i.bundleId===bundle._id).map(quiz => {
-                console.log(quiz._id)
                 return (
                   <>
                 <MyVerticallyCenteredModal
@@ -422,6 +445,7 @@ const StudentClass = () => {
                       title={quiz.category}
                       category={quiz.category}
                       categoryId={quiz._id}
+                      type={quiz.type}
                       data={leaderCategories}
                       checkbox={checkbox}
                       checkboxfeedBack={checkboxfeedBack}
@@ -430,9 +454,10 @@ const StudentClass = () => {
                       data1={leaderSchoolCategories}
                       data2={leaderDistrictCategories}
                       data3={leaderProvinceCategories}
+                      durationInSeconds={formatDuration(quiz.durationInSeconds)}
                     />
             <li
-                    className="cannotclickbtn"
+                    className={`cannotclickbtn ${quiz.type?'cannotclickbtn-exam':''}` }
                     key={quiz._id}
                     onClick={() => {
                       setSelectedCategory(quiz);
@@ -441,7 +466,7 @@ const StudentClass = () => {
                       // navigate('/studentquestion/' + quiz.category);
                     }}
                   >
-                    {quiz.category}
+                    {quiz.category} | {quiz.type?'Thi Thật':'Ôn Luyện'} | {quiz.type?formatDuration(quiz.durationInSeconds):''}
                   </li>
                   </>
                 );

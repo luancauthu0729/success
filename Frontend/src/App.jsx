@@ -33,6 +33,7 @@ import WaitingRoomPage from './pages/WaitingRoom/WaitingRoomPage';
 import QuestionGroup from './pages/teacher/teacherquestiongroup';
 import GroupManagement from './pages/teacher/questiongroup';
 import BundleManagement from './pages/teacher/questionbundle';
+import StudentExam from './pages/student/studentquestionexam';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -49,7 +50,7 @@ const App = () => {
   };
 
   // Kiểm tra nếu route hiện tại là `/studentanswer`
-  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion');
+  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam');
 
   return (
     <MathJaxContext>
@@ -174,6 +175,7 @@ const App = () => {
           <Route path="/listcourse" element={<CourseListPage />} />
           <Route path="/detailcourse" element={<CourseDetail />} />
           <Route path="/studentquestion/:categoryId/:category" element={<StudentQuestion />} />
+            <Route path="/studentexam/:categoryId/:category" element={<StudentExam />} />
           <Route path="/studentscore" element={<StudentScore />} />
           <Route path="/studentanswer/:categoryId" element={<StudentAnswer />} />
           <Route path="/teacherquestion/:categoryId/:category" element={<QuestionManagement />} />

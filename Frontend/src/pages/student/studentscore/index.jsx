@@ -50,7 +50,7 @@ const StudentScore = () => {
             <strong>Score:</strong> {score}/{totalScore}
           </p>
           <p>
-            <strong>Total Question:</strong> {count}
+            <strong>Total Question:</strong> {totalQuest}
           </p>
           <p>
             <strong>Total Correct: </strong> {correctanswer}

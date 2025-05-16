@@ -1,8 +1,64 @@
 const express = require('express');
 const Leaderboard = require('../Db/models/LeaderboardSchema.js');
+const Score = require('../Db/models/ScoreSchema.js');
 
 const router = express();
 
+
+router.get('/individual', async (req, res) => {
+  try {
+    const leaderboard = await Score.aggregate([
+      {
+        $group: {
+          _id: '$studentId',
+          bestScore: { $max: { $toDouble: '$score' } }
+        }
+      },
+      { $sort: { bestScore: -1 } },
+      { $limit: 100 },
+      {
+  $lookup: {
+    from: "studentsignups",
+    let: { sid: "$_id" },
+    pipeline: [
+      {
+        $match: {
+          $expr: {
+            $eq: ["$_id", { $toObjectId: "$$sid" }]
+          }
+        }
+      }
+    ],
+    as: "user"
+  }
+},
+      // {
+      //   $lookup: {
+      //     from: 'studentsignups',
+      //     localField: '_id',
+      //     foreignField: '_id',
+      //     as: 'user'
+      //   }
+      // },
+      { $unwind: '$user' },
+      {
+        $project: {
+          studentId: '$_id',
+          name: { $concat: ['$user.lname', ' ', '$user.fname'] },
+          score: '$bestScore',
+          school: '$user.school',
+          province: '$user.province',
+          district: '$user.district'
+        }
+      }
+    ]);
+
+    res.json(leaderboard);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi khi lấy bảng xếp hạng cá nhân' });
+  }
+});
 router.post('/', async (req, res) => {
   try {
     const { category, score } = req.body;
