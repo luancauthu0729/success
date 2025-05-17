@@ -349,11 +349,11 @@ const StudentExam = () => {
                     __html:!hideAnswer || holdAnswer?questions[currentQuestion].question.replace(
                       /\n/g,
                       '<br/>'
-                    ):questions[currentQuestion].question.replace(
+                    )+`${questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:``}`:questions[currentQuestion].question.replace(
                       /\n/g,
                       '<br/>'
                     ).replace(/\s*\(.*?\)/g, '')
-                    .trim()+questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:'',
+                    .trim()+`${questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:``}`,
                   }}
                 />
               </div>
