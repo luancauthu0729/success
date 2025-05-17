@@ -353,7 +353,7 @@ const StudentExam = () => {
                       /\n/g,
                       '<br/>'
                     ).replace(/\s*\(.*?\)/g, '')
-                    .trim(),
+                    .trim()+questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:'',
                   }}
                 />
               </div>
