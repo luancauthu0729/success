@@ -6,6 +6,7 @@ import Papa from 'papaparse';
 import { MathJax } from 'better-react-mathjax';
 import * as XLSX from 'xlsx';
 import { Button } from 'react-bootstrap';
+import { Alert } from 'bootstrap';
 const QuestionGroup = () => {
   const questionInputRef = useRef(null);
   const comInputRef = useRef(null);
@@ -140,6 +141,27 @@ const QuestionGroup = () => {
       questionInputRef.current?.focus();
     }, 100);
   };
+const handleImageUpload = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append('image', file);
+
+  try {
+    const res = await axios.post(`/teacherquestions/upload/${editingQuestionId}`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+        Authorization: `Bearer ${localStorage.getItem('token')}`,
+      },
+    });
+   alert("up ảnh thành công")
+   fetchQuestions();
+  } catch (err) {
+    console.error('Upload failed', err);
+    alert('Image upload failed.');
+  }
+};
 
   const handleSaveQuestion = async () => {
     if (
@@ -411,6 +433,13 @@ const QuestionGroup = () => {
           value={newQuestion}
           onChange={e => setNewQuestion(e.target.value)}
         />
+       
+ {editMode? <div style={{ marginTop: '10px' }}><input
+    type="file"
+    accept="image/*"
+    onChange={handleImageUpload}
+  />
+</div>:''} 
         <select value={typeQuest} onChange={(e)=>setTypeQuest(e.target.value)}>
           <option value={0}>Trắc Nghiệm</option>
           <option  value={1}>Tự Luận</option>
@@ -464,7 +493,9 @@ const QuestionGroup = () => {
               >
                 <p>
                   <strong>Q:</strong> <div dangerouslySetInnerHTML={{ __html: question.question }}/>
-                </p>
+                </p>  
+                {question.image?      <img src={`${import.meta.env.VITE_API_BASE_URL+question.image}`} style={{width:"30%"}} alt="uploaded image" />:''}
+          
                 <p>
                   <strong>type:</strong> {question.type==0?'Trắc Nghiệm':"Tự luận"}
                 </p>
@@ -478,6 +509,7 @@ const QuestionGroup = () => {
                 <p>
                   <strong>Correct:</strong> { <div dangerouslySetInnerHTML={{ __html: question.correctanswer }}/>}
                 </p>
+
                 <p>
                   <strong>Explanation:</strong> 
                   <MathJax>

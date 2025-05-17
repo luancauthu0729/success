@@ -5,9 +5,39 @@ const Categorys = require('../Db/models/CategorySchema');
 const checkToken = require('../middleware/check-token');
 const classes = require('../Db/models/ClassSchema');
 const groupQuestion = require('../Db/models/GroupQuestionSchema');
-
+const multer = require('multer');
+const path = require('path');
 const router = express.Router();
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/'); // Thư mục lưu ảnh
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, file.fieldname + '-' + uniqueSuffix + ext);
+  }
+});
+const upload = multer({ storage });
+router.post('/upload/:questionId', upload.single('image'), async (req, res) => { 
+  try {
+    const questionId = req.params.questionId;
+    const imagePath = req.file.path;
 
+    const updated = await Question.findByIdAndUpdate(questionId, {
+      image: imagePath
+    }, { new: true });
+
+    if (!updated) {
+      return res.status(404).json({ message: 'Question not found' });
+    }
+
+    res.json({ message: 'Image uploaded', question: updated });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Error uploading image' });
+  }
+});
 router.post('/add/:groupId', checkToken, async (req, res) => {
   try {
     const { question, options, correctanswer,explanation,groupId,type ,groupName} = req.body;

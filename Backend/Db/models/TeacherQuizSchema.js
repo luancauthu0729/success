@@ -10,6 +10,7 @@ const TeacherQuizSchema = Schema({
   type: { type: Number, required: true,default:0 },
   groupId: { type: String, required: true },
   createdBy: { type: String, required: true },
+   image: { type: String,default:'' },
 });
 const Question = model('teacherquestions', TeacherQuizSchema);
 
