@@ -226,6 +226,9 @@
   overflow: auto; */
   
 } 
+.Explanation-content img{
+  width: 15% !important;
+}
 .answer-section-question{
   user-select: none !important; /* Ngăn cấm người dùng chọn văn bản */
   -webkit-user-select: none; /* Hỗ trợ trên trình duyệt WebKit như Safari */
@@ -335,6 +338,9 @@
    grid-template-columns: repeat(1, 1fr);
    max-height: 300px;
   }
+  .Explanation-content img{
+  width:30% !important;
+}
   .student-answer-container{
     display: flex;  
     flex-direction: column;
