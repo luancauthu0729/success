@@ -75,14 +75,14 @@ module.exports.signupteacher = async (req, res) => {
       lname,
       email,
       password: hashedPassword,
-      instituteCode,
+      instituteCode:instituteCode+`_${Date.now()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
       myReferralCode,
       role: 'teacher',
       referralCode, // Lưu referralCode vào DB
     });
 
     await institute.create({
-      instituteCode,
+      instituteCode:instituteCode+`_${Date.now()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
       instituteName,
     });
 
