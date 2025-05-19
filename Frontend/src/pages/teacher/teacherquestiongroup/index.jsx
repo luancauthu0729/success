@@ -47,7 +47,7 @@ const QuestionGroup = () => {
       setNewQuestion(newQuestionValue);
     }
     let textareacom = comInputRef.current;
-    let selectedTextcom = textareacom.value.substring(textareacom.selectionStart, textareacom.selectionEnd);
+    let selectedTextcom = textareacom?textareacom.value.substring(textareacom.selectionStart, textareacom.selectionEnd):"";
 
     if (selectedTextcom) {
       let newText = selectedTextcom;
