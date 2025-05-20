@@ -8,10 +8,11 @@ const checktoken = require('../middleware/check-token');
 router.post('/createpayment',checktoken, async (req, res) => {
   try {
          
-       const { amount=99000, description=`${req.user.userId}-682b39d90ff2604db624a8c5` } = req.body;  
-         if (!amount || !description) {
-    return res.status(400).json({ error: "Amount and description are required" });
-  }
+       const  amount=99000;
+        const  description=`${req.user.userId}-682b39d90ff2604db624a8c5`;  
+//          if (!amount || !description) {
+//     return res.status(400).json({ error: "Amount and description are required" });
+//   }
     try {
     const paymentLink = generatePaymentLink(amount, description);
        res
