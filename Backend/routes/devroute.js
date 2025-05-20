@@ -5,7 +5,7 @@ const router = express.Router();
 router.post('/payment', async (req, res) => {
   try {
   
-  console.log(req.data)
+  console.log(req.body)
    
   return  res.status(200).json({status:'success'});
 
