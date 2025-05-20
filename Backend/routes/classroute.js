@@ -6,6 +6,8 @@ const router = express.Router();
 const StudentSignUp= require("../Db/models/StudentSignUpSchema")
 const teacherSignUp =require("../Db/models/TeacherSignUpSchema");
 const Score = require('../Db/models/ScoreSchema');
+const QuizEvaluationSchema = require('../Db/models/QuizEvaluationSchema');
+const category = require('../Db/models/CategorySchema');
 const { ObjectId } = require('mongoose').Types;
 // const classes = require('../Db/models/ClassSchema');
 router.post('/add', checkToken, async (req, res) => {
@@ -61,6 +63,26 @@ router.get('/all', checkToken, async (req, res) => {
     });
 
     res.status(200).json(classes);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.get('/eva/:classId', checkToken, async (req, res) => {
+  try {
+    // const StudentSignUpData = await StudentSignUp.findById(req.user.userId);
+    const QuizEvaluationData = await QuizEvaluationSchema.find({
+      studentId:req.user.userId,
+      status:'done'
+    });
+      // console.log(req.user)
+      // console.log(StudentSignUpData.instituteCode)
+      // console.log(StudentSignUpData?StudentSignUpData.instituteCode:TeacherSignUpData.instituteCode)
+    const categoryData = await category.find({classId:req.params.classId})
+ 
+     const categoryids = categoryData.map(i=>i._id.toString())
+        console.log("id",categoryids)
+     const data = QuizEvaluationData.filter(i=>categoryids.includes(i.categoryId));
+    res.status(200).json(data);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

@@ -8,7 +8,7 @@ import ParticipantPage from '../studentdashboardCate';
 import SchoolLeader from '../studentdashboardCate/schoolLeader';
 import DistrictLeader from '../studentdashboardCate/districtLeader';
 import ProvinceLeader from '../studentdashboardCate/provinceLeader';
-import { Accordion } from 'react-bootstrap';
+import { Accordion, ListGroup } from 'react-bootstrap';
 
 function MyVerticallyCenteredModal(props) {
   const navigate = useNavigate();
@@ -251,6 +251,18 @@ const StudentClass = () => {
   const [infoClass, setInfoClass]= useState({});
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedLeader, setSelectedLeader] = useState('personal');
+  const [evaData, setEvaData] = useState([]);
+    const [evaModalData, setModalData] = useState('');
+    const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = (data) => {
+    setModalData(data)
+    
+    setShow(true)
+  };
+
+
   // const [scores, setScores] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -324,6 +336,20 @@ const StudentClass = () => {
       setError('Failed to fetch categories');
     }
   };
+    const fetchInfoEva = async () => {
+    try {
+      const response = await axios.get(`/class/eva/${classId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      setEvaData(response.data);
+      // const res = await axios.get('/score');
+      // setScores(res.data);
+    } catch (err) {
+      setError('Failed to fetch categories');
+    }
+  };
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text).then(() => {
       alert('Đã sao chép vào clipboard!'); // Thông báo khi sao chép thành công
@@ -334,6 +360,7 @@ const StudentClass = () => {
   useEffect(() => {
     fetchBundles();
     fetchInfoClass();
+    fetchInfoEva();
   }, []);
 
   return (
@@ -382,7 +409,15 @@ const StudentClass = () => {
         <div className="dashboard-flex">
           <section className="dashboard-card quizzes">
             <h2>🔥 Thông Báo </h2>
-            <span>Không có thông báo mới!!!!</span>
+              <ListGroup>
+                {evaData.map((item,i)=>(<ListGroup.Item key={i} variant="success" onClick={()=>handleShow(item.evaluation)}>Success</ListGroup.Item>))}
+
+{/* 
+      <ListGroup.Item variant="danger">Danger</ListGroup.Item>
+      <ListGroup.Item variant="warning">Warning</ListGroup.Item> */}
+      
+    </ListGroup>
+            {/* <span>Không có thông báo mới!!!!</span> */}
           </section>
 
           <section className="dashboard-card leaderboard">
@@ -481,6 +516,27 @@ const StudentClass = () => {
             <p>No quizzes available from your institute.</p>
           )}
         </div>
+        <div className='evaQuiz'>
+   <Modal show={show} onHide={handleClose} centered  fullscreen={true}>
+        <Modal.Header closeButton style={{ textAlign:'center'}}>
+          <Modal.Title >Đánh Giá của Giáo Viên</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+        <div style={{ whiteSpace: 'pre-line',margin:'auto',width:'80%' }}>
+  {evaModalData}
+      </div>
+       </Modal.Body>
+        {/* <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleClose}>
+            Save Changes
+          </Button>
+        </Modal.Footer> */}
+      </Modal>
+        </div>
+      
       </div>
     </div>
   );

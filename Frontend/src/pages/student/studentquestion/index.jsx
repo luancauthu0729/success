@@ -197,7 +197,11 @@ const StudentQuestion = () => {
         category: category,
         categoryId:categoryId,
         questions
-      });
+      },     {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        });
       navigate('/studentscore', {
         state: {
           score: response.data.score,

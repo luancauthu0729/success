@@ -7,6 +7,8 @@ const classes = require('../Db/models/ClassSchema');
 const groupQuestion = require('../Db/models/GroupQuestionSchema');
 const multer = require('multer');
 const path = require('path');
+const QuizEvaluationSchema = require('../Db/models/QuizEvaluationSchema');
+const evaluateQuiz = require('../controllers/chatgpt');
 const router = express.Router();
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -234,16 +236,17 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
   }
 });
 
-router.post('/score', async (req, res) => {
+router.post('/score',checkToken, async (req, res) => {
   try {
     const { username, answers, category,categoryId ,questions} = req.body;
-
+  const studentId = req.user.userId;
     let score = 0;
     let correctanswer=0;
     const cateData =await Categorys.findById(categoryId)
     const totalScore = cateData.score;
     const totalQuest =  questions.length;
     const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
+    let dataEve = []
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
     
@@ -256,9 +259,29 @@ router.post('/score', async (req, res) => {
           score=totalScore;
         }
       }
+      dataEve.push({question:question.question,answer:question.explanation,answerSelect:answer.selectedoption})
     }
 
-    res.json({ username, score, category,totalScore,totalQuest,categoryId,correctanswer });
+  const record = await QuizEvaluationSchema.create({ studentId, quiz:dataEve,categoryId });
+      res.json({ username, score, category,totalScore,totalQuest,categoryId,correctanswer });
+    (async () => {
+    try {
+      // (tuỳ chọn) delay mô phỏng chờ lâu
+      // await delay(1000);
+
+      const evaluation = await evaluateQuiz(dataEve);
+      await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
+        evaluation,
+        status: "done",
+      });
+    } catch (error) {
+      await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
+        status: "error",
+      });
+      console.error("Lỗi xử lý đánh giá:", error);
+    }
+  })();
+
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to calculate score' });

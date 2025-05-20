@@ -13,39 +13,27 @@ const Home = () => {
     <div className="home">
        <Modal show={show} onHide={handleClose} centered size="lg">
       <Modal.Header closeButton>
-      <Modal.Title>🎉Cập Nhật Về Nền Tảng – Hành Trình Mới Cùng Các Bạn!🎉</Modal.Title>
+      <Modal.Title>🔥THI THỬ ONLINE - CHUẨN NHƯ THI THẬT! 📚✨</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-    <p><strong>Chào các bạn học sinh thân mến,</strong></p>
-
-    <p>
-      Chúng tôi xin gửi lời cảm ơn chân thành vì sự đồng hành tuyệt vời của các bạn trong suốt quá trình cập nhật nền tảng. Mọi thông tin và dữ liệu của các bạn đã được đồng bộ hoàn tất và nền tảng hiện tại đang hoạt động trơn tru hơn bao giờ hết!
-    </p>
-
-    <p>
-      🎯 Các tính năng nổi bật mà bạn sẽ trải nghiệm:
-    </p>
-
-    <ul>
-      <li>📚 Đề thi xáo trộn tự động**, giúp các bạn luyện tập với nhiều bộ đề khác nhau để ôn luyện hiệu quả.</li>
-      <li>🖋️ Tự luận trực tiếp trên hệ thống**, bạn có thể dễ dàng viết và gửi bài mà không cần phải tải lên.</li>
-      <li>⏱️ Chấm tự luận tự động**, hệ thống sẽ chấm điểm nhanh chóng và chính xác.</li>
-      <li>💻 Giao diện mới** giúp việc luyện đề trở nên thú vị và dễ dàng hơn.</li>
-    </ul>
-
-    <p>
-      🛠️ Các thầy cô luôn ở đây để hỗ trợ các bạn:
-    </p>
-    <ul>
-      <li>👉 Với ID tài khoản mới, các bạn sẽ nhận được sự hỗ trợ nhanh chóng và chính xác.</li>
-      <li>👉 Hãy liên hệ với thầy/cô nếu bạn gặp bất kỳ vấn đề nào về việc đăng nhập hoặc sử dụng các tính năng mới.</li>
-    </ul>
-
-    <p>
-      💥 Chúc các bạn có những trải nghiệm học tập tuyệt vời!** Từ giờ, việc luyện tập sẽ trở nên  dễ dàng và hiệu quả hơn bao giờ hết! Cùng chúng tôi bước vào hành trình học tập với nền tảng mới – mạnh mẽ và hiện đại hơn.
-    </p>
-
-    <p><em>Thân mến,</em></p>
+ Bạn sẽ được:
+  <br />✅ Trải nghiệm đề thi thử như thi thật khác hoàn toàn các đề tự luyện trước đó.
+  <br />✅ Đánh giá chính xác năng lực so với đề thi chính thức.
+  <br />✅ Nhận điểm & giải thích chi tiết từng câu.
+  <br />✅ Phân tích điểm mạnh, yếu và lộ trình cải thiện điểm số.
+  <br />✅ Làm quen với thời gian, cách làm bài,... và sẵn sàng tâm lý chinh phục kỳ thi.
+  
+  <br /><br />🎯 Đề thi do đội ngũ giáo viên cốt cán biên soạn, bám sát ma trận đề thi vào 10 của Sở GD&ĐT Phú Thọ.
+  
+  <br /><br />💥 <strong>Đặc biệt:</strong> Chia sẻ để nhận <strong>GIẢM 10% PHÍ THI THỬ</strong> cho mỗi lượt giới thiệu thành công!
+  
+  <br />👇 <strong>Cách thức đơn giản:</strong>
+  <br />1️⃣ Truy cập Tường Nhà trên <a href="https://quiz.successlink.net" target="_blank" rel="noopener noreferrer">quiz.successlink.net</a>
+  <br />2️⃣ Sao chép link giới thiệu cá nhân
+  <br />3️⃣ Chia sẻ với bạn bè hoặc các nhóm học sinh, mạng xã hội
+  <br /><br />💰 Phí thi thử là 100K, phí này nhằm chi trả cho công tác ra đề, chấm chữa của thầy cô và vận hành hệ thống.
+  
+  <br /><br />🚀 <strong>Cơ hội vàng:</strong> Vừa ôn luyện nghiêm túc, vừa có thể lan tỏa giá trị. Đừng bỏ lỡ!
   </Modal.Body>
       <Modal.Footer>
         <Button variant="primary" onClick={handleClose}>
