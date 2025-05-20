@@ -1,8 +1,28 @@
 const express = require('express');
 const router = express.Router();
-
+const { generatePaymentLink } = require("../helpers/helpers");
 const { validateSignature } = require("../helpers/helpers");
 
+
+router.post('/createpayment', async (req, res) => {
+  try {
+       const { amount, description } = req.body;  
+         if (!amount || !description) {
+    return res.status(400).json({ error: "Amount and description are required" });
+  }
+    try {
+    const paymentLink = generatePaymentLink(amount, description);
+       res
+      .status(201)
+      .json({ message: 'link payment created successfully',link: paymentLink });
+  } catch (error) {
+    res.status(500).json({ error: "Failed to generate payment link" });
+  }
+ 
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 router.post('/payment', async (req, res) => {
   try {
   
