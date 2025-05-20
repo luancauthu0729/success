@@ -1,12 +1,85 @@
 const express = require('express');
 const router = express.Router();
 
+const { validateSignature } = require("../helpers/helpers");
 
 router.post('/payment', async (req, res) => {
   try {
   
   console.log(req.body)
-   
+    const { result, checksum } = req.body;
+
+    if (!result || !checksum) {
+        return res.status(400).json({ success: false, error: "Thiếu tham số cần thiết." });
+    }
+
+    // Khóa checksum để xác thực
+    const CHECKSUM_KEY = "R0AeEzbybiEpiVChm1NLqy80EuhDOzod";
+
+    // Xác minh tính hợp lệ của checksum
+    const isValid = validateSignature(result, checksum, CHECKSUM_KEY);
+    if (!isValid) {
+        return res.status(400).json({ success: false, error: "Checksum không hợp lệ." });
+    }
+
+    // Giải mã và parse dữ liệu từ `result`
+    let transactionData;
+    try {
+        const decodedResult = Buffer.from(result, "base64").toString();
+        transactionData = JSON.parse(decodedResult);
+    } catch (error) {
+        return res.status(400).json({ success: false, error: "Dữ liệu result không hợp lệ." });
+    }
+
+    // Kiểm tra trạng thái giao dịch
+    const transactionStatus = parseInt(transactionData.status, 10);
+
+    let statusDescription;
+    switch (transactionStatus) {
+        case 5:
+            statusDescription = "Giao dịch thành công.";
+            break;
+        case 6:
+            statusDescription = "Giao dịch thất bại.";
+            break;
+        case 8:
+            statusDescription = "Giao dịch bị hủy.";
+            break;
+        case 9:
+            statusDescription = "Giao dịch bị từ chối.";
+            break;
+        case 2:
+            statusDescription = "Giao dịch đang xử lý.";
+            break;
+        case 3:
+            statusDescription = "Giao dịch đang chờ kiểm tra.";
+            break;
+        case 16:
+            statusDescription = "Giao dịch đã nhận tiền.";
+            break;
+        default:
+            statusDescription = "Trạng thái không xác định.";
+    }
+
+    // Nếu có mã lỗi, xử lý mã lỗi để giải thích thêm
+    if (transactionData.error_code) {
+        const errorCode = transactionData.error_code;
+        statusDescription += ` ${errorCode!='000'?`Mã lỗi: ${errorCode}`:''} - ${mapErrorCodeToMessage(errorCode)}`;
+    }
+
+    // Trả kết quả về FE
+    console.log({
+       success: transactionStatus === 5,
+         status: transactionStatus,
+      description: statusDescription,
+        data: transactionData,
+ })
+    // res.json({
+    //     success: transactionStatus === 5,
+    //     status: transactionStatus,
+    //     description: statusDescription,
+    //     data: transactionData,
+    // });
   return  res.status(200).json({status:'success'});
 
   } catch (e) {
@@ -14,8 +87,28 @@ router.post('/payment', async (req, res) => {
     res.status(500).json({ message: e.message });
   }
 });
-
-
-
+/**
+ * Hàm map mã lỗi sang thông báo cụ thể
+ * @param {string} errorCode
+ * @returns {string}
+ */
+function mapErrorCodeToMessage(errorCode) {
+    const errorMessages = {
+        "000": "Giao dịch thành công",
+        "100": "Sai mật khẩu OTP",
+        "101": "OTP đã hết hiệu lực",
+        "105": "Giao dịch bị hủy",
+        "108": "Giao dịch bị từ chối do cài đặt thanh toán",
+        "210": "Tài khoản không đủ tiền",
+        "222": "Lỗi không xác định từ nhà cung cấp",
+        "312": "Lỗi checksum",
+        "400": "Thẻ tín dụng có vấn đề",
+        "600": "Tạo tài khoản Virtual Account thành công",
+        "700": "Giao dịch bị hủy bởi người dùng",
+        "999": "Giao dịch đang xử lý",
+        // Add more error codes as needed
+    };
+    return errorMessages[errorCode] || "Mã lỗi không xác định.";
+}
 
 module.exports = router;
