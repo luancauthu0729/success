@@ -103,7 +103,7 @@ router.post('/payment', async (req, res) => {
      const studentId = transactionData.description.split("-")[0];
      const classId = transactionData.description.split("-")[1]; // Lấy studentId từ body của request
       // Lấy studentId từ body của request
-     const code =  transactionData.description.split("-")[3]; // Lấy code từ req.user.code
+     const code =  transactionData.description.split("-")[2]; // Lấy code từ req.user.code
      console.log(studentId)
           console.log(classId)
                console.log(code)
