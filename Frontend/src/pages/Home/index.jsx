@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './home.css';
 import { Modal, Button } from 'react-bootstrap';
+import axios from '../../utils/axios';
 const Home = () => {
   const navigate = useNavigate();
   const signupbtn = () => {
     navigate('/signup');
   };
+  
   const [show, setShow] = useState(true);
   const handleClose = () => setShow(false);
   return (
@@ -50,10 +52,27 @@ const Home = () => {
         </p>
 
         <div className="signup-box">
-          { localStorage.getItem('token')?  <button className="signup-btn" onClick={() => {
-                navigate('/category');
+          { localStorage.getItem('token')?  <button className="signup-btn" onClick={ async () => {
+         const token = localStorage.getItem('token');
+  
+          if (!token) {
+            console.error('Token  is missing');
+            return;
+          }
+  
+          const response = await axios.post(
+            `/dev/createpayment`,{
+              amount:99000,
+              description:''
+            },
+            {
+              headers: { Authorization: `Bearer ${token}` },
+            }
+          );
+           window.open(response.data.link, '_blank');
+                
               }}>
-            Vào Ngay Bộ đề Miễn phí
+            Thi Thử Như Thi Thật
           </button>:  
           <>
             <button className="signup-btn" onClick={signupbtn}>

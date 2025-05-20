@@ -2,11 +2,13 @@ const express = require('express');
 const router = express.Router();
 const { generatePaymentLink } = require("../helpers/helpers");
 const { validateSignature } = require("../helpers/helpers");
+const checktoken = require('../middleware/check-token');
 
 
-router.post('/createpayment', async (req, res) => {
+router.post('/createpayment',checktoken, async (req, res) => {
   try {
-       const { amount, description } = req.body;  
+         
+       const { amount=99000, description=`${req.user.userId}-682b39d90ff2604db624a8c5` } = req.body;  
          if (!amount || !description) {
     return res.status(400).json({ error: "Amount and description are required" });
   }
