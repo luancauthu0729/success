@@ -27,7 +27,7 @@ router.post('/createpayment',checktoken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-router.post('/payment', async (req, res) => {
+router.post('/payment',checktoken, async (req, res) => {
   try {
   
   console.log(req.body)
@@ -142,7 +142,7 @@ router.post('/payment', async (req, res) => {
  
    } catch (e) {
      console.log(e)
-     res.status(500).json({ message: e.message });
+  return   res.status(500).json({ message: e.message });
    }
     // res.json({
     //     success: transactionStatus === 5,
@@ -154,7 +154,7 @@ router.post('/payment', async (req, res) => {
 
   } catch (e) {
     console.log(e)
-    res.status(500).json({ message: e.message });
+   return res.status(500).json({ message: e.message });
   }
 });
 /**
