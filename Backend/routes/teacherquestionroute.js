@@ -134,7 +134,7 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
     const groupMetas = [];
     
     for (let i = 0; i < category.groupIds.length; i++) {
-      const { groupId, value } = category.groupIds[i];
+      const { groupId, value ,shuffer} = category.groupIds[i];
       const groupMeta = await groupQuestion.findById(groupId).lean();
       if (!groupMeta) continue;
     
@@ -151,6 +151,7 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
         index: i,
         groupId,
         value,
+        shuffer,
         groupMeta
       });
     }
@@ -182,7 +183,7 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
 
     // Bước 3: Duyệt lại theo thứ tự và lấy câu hỏi
     for (const groupData of groupMetas) {
-      const { index, groupId, value, groupMeta } = groupData;
+      const { index, groupId, value, groupMeta ,shuffer} = groupData;
     
       // Bỏ qua các group type=1, type=2, type=3 không được chọn
       if (groupMeta.type === 1 && index !== selectedTypeIndexes.type1) {
@@ -194,11 +195,19 @@ router.get('/studentquestions/:categoryId', checkToken, async (req, res) => {
       if (groupMeta.type === 3 && index !== selectedTypeIndexes.type3) {
         continue;
       }
-    
-      const groupQuestions = await Question.aggregate([
+let groupQuestions=[]
+      if(shuffer){
+             groupQuestions = await Question.aggregate([
         { $match: { groupId } },
         { $sample: { size: value } }
       ]);
+    
+      }else{
+     groupQuestions = await Question.aggregate([
+     { $match: { groupId } },
+     { $limit: value }
+    ]); }
+    
     
       // Thêm thông tin type và comprehension cho câu hỏi
       if (groupMeta.type === 1 && groupMeta.comprehension) {

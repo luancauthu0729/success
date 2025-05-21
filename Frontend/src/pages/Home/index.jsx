@@ -14,30 +14,82 @@ const Home = () => {
   return (
     <div className="home">
        <Modal show={show} onHide={handleClose} centered size="lg">
-      <Modal.Header closeButton>
-      <Modal.Title>🔥THI THỬ ONLINE - CHUẨN NHƯ THI THẬT! 📚✨</Modal.Title>
-      </Modal.Header>
-      <Modal.Body>
- Bạn sẽ được:
-  <br />✅ Trải nghiệm đề thi thử như thi thật khác hoàn toàn các đề tự luyện trước đó.
-  <br />✅ Đánh giá chính xác năng lực so với đề thi chính thức.
-  <br />✅ Nhận điểm & giải thích chi tiết từng câu.
-  <br />✅ Phân tích điểm mạnh, yếu và lộ trình cải thiện điểm số.
-  <br />✅ Làm quen với thời gian, cách làm bài,... và sẵn sàng tâm lý chinh phục kỳ thi.
-  
-  <br /><br />🎯 Đề thi do đội ngũ giáo viên cốt cán biên soạn, bám sát ma trận đề thi vào 10 của Sở GD&ĐT Phú Thọ.
-  
-  <br /><br />💥 <strong>Đặc biệt:</strong> Chia sẻ để nhận <strong>GIẢM 10% PHÍ THI THỬ</strong> cho mỗi lượt giới thiệu thành công!
-  
-  <br />👇 <strong>Cách thức đơn giản:</strong>
-  <br />1️⃣ Truy cập Tường Nhà trên <a href="https://quiz.successlink.net" target="_blank" rel="noopener noreferrer">quiz.successlink.net</a>
-  <br />2️⃣ Sao chép link giới thiệu cá nhân
-  <br />3️⃣ Chia sẻ với bạn bè hoặc các nhóm học sinh, mạng xã hội
-  <br /><br />💰 Phí thi thử là 100K, phí này nhằm chi trả cho công tác ra đề, chấm chữa của thầy cô và vận hành hệ thống.
-  
-  <br /><br />🚀 <strong>Cơ hội vàng:</strong> Vừa ôn luyện nghiêm túc, vừa có thể lan tỏa giá trị. Đừng bỏ lỡ!
-  </Modal.Body>
+ <Modal.Header closeButton>
+  <Modal.Title>
+    🔥 ĐỘT PHÁ ĐIỂM SỐ TIẾNG ANH VÀO 10! THI THỬ ONLINE - CHUẨN NHƯ THI THẬT! 📚✨
+  </Modal.Title>
+</Modal.Header>
+
+<Modal.Body>
+  <p><strong>Bạn sẽ được trải nghiệm:</strong></p>
+  <ul>
+    <li>✅ Đề thi thử mô phỏng <strong>chuẩn như thi thật</strong>, khác biệt hoàn toàn so với các đề tự luyện.</li>
+    <li>✅ <strong>Đánh giá chính xác năng lực</strong> so với đề thi chính thức.</li>
+    <li>✅ Nhận <strong>kết quả điểm số</strong> kèm <strong>giải thích chi tiết từng câu hỏi</strong>.</li>
+    <li>✅ Phân tích điểm mạnh, điểm yếu & gợi ý <strong>lộ trình cải thiện điểm số hiệu quả</strong>.</li>
+    <li>✅ Làm quen với <strong>áp lực thời gian</strong>, <strong>chiến thuật làm bài</strong> và <strong>sẵn sàng tâm lý thi thật</strong>.</li>
+  </ul>
+
+  <p>🎯 <strong>Đề thi do đội ngũ giáo viên cốt cán biên soạn</strong>, bám sát <strong>ma trận đề thi vào 10 của Sở GD&ĐT Phú Thọ</strong>.</p>
+
+  {/* <hr /> */}
+
+  <p>💥 <strong>Đặc biệt:</strong> Nhận <strong>GIẢM 10% PHÍ THI THỬ</strong> cho <strong>mỗi lượt chia sẻ thành công!</strong></p>
+
+  <p><strong>👇 Cách thức rất đơn giản:</strong></p>
+  <ol>
+    <li>🔗 Truy cập <a href="https://quiz.successlink.net" target="_blank" rel="noopener noreferrer"><strong>Tường Nhà</strong> tại quiz.successlink.net</a></li>
+    <li>📋 Sao chép <strong>link giới thiệu cá nhân</strong></li>
+    <li>📣 Chia sẻ tới bạn bè, nhóm học sinh, hoặc lên mạng xã hội</li>
+  </ol>
+
+  <p>💰 <strong>Phí thi thử:</strong> <span style={{ color: 'green' }}>5 lần = 99.000đ</span><br />
+  (Khoản phí này giúp chi trả cho việc ra đề, chấm chữa, phân tích kết quả và duy trì hệ thống.)</p>
+
+  {/* <hr /> */}
+
+  <p>🚀 <strong>Cơ hội vàng:</strong> Vừa ôn luyện nghiêm túc, vừa lan tỏa giá trị đến cộng đồng học sinh. <br /> <strong>Đừng bỏ lỡ!</strong></p>
+</Modal.Body>
+
       <Modal.Footer>
+          { localStorage.getItem('token')?  <button className="signup-btn" onClick={ async () => {
+         const token = localStorage.getItem('token');
+  
+          if (!token) {
+            console.error('Token  is missing');
+            return;
+          }
+  
+          const response = await axios.post(
+            `/dev/createpayment`,{
+              amount:99000,
+              description:''
+            },
+            {
+              headers: { Authorization: `Bearer ${token}` },
+            }
+          );
+           window.open(response.data.link, '_blank');
+                
+              }}>
+            Thi Thử Như Thi Thật
+          </button>:  
+          <>
+            <button className="signup-btn" onClick={signupbtn}>
+            Đăng ký miễn phí
+          </button>
+            {/* <div className="teacher-btn">
+            <span
+              onClick={() => {
+                navigate('/teacherlogin');
+              }}
+            >
+              Tôi là Giáo Viên
+            </span>
+          </div> */}
+          </>
+        
+          }
         <Button variant="primary" onClick={handleClose}>
           Đã hiểu
         </Button>

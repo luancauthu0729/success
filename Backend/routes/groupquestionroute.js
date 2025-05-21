@@ -127,10 +127,13 @@ router.get('/category/:categoryId', checkToken, async (req, res) => {
     }
 
     const groupMap = new Map(); // Dùng để lưu groupId -> value
+    const shufferMap = new Map();
     category.groupIds.forEach(item => {
       groupMap.set(item.groupId.toString(), item.value);
     });
-      
+        category.groupIds.forEach(item => {
+      shufferMap.set(item.groupId.toString(), item.shuffer);
+    });
     const groupIds = Array.from(groupMap.keys());
    
     if (groupIds.length === 0) {
@@ -166,9 +169,11 @@ const groups = await groupQuestion.aggregate([
     // Gắn thêm value tương ứng vào từng group
     const groupsWithValue = groups.map(group => {
       const value = groupMap.get(group._id.toString());
+      const shuffer =shufferMap.get(group._id.toString())
       return {
         ...group,
-        value
+        value,
+        shuffer
       };
     });
     const results = await Promise.all(

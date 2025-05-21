@@ -281,7 +281,7 @@ const StudentExam = () => {
         category: category,
         categoryId:categoryId,
         questions
-      },  {
+      },     {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

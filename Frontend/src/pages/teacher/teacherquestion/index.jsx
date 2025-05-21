@@ -19,6 +19,17 @@ const QuestionManagement = () => {
         )
       );
     };
+       const handleInputCheckChange = (groupId, newValue) => {
+        console.log(newValue);
+      setGroupsSelect(prevGroups =>
+        prevGroups.map(group =>
+          group._id === groupId
+            ? { ...group, shuffer: newValue } // đảm bảo là số
+            : group
+        )
+      );
+        console.log(groupsSelect);
+    };
   const fetchGroupSelect = async () => {
     try {
       const response = await axios.get(
@@ -68,7 +79,7 @@ const QuestionManagement = () => {
           {
             categoryId,
             groups:groupsSelect.map((i)=>{
-              return {groupId:i._id,value:i.value,type:i.type}
+              return {groupId:i._id,value:i.value,type:i.type,shuffer:i.shuffer}
                 
               }
                 )
@@ -200,6 +211,13 @@ const QuestionManagement = () => {
               handleInputChange(group._id, safeValue)}}
             onClick={(e) => e.stopPropagation()} // tránh bị dính sự kiện onClick của <li>
           />
+     <input
+          type="checkbox"
+         checked={group.shuffer}
+         onChange={(e) => handleInputCheckChange(group._id, e.target.checked)}
+            onClick={(e) => e.stopPropagation()} // tránh bị dính sự kiện onClick của <li>
+ />
+
         </li>
       ))}
     </ul>

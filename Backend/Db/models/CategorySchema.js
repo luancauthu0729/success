@@ -15,6 +15,7 @@ const categorySchema = Schema({
       groupId: { type: String, required: true },
       value: { type: Number, required: true,default:1 },
       type: { type: Number, required: true,default:0 },
+      shuffer:{type:Boolean,require:true,default:false}
     }
   ]
   
