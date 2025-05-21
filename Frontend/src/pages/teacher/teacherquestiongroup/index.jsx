@@ -336,30 +336,32 @@ const handleImageUpload = async (e) => {
         return cleanRow;
       });
 
-      formattedData.forEach(async (question) => {
-        try {
-          await axios.post(
-            '/teacherquestions/add/' + groupId,
-            {
-              groupId,
-              groupName,
-              question: question.question,
-              options: question.options,
-              correctanswer: question.correctanswer,
-              explanation: question.explanation,
-              type:question.type
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-              },
-            }
-          );
-          fetchQuestions(); // Refresh the list after adding the question
-        } catch (err) {
-          console.error('Failed to save question from Excel', err);
+ (async () => {
+  for (const question of formattedData) {
+    try {
+      await axios.post(
+        '/teacherquestions/add/' + groupId,
+        {
+          groupId,
+          groupName,
+          question: question.question,
+          options: question.options,
+          correctanswer: question.correctanswer,
+          explanation: question.explanation,
+          type: question.type
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
         }
-      });
+      );
+    } catch (err) {
+      console.error('Failed to save question from Excel', err);
+    }
+  }
+  fetchQuestions(); // Gọi sau khi tất cả đã upload xong
+})();
     };
 
     // Đọc file dưới dạng nhị phân
