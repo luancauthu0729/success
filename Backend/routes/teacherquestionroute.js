@@ -244,7 +244,160 @@ let groupQuestions=[]
     return res.status(500).json({ message: err.message });
   }
 });
+router.get('/studentexams/:categoryId', checkToken, async (req, res) => {
+  try {
+    // Lấy role và ID của user
+    const userId = req.user.userId;
+    const userRole = req.user.role;
 
+    // Nếu là giáo viên, lấy `code` từ token, nếu là học sinh thì lấy từ DB
+    const code = userRole === 'teacher' 
+      ? req.user.code 
+      : (await Student.findById(userId)).instituteCode;
+
+    // Tìm thông tin category
+    const category = await Categorys.findOne({ 
+      _id: req.params.categoryId, 
+    });
+    if (!category) {
+      return res.status(404).json({ message: "Category không tồn tại hoặc bạn không có quyền truy cập." });
+    }
+
+    // Tìm lớp chứa category đó
+    const classData = await classes.findOne({ _id: category.classId });
+
+    if (!classData) {
+      return res.status(404).json({ message: "Không tìm thấy lớp học liên quan đến category này." });
+    }
+
+    // Nếu user là học sinh, kiểm tra xem có trong lớp không
+    if (!classData.studentIds.includes(userId)) {
+      return res.status(403).json({ message: "Bạn không thuộc lớp học chứa category này." });
+    }
+
+    const questions = [];
+    const typeGroupIndexes = {
+      type1: [],  // Lưu index cho type=1
+      type2: [],  // Lưu index cho type=2
+      type3: []   // Lưu index cho type=3
+    };
+
+    // Bước 1: Duyệt qua groupIds theo thứ tự và phân loại
+    const groupMetas = [];
+    
+    for (let i = 0; i < category.groupIds.length; i++) {
+      const { groupId, value ,shuffer} = category.groupIds[i];
+      const groupMeta = await groupQuestion.findById(groupId).lean();
+      if (!groupMeta) continue;
+    
+      // Phân loại theo type
+      if (groupMeta.type === 1) {
+        typeGroupIndexes.type1.push(i);  // Lưu lại vị trí của group type=1
+      } else if (groupMeta.type === 2) {
+        typeGroupIndexes.type2.push(i);  // Lưu lại vị trí của group type=2
+      } else if (groupMeta.type === 3) {
+        typeGroupIndexes.type3.push(i);  // Lưu lại vị trí của group type=3
+      }
+    
+      groupMetas.push({
+        index: i,
+        groupId,
+        value,
+        shuffer,
+        groupMeta
+      });
+    }
+
+    // Bước 2: Random chọn duy nhất 1 group cho từng loại type nếu có nhiều
+    let selectedTypeIndexes = {
+      type1: null,
+      type2: null,
+      type3: null
+    };
+
+    // Random cho type 1
+    if (typeGroupIndexes.type1.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type1.length);
+      selectedTypeIndexes.type1 = typeGroupIndexes.type1[randomIndex];
+    }
+
+    // Random cho type 2
+    if (typeGroupIndexes.type2.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type2.length);
+      selectedTypeIndexes.type2 = typeGroupIndexes.type2[randomIndex];
+    }
+
+    // Random cho type 3
+    if (typeGroupIndexes.type3.length > 0) {
+      const randomIndex = Math.floor(Math.random() * typeGroupIndexes.type3.length);
+      selectedTypeIndexes.type3 = typeGroupIndexes.type3[randomIndex];
+    }
+
+    // Bước 3: Duyệt lại theo thứ tự và lấy câu hỏi
+    for (const groupData of groupMetas) {
+      const { index, groupId, value, groupMeta ,shuffer} = groupData;
+    
+      // Bỏ qua các group type=1, type=2, type=3 không được chọn
+      if (groupMeta.type === 1 && index !== selectedTypeIndexes.type1) {
+        continue;
+      }
+      if (groupMeta.type === 2 && index !== selectedTypeIndexes.type2) {
+        continue;
+      }
+      if (groupMeta.type === 3 && index !== selectedTypeIndexes.type3) {
+        continue;
+      }
+let groupQuestions=[]
+    if (shuffer) {
+  groupQuestions = await Question.aggregate([
+    { $match: { groupId } },
+    { $sample: { size: value } },
+    { $project: { correctanswer: 0 } } // bỏ trường correctanswer
+  ]);
+} else {
+  groupQuestions = await Question.aggregate([
+    { $match: { groupId } },
+    { $limit: value },
+    { $project: { correctanswer: 0 } } // bỏ trường correctanswer
+  ]);
+}
+    
+    
+      // Thêm thông tin type và comprehension cho câu hỏi
+      if (groupMeta.type === 1 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+      if (groupMeta.type === 2 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+      if (groupMeta.type === 3 && groupMeta.comprehension) {
+        groupQuestions.forEach(q => {
+          q.comprehension = groupMeta.comprehension;
+          q.typeGroup = groupMeta.type;
+        });
+      }
+
+      // Thêm thông tin type cho câu hỏi của type 2 và type 3
+      if (groupMeta.type === 2 || groupMeta.type === 3) {
+        groupQuestions.forEach(q => {
+          q.typeGroup = groupMeta.type;
+        });
+      }
+    
+      questions.push(...groupQuestions);
+    }
+    
+    return res.json({questions,durationInSeconds:category.durationInSeconds});
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
+  }
+});
 router.post('/score',checkToken, async (req, res) => {
   try {
     const { username, answers, category,categoryId ,questions} = req.body;

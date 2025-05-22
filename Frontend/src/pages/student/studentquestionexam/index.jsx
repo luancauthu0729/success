@@ -179,7 +179,7 @@ useEffect(() => {
         }
 
         const response = await axios.get(
-          `/teacherquestions/studentquestions/${categoryId}`,
+          `/teacherquestions/studentexams/${categoryId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
