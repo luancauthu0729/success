@@ -352,13 +352,13 @@ let groupQuestions=[]
   groupQuestions = await Question.aggregate([
     { $match: { groupId } },
     { $sample: { size: value } },
-    { $project: { correctanswer: 0 } } // bỏ trường correctanswer
+    { $project: { correctanswer: 0,explanation:0 } } // bỏ trường correctanswer
   ]);
 } else {
   groupQuestions = await Question.aggregate([
     { $match: { groupId } },
     { $limit: value },
-    { $project: { correctanswer: 0 } } // bỏ trường correctanswer
+    { $project: { correctanswer: 0 ,explanation:0} } // bỏ trường correctanswer
   ]);
 }
     
