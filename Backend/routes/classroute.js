@@ -67,6 +67,16 @@ router.get('/all', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+function timeAgoShort(date) {
+  const seconds = Math.floor((Date.now() - new Date(date)) / 1000);
+  if (seconds < 60) return `${seconds} giây`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} phút`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} giờ`;
+  const days = Math.floor(hours / 24);
+  return `${days} ngày`;
+}
 router.get('/eva/:classId', checkToken, async (req, res) => {
   try {
     // const StudentSignUpData = await StudentSignUp.findById(req.user.userId);
@@ -80,8 +90,13 @@ router.get('/eva/:classId', checkToken, async (req, res) => {
     const categoryData = await category.find({classId:req.params.classId})
  
      const categoryids = categoryData.map(i=>i._id.toString())
-        console.log("id",categoryids)
-     const data = QuizEvaluationData.filter(i=>categoryids.includes(i.categoryId));
+    const data = QuizEvaluationData
+  .filter(i => categoryids.includes(i.categoryId))
+  .sort((b, a) => a.createdAt - b.createdAt)
+  .map(item => ({
+    ...item,
+    time: timeAgoShort(item.createdAt),
+  }));
     res.status(200).json(data);
   } catch (err) {
     res.status(500).json({ message: err.message });

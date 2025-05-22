@@ -258,7 +258,7 @@ router.post('/score',checkToken, async (req, res) => {
     let dataEve = []
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
-    
+       let checkCorret =false;
       if (question &&   question.correctanswer.toLowerCase().replace(/\s+/g, '').split('|').includes(answer.selectedoption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
       .replace(/<\/?(i|em)>/gi, '')  
       .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase())) {
@@ -267,8 +267,9 @@ router.post('/score',checkToken, async (req, res) => {
         if(correctanswer==totalQuest){
           score=totalScore;
         }
+        checkCorret=true;
       }
-      dataEve.push({question:question.question,answer:question.explanation,answerSelect:answer.selectedoption})
+      dataEve.push({question:question.question,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
     }
 
   const record = await QuizEvaluationSchema.create({ studentId, quiz:dataEve,categoryId });
@@ -278,7 +279,7 @@ router.post('/score',checkToken, async (req, res) => {
       // (tuỳ chọn) delay mô phỏng chờ lâu
       // await delay(1000);
 
-      const evaluation = await evaluateQuiz(dataEve);
+      const evaluation = await evaluateQuiz(dataEve,cateData.category);
       await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
         evaluation,
         status: "done",

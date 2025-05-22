@@ -7,6 +7,7 @@ import Loading from '../../loading/index'; // Giả sử bạn có một compone
 import { Globe, Question ,BookOpen} from 'phosphor-react';
 import { Button, Modal, Pagination } from 'react-bootstrap';
 import { Howl } from 'howler';
+import ProgressBar from 'react-bootstrap/ProgressBar';
 const StudentExam = () => {
   const { categoryId,category } = useParams();
   const [timeLeft, setTimeLeft] = useState(0);
@@ -131,33 +132,43 @@ const StudentExam = () => {
 //     window.removeEventListener('blur', handleBlur);
 //   };
 // }, []);
- useEffect(() => {
-    const showAlert = (message) => {
-      if (isAlertingRef.current) return;
+//  useEffect(() => {
+//     const showAlert = (message) => {
+//       if (isAlertingRef.current) return;
 
-      isAlertingRef.current = true;
-      alert(message); // blocking => chỉ hiển thị 1 alert tại một thời điểm
-      isAlertingRef.current = false;
-    };
+//       isAlertingRef.current = true;
+//       alert(message); // blocking => chỉ hiển thị 1 alert tại một thời điểm
+//       isAlertingRef.current = false;
+//     };
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        showAlert("⚠️ Bạn đã rời khỏi màn hình! Vui lòng không chuyển tab khi đang làm bài.");
-      }
-    };
+//     const handleVisibilityChange = () => {
+//       if (document.hidden) {
+//         showAlert("⚠️ Bạn đã rời khỏi màn hình! Vui lòng không chuyển tab khi đang làm bài.");
+//       }
+//     };
 
-    const handleBlur = () => {
-      showAlert("⚠️ Bạn đang cố gắng thoát khỏi bài thi?");
-    };
+//     const handleBlur = () => {
+//       showAlert("⚠️ Bạn đang cố gắng thoát khỏi bài thi?");
+//     };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("blur", handleBlur);
+//     document.addEventListener("visibilitychange", handleVisibilityChange);
+//     window.addEventListener("blur", handleBlur);
 
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("blur", handleBlur);
-    };
-  }, []);
+//     return () => {
+//       document.removeEventListener("visibilitychange", handleVisibilityChange);
+//       window.removeEventListener("blur", handleBlur);
+//     };
+//   }, []);
+// useEffect(()=>{
+//   if(questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3)
+//     setShowModalCon(!showModalCon);
+// },[currentQuestion,questions]);
+useEffect(() => {
+  const typeGroup = questions[currentQuestion]?.typeGroup;
+  if (typeGroup === 1 || typeGroup === 2 || typeGroup === 3) {
+    handleClickCon(); // Gọi mở modal
+  }
+}, [currentQuestion]); 
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
@@ -207,26 +218,26 @@ const StudentExam = () => {
         ...answers,
         { questionid: questionId, selectedoption: selectedOption },
       ]);
-   if(feedback){
-    const correctAnswer = questions[currentQuestion].correctanswer;
-    console.log(selectedOption)
-    console.log(questions[currentQuestion])
-    const isCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '').split('|').includes(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
-    .replace(/<\/?(i|em)>/gi, '')  
-    .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase());
-    console.log(correctAnswer.toLowerCase().replace(/\s+/g, '').split('|'))
-    console.log(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
-    .replace(/<\/?(i|em)>/gi, '')  
-    .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase())
-    setIsCorrect(isCorrect)
-    setModalMessage(questions[currentQuestion].explanation);
-    setShowModal(true);
-    if(isCorrect){
-       soundCorrect.play();
-    }else{
-      soundInCorrect.play();
-    }
-   }
+  //  if(feedback){
+  //   const correctAnswer = questions[currentQuestion].correctanswer;
+  //   console.log(selectedOption)
+  //   console.log(questions[currentQuestion])
+  //   const isCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '').split('|').includes(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
+  //   .replace(/<\/?(i|em)>/gi, '')  
+  //   .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase());
+  //   console.log(correctAnswer.toLowerCase().replace(/\s+/g, '').split('|'))
+  //   console.log(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
+  //   .replace(/<\/?(i|em)>/gi, '')  
+  //   .replace(/<\/?u>/gi, '').replace(' ','').toLowerCase())
+  //   setIsCorrect(isCorrect)
+  //   setModalMessage(questions[currentQuestion].explanation);
+  //   setShowModal(true);
+  //   if(isCorrect){
+  //      soundCorrect.play();
+  //   }else{
+  //     soundInCorrect.play();
+  //   }
+  //  }
 
     // Mở modal khi có đáp án
   
@@ -329,17 +340,28 @@ const StudentExam = () => {
 </div>
       <div className="student-exam-container">
         {/* <h2>{category} Questions</h2> */}
+        <div className='header-container'>
+          <div className='headerCount'>
+            <span>Số lượng câu hỏi</span>
+            <p style={{color:'white'}} onClick={()=>{setShowModalPagi(true)}}>{currentQuestion + 1}/{questions.length}</p>{' '}
+          </div>
+               <ProgressBar now={60} variant="bg-process"  style={{width:'30%',margin:'auto',background: 'rgba(102, 28, 163, 1)'
+}} />
+        </div>
+       
         <div className="question-section">
+          
           <div className={`question-section-conatiner ${questions[currentQuestion].type==1?'inputvalue':''}`}>
+
           <div >
-        
-          <p onClick={()=>{setShowModalPagi(true)}}>{currentQuestion + 1}/{questions.length}</p>{' '}
+              <p style={{color:'white'}} onClick={()=>{setShowModalPagi(true)}}>{currentQuestion + 1}/{questions.length}</p>{' '}
+      
           <div className="question-section-question">
           <div className={`question-section-question-translate ${holdAnswer?'holdTransalate':hideAnswer?'':'selectedTransalate'}`} onClick={handleClick}>
-          <Globe size={27} />
+          <Globe size={27} style={{color:'black'}} />
             </div>
             {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?(      <div className={`question-section-question-comprehension`} onClick={handleClickCon}>
-      <BookOpen size={27} />
+      <BookOpen size={27} style={{color:'black'}}/>
             </div>):''} 
       
             <MathJax>
@@ -390,7 +412,10 @@ const StudentExam = () => {
               );
             })}
           </div>):(<div className="options-section options-section-inputvalue">
-                 <input onKeyDown={handleKeyDown} onChange={(e)=>setValueInput(e.target.value)} placeholder='Điền đáp án...'></input>
+                 <input onKeyDown={handleKeyDown} onChange={(e)=>{if(!feedback){
+                    handleAnswer(valueInput)
+                 }
+                  setValueInput(e.target.value)}} placeholder='Điền đáp án...'></input>
           </div>)}
         
           </div>
@@ -421,7 +446,7 @@ const StudentExam = () => {
     
         </div>
         </div>
-        <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"   contentClassName='modalcontent' dialogClassName="modaldialog"  keyboard={false}>
+        {/* <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"   contentClassName='modalcontent' dialogClassName="modaldialog"  keyboard={false}>
         <Modal.Header>
           <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>{isCorrect?'Đúng!':'Sai!'}</Modal.Title>
         </Modal.Header >
@@ -443,8 +468,8 @@ const StudentExam = () => {
               </div>
             </MathJax>
           {/* <p>{modalMessage}</p> */}
-        </Modal.Body>
-        <Modal.Footer >
+        {/* </Modal.Body> */} 
+        {/* <Modal.Footer >
           <Button variant="secondary"  disabled={currentQuestion + 1 === questions.length} onClick={() => {setShowModal(false) ;handleNext()
            }}>
             Tiếp
@@ -455,7 +480,7 @@ const StudentExam = () => {
             </Button>
           )}
         </Modal.Footer>
-      </Modal>
+      </Modal> */}
     {questions[currentQuestion].typeGroup==1||questions[currentQuestion].typeGroup==2||questions[currentQuestion].typeGroup==3?( <Modal show={showModalCon} onHide={() => setShowModalCon(false)}    contentClassName='modalcontent2' dialogClassName="modaldialog">
         <Modal.Header>
           <Modal.Title style={isCorrect?{'color':'green'}:{'color':'red'}}>Đọc đoạn văn</Modal.Title>

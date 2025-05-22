@@ -38,9 +38,9 @@ const StudentScore = () => {
   return (
     <div className="scorePage-body">
       <div className="scorePage-container">
-        <h1>Quiz Completed!</h1>
+        <h1 className='gradient-text'>Chúc Mừng Bạn Đã Hoàn Thành Bài Thi!</h1>
         <div className="scorePage-details">
-          <p>
+          {/* <p>
             <strong>Category:</strong> {category}
           </p>
           <p>
@@ -54,7 +54,26 @@ const StudentScore = () => {
           </p>
           <p>
             <strong>Total Correct: </strong> {correctanswer}
-          </p>
+          </p> */}
+          <div className="circle-score">
+  <div className="text">
+    <div className="label">Điểm</div>
+    <div className="score">{score}/{totalScore}</div>
+  </div>
+      
+</div>
+<div>
+  <div className="result-row">
+  <span className="dot green"></span>
+  <span><b>({correctanswer})</b> Đúng</span>
+</div>
+
+<div className="result-row">
+  <span className="dot red"></span>
+  <span><b>({totalQuest-correctanswer})</b> Sai</span>
+</div>
+
+</div>
         </div>
         <div className="scorePage-buttons-container">
         <div className="scorePage-buttons">

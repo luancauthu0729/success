@@ -409,8 +409,8 @@ const StudentClass = () => {
         <div className="dashboard-flex">
           <section className="dashboard-card quizzes">
             <h2>🔥 Thông Báo </h2>
-              <ListGroup>
-                {evaData.map((item,i)=>(<ListGroup.Item key={i} variant="success" onClick={()=>handleShow(item.evaluation)}>Success</ListGroup.Item>))}
+              <ListGroup style={{height:'200px',overflowY:'scroll'}}>
+                {evaData.map((item,i)=>(<ListGroup.Item key={i} variant="success" onClick={()=>handleShow(item.evaluation)}>Đã có đánh giá của Giáo Viên | {item.time} trước</ListGroup.Item>))}
 
 {/* 
       <ListGroup.Item variant="danger">Danger</ListGroup.Item>

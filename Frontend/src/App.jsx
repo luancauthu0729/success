@@ -50,7 +50,7 @@ const App = () => {
   };
 
   // Kiểm tra nếu route hiện tại là `/studentanswer`
-  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam');
+  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam')||location.pathname.includes('/studentscore');
 
   return (
     <MathJaxContext>
