@@ -410,7 +410,7 @@ const StudentClass = () => {
           <section className="dashboard-card quizzes">
             <h2>🔥 Thông Báo </h2>
               <ListGroup style={{height:'200px',overflowY:'scroll'}}>
-                {evaData.map((item,i)=>(<ListGroup.Item key={i} variant="success" onClick={()=>handleShow(item.evaluation)}>Đã có đánh giá của Giáo Viên | {item.time} trước</ListGroup.Item>))}
+                {evaData.map((item,i)=>(<ListGroup.Item key={i} variant="success" onClick={()=>handleShow(item._doc.evaluation)}>Đã có đánh giá của Giáo Viên | {item.time} trước</ListGroup.Item>))}
 
 {/* 
       <ListGroup.Item variant="danger">Danger</ListGroup.Item>
