@@ -1,8 +1,8 @@
 const crypto = require("crypto");
 const CryptoJS = require("crypto-js");
-const MERCHANT_KEY = "TTzE9z";
-const MERCHANT_SECRET_KEY = "1eTMKhZeauCMd9XfuoaHwtDhWx2D96IzWh4";
-const END_POINT = "https://sand-payment.9pay.vn";
+const MERCHANT_KEY = "ipEDol";
+const MERCHANT_SECRET_KEY = "fqemR7LwSdJRpolAu2MuwHs06jWljzIYyXn";
+const END_POINT = "https://payment.9pay.vn";
 
 function getInvoiceNo(length) {
   let result = "";
@@ -30,7 +30,7 @@ function buildSignature(data, secret) {
 function generatePaymentLink(amount, description) {
   const time = Math.round(Date.now() / 1000);
   const invoiceNo = getInvoiceNo(8);
-  const returnUrl = "http://127.0.0.1:5500/frontend/checksum/checksum.html";
+  const returnUrl = "https://quiz.successlink.net/studentdashboard";
 
   const parameters = {
     merchantKey: MERCHANT_KEY,

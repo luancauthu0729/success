@@ -61,7 +61,7 @@ const Home = () => {
           }
   
           const response = await axios.post(
-            `/dev/createpayment`,{
+            `/prod/createpayment`,{
               amount:99000,
               description:''
             },
@@ -113,7 +113,7 @@ const Home = () => {
           }
   
           const response = await axios.post(
-            `/dev/createpayment`,{
+            `/prod/createpayment`,{
               amount:99000,
               description:''
             },

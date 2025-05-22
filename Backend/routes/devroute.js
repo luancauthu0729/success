@@ -38,7 +38,7 @@ router.post('/payment', async (req, res) => {
     }
 
     // Khóa checksum để xác thực
-    const CHECKSUM_KEY = "R0AeEzbybiEpiVChm1NLqy80EuhDOzod";
+    const CHECKSUM_KEY = "KzbbrvBo4Mq0iPAFCcKQXCS5ofmaxe0l";
 
     // Xác minh tính hợp lệ của checksum
     const isValid = validateSignature(result, checksum, CHECKSUM_KEY);

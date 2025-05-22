@@ -28,5 +28,5 @@ router.use('/class', classRoute);
 router.use('/list', listRoute);
 router.use('/score', scoreRoute);
 router.use('/school',schoolRoute)
-router.use('/dev',devRoute)
+router.use('/prod',devRoute)
 module.exports = router;
