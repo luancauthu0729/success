@@ -345,7 +345,7 @@ useEffect(() => {
             <span>Số lượng câu hỏi</span>
             <p style={{color:'white'}} onClick={()=>{setShowModalPagi(true)}}>{currentQuestion + 1}/{questions.length}</p>{' '}
           </div>
-               <ProgressBar now={60} variant="bg-process"  style={{width:'30%',margin:'auto',background: 'rgba(102, 28, 163, 1)'
+               <ProgressBar now={((currentQuestion + 1)*100)/questions.length} variant="bg-process"  style={{width:'30%',margin:'auto',background: 'rgba(102, 28, 163, 1)'
 }} />
         </div>
        
