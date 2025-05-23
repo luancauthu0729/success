@@ -137,9 +137,18 @@ const StudentQuestion = () => {
     const correctAnswer = questions[currentQuestion].correctanswer;
     console.log(selectedOption)
     console.log(questions[currentQuestion])
-    const isCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '').split('|').includes(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
-    .replace(/<\/?(i|em)>/gi, '')  
-    .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase());
+   const isCorrect = correctAnswer
+  .toLowerCase()
+  .replace(/[^\w\sÀ-ỹ|]/gi, '')       // Bỏ dấu câu nhưng giữ chữ cái và dấu tiếng Việt, giữ dấu |
+  .replace(/\s+/g, '')               // Bỏ khoảng trắng
+  .split('|')
+  .includes(
+    selectedOption
+      .replace(/<\/?(b|strong|i|em|u)>/gi, '')       // Xóa các thẻ HTML
+      .replace(/[^\w\sÀ-ỹ]/gi, '')                   // Xóa dấu câu
+      .replace(/\s+/g, '')                           // Xóa khoảng trắng
+      .toLowerCase()
+  );
     console.log(correctAnswer.toLowerCase().replace(/\s+/g, '').split('|'))
     console.log(selectedOption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
     .replace(/<\/?(i|em)>/gi, '')  

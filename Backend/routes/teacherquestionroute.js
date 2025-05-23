@@ -10,6 +10,7 @@ const path = require('path');
 const QuizEvaluationSchema = require('../Db/models/QuizEvaluationSchema');
 const evaluateQuiz = require('../controllers/chatgpt');
 const router = express.Router();
+const Studentscore = require('../Db/models/ScoreSchema')
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, 'uploads/'); // Thư mục lưu ảnh
@@ -254,7 +255,13 @@ router.get('/studentexams/:categoryId', checkToken, async (req, res) => {
     const code = userRole === 'teacher' 
       ? req.user.code 
       : (await Student.findById(userId)).instituteCode;
-
+ const studentScore = await Studentscore.findOne({ 
+      categoryId: req.params.categoryId, 
+      studentId:userId
+    });
+    if(studentScore){
+       return res.json({questions:[],durationInSeconds:100000,status:409});
+    }
     // Tìm thông tin category
     const category = await Categorys.findOne({ 
       _id: req.params.categoryId, 
@@ -412,16 +419,29 @@ router.post('/score',checkToken, async (req, res) => {
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
        let checkCorret =false;
-      if (question &&   question.correctanswer.toLowerCase().replace(/\s+/g, '').split('|').includes(answer.selectedoption.replace(/<\/?(b|strong)>/gi, '')  // Xóa thẻ in đậm
-      .replace(/<\/?(i|em)>/gi, '')  
-      .replace(/<\/?u>/gi, '').replace(/\s+/g, '').toLowerCase())) {
-        score+=scoreplus;
-        correctanswer++;
-        if(correctanswer==totalQuest){
-          score=totalScore;
-        }
-        checkCorret=true;
-      }
+  if (
+  question &&
+  question.correctanswer
+    .toLowerCase()
+    .replace(/[^\w\sÀ-ỹ|]/gi, '') // Bỏ dấu câu nhưng giữ dấu tiếng Việt và dấu |
+    .replace(/\s+/g, '')
+    .split('|')
+    .includes(
+      answer.selectedoption
+        .replace(/<\/?(b|strong|i|em|u)>/gi, '')   // Xóa thẻ HTML
+        .replace(/[^\w\sÀ-ỹ]/gi, '')               // Xóa dấu câu
+        .replace(/\s+/g, '')
+        .toLowerCase()
+    )
+) {
+  score += scoreplus;
+  correctanswer++;
+  if (correctanswer == totalQuest) {
+    score = totalScore;
+  }
+  checkCorret = true;
+}
+
       dataEve.push({question:question.question,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
     }
 

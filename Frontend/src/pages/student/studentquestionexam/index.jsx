@@ -17,6 +17,7 @@ const StudentExam = () => {
   const [answers, setAnswers] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState([]);
+    const [notAgain, setNotAgain] = useState(false);
   const [loading, setLoading] = useState(true); // Thêm trạng thái loading
   const  [hideAnswer,setHideAnswer] = useState(true);
   const  [holdAnswer,setHoldAnswer] = useState(false);
@@ -192,7 +193,9 @@ useEffect(() => {
             headers: { Authorization: `Bearer ${token}` },
           }
         );
+   
         setDurationInSeconds(response.data.durationInSeconds)
+        setNotAgain(response.data.status===409?true:false)
         setQuestions(shuffle?shuffleArray(response.data.questions):response.data.questions);
         setTimeout(()=>{
           setLoading(false);
@@ -326,6 +329,14 @@ useEffect(() => {
   if (loading) {
     return <Loading />; // Component Loading mà bạn có thể thiết kế riêng hoặc sử dụng thư viện
   }
+  if(notAgain){
+
+              return (
+      <div className="loading-container">
+        <p className="loading-message">Bạn đã hoàn thành bài kiểm tra này rồi...</p>
+      </div>
+    );
+        }
   if (!questions.length) {
     return (
       <div className="loading-container">
