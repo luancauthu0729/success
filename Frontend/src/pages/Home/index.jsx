@@ -21,34 +21,37 @@ const Home = () => {
 </Modal.Header>
 
 <Modal.Body>
+  <p><strong>📌 Theo nguyện vọng của đông đảo học sinh và từ nhu cầu thực tiễn ôn luyện, thầy cô chính thức tổ chức:</strong></p>
+  <h5 style={{ color: '#d63384' }}>🎯 KỲ THI THỬ ONLINE - MÔ PHỎNG CHUẨN NHƯ THI THẬT</h5>
+
   <p><strong>Bạn sẽ được trải nghiệm:</strong></p>
   <ul>
     <li>✅ Đề thi thử mô phỏng <strong>chuẩn như thi thật</strong>, khác biệt hoàn toàn so với các đề tự luyện.</li>
     <li>✅ <strong>Đánh giá chính xác năng lực</strong> so với đề thi chính thức.</li>
     <li>✅ Nhận <strong>kết quả điểm số</strong> kèm <strong>giải thích chi tiết từng câu hỏi</strong>.</li>
-    <li>✅ Phân tích điểm mạnh, điểm yếu & gợi ý <strong>lộ trình cải thiện điểm số hiệu quả</strong>.</li>
+    <li>✅ Phân tích <strong>điểm mạnh - điểm yếu</strong> và gợi ý <strong>lộ trình cải thiện hiệu quả</strong>.</li>
     <li>✅ Làm quen với <strong>áp lực thời gian</strong>, <strong>chiến thuật làm bài</strong> và <strong>sẵn sàng tâm lý thi thật</strong>.</li>
   </ul>
 
   <p>🎯 <strong>Đề thi do đội ngũ giáo viên cốt cán biên soạn</strong>, bám sát <strong>ma trận đề thi vào 10 của Sở GD&ĐT Phú Thọ</strong>.</p>
 
-  {/* <hr /> */}
 
-  <p>💥 <strong>Đặc biệt:</strong> Nhận <strong>GIẢM 10% PHÍ THI THỬ</strong> cho <strong>mỗi lượt chia sẻ thành công!</strong></p>
+  <p>💥 <strong>Ưu đãi đặc biệt:</strong> <span style={{ color: 'red' }}>GIẢM NGAY 10%</span> phí thi thử <strong>cho mỗi lượt chia sẻ thành công!</strong></p>
 
-  <p><strong>👇 Cách thức rất đơn giản:</strong></p>
+  <p><strong>👇 Cách tham gia rất đơn giản:</strong></p>
   <ol>
     <li>🔗 Truy cập <a href="https://quiz.successlink.net" target="_blank" rel="noopener noreferrer"><strong>Tường Nhà</strong> tại quiz.successlink.net</a></li>
     <li>📋 Sao chép <strong>link giới thiệu cá nhân</strong></li>
-    <li>📣 Chia sẻ tới bạn bè, nhóm học sinh, hoặc lên mạng xã hội</li>
+    <li>📣 Chia sẻ với bạn bè, nhóm học sinh hoặc trên mạng xã hội</li>
   </ol>
 
-  <p>💰 <strong>Phí thi thử:</strong> <span style={{ color: 'green' }}>5 lần = 99.000đ</span><br />
-  (Khoản phí này giúp chi trả cho việc ra đề, chấm chữa, phân tích kết quả và duy trì hệ thống.)</p>
+  <p>💰 <strong>Phí thi thử:</strong> <span style={{ color: 'green', fontWeight: 'bold' }}>Chỉ 99.000đ cho 5 lần</span> <br />
+    (Khoản phí này hỗ trợ công tác ra đề, chấm chữa, phân tích kết quả và duy trì hệ thống.)
+  </p>
 
-  {/* <hr /> */}
 
-  <p>🚀 <strong>Cơ hội vàng:</strong> Vừa ôn luyện nghiêm túc, vừa lan tỏa giá trị đến cộng đồng học sinh. <br /> <strong>Đừng bỏ lỡ!</strong></p>
+  <p>🚀 <strong>Cơ hội vàng:</strong> Bạn đã ôn luyện nghiêm túc, giờ là lúc <strong>kiểm tra xem mình đang ở đâu</strong>!<br />
+  Rất nhiều bạn đã và đang tham gia — <strong>Đừng bỏ lỡ!</strong></p>
 </Modal.Body>
 
       <Modal.Footer>
