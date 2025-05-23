@@ -432,7 +432,7 @@ router.post('/score',checkToken, async (req, res) => {
       // (tuỳ chọn) delay mô phỏng chờ lâu
       // await delay(1000);
 
-      const evaluation = await evaluateQuiz(dataEve,cateData.category);
+      const evaluation = await evaluateQuiz(dataEve,cateData.category,questions.length);
       await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
         evaluation,
         status: "done",

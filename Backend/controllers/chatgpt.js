@@ -1,8 +1,8 @@
 // evaluateQuiz.js
 const genAI = require("../helpers/gemini");
 
-async function evaluateQuiz(quizResponses,namequiz) {
-  const prompt = generatePrompt(quizResponses,namequiz);
+async function evaluateQuiz(quizResponses,namequiz,totalQuest) {
+  const prompt = generatePrompt(quizResponses,namequiz,totalQuest);
   const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
   
   const result = await model.generateContent(prompt);
@@ -12,8 +12,8 @@ async function evaluateQuiz(quizResponses,namequiz) {
   return text;
 }
 
-function generatePrompt(quiz,namequiz) {
-  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em):\n\n`;
+function generatePrompt(quiz,namequiz,totalQuest) {
+  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em)\n\n - Tổng số câu hỏi là: ${totalQuest}. Sau đây là các câu hỏi mà học sinh làm được: \n\n`;
   quiz.forEach((item, index) => {
     content += `Câu ${index + 1}:\n- Câu hỏi: ${item.question}\n- Đáp án đúng: ${item.answer} \n- Giải Thích của giáo viên cho câu này: ${item.explanation}\n-Câu trả lời của học sinh: ${item.answerSelect} \n-câu này học sinh làm ${item.corret?'Đúng':'sai'} \n\n`;
   });
