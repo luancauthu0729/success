@@ -72,7 +72,14 @@ const Home = () => {
               headers: { Authorization: `Bearer ${token}` },
             }
           );
-           window.open(response.data.link, '_blank');
+             const link = response.data.link;
+
+  // Tạo thẻ <a> ảo để mở link
+  const a = document.createElement('a');
+  a.href = link;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.click();
                 
               }}>
             Thi Thử Như Thi Thật
