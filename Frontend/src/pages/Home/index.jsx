@@ -133,7 +133,16 @@ const Home = () => {
               headers: { Authorization: `Bearer ${token}` },
             }
           );
-           window.open(response.data.link);
+             var linkElement = document.createElement('a');
+    linkElement.id = 'link';
+    window.document.body.appendChild(linkElement);
+      var menuAddress = response.data.link;
+        //window.open(menuAddress);
+
+        // Thanks https://stackoverflow.com/a/44487883
+        var link = document.getElementById('link');
+        link.setAttribute('href', menuAddress);
+        link.click();
                 
               }}>
             Thi Thử Như Thi Thật
