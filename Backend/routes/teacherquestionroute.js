@@ -407,7 +407,7 @@ router.post('/score',checkToken, async (req, res) => {
     const cateData =await Categorys.findById(categoryId)
     const totalScore = cateData.score;
     const totalQuest =  questions.length;
-    const scoreplus = Math.round((totalScore / totalQuest) * 10) / 10;
+    const scoreplus = (totalScore / totalQuest).toFixed(2)
     let dataEve = []
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
