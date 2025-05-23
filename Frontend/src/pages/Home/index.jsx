@@ -82,6 +82,7 @@ const Home = () => {
         // Thanks https://stackoverflow.com/a/44487883
         var link = document.getElementById('link');
         link.setAttribute('href', menuAddress);
+        link.setAttribute('target ', '_blank');
         link.click();
               }}>
             Thi Thử Như Thi Thật
