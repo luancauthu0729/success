@@ -59,6 +59,7 @@ const StudentExam = () => {
   };
   
   const handleSelect = (index) => {
+
     setCurrentQuestion(index);
   };
   const handleKeyDown = (e) => {
@@ -164,10 +165,17 @@ const StudentExam = () => {
 //     setShowModalCon(!showModalCon);
 // },[currentQuestion,questions]);
 useEffect(() => {
-  const typeGroup = questions[currentQuestion]?.typeGroup;
-  if (typeGroup === 1 || typeGroup === 2 || typeGroup === 3) {
-    handleClickCon(); // Gọi mở modal
+  // const typeGroup = questions[currentQuestion]?.typeGroup;
+  // if (typeGroup === 1 || typeGroup === 2 || typeGroup === 3) {
+  //   handleClickCon(); // Gọi mở modal
+  // }
+  const typeQuest =questions[currentQuestion]?.type
+  console.log("cureent")
+  if(typeQuest){
+      console.log("vo chua ?")
+    setValueInput(selectedOptions[currentQuestion]?selectedOptions[currentQuestion]:'')
   }
+  
 }, [currentQuestion]); 
   useEffect(() => {
     const fetchQuestions = async () => {
@@ -412,8 +420,8 @@ useEffect(() => {
               );
             })}
           </div>):(<div className="options-section options-section-inputvalue">
-                 <input onKeyDown={handleKeyDown} onChange={(e)=>{if(!feedback){
-                    handleAnswer(valueInput)
+                 <input onKeyDown={handleKeyDown} value={valueInput} onChange={(e)=>{if(!feedback){
+                    handleAnswer(e.target.value)
                  }
                   setValueInput(e.target.value)}} placeholder='Điền đáp án...'></input>
           </div>)}
