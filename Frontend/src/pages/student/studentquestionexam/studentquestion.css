@@ -557,6 +557,7 @@ color: #ddd;
    .question-section-question {
      width: 100%;
      font-weight: 500;
+     font-size: 15px !important;
      /* height: 250px;
      max-height: 300px; */
    }
@@ -573,6 +574,7 @@ color: #ddd;
   }
   .student-exam-container .option-button{
      padding: 15px 20px;
+     font-size: 12px;
    }
   }
   
