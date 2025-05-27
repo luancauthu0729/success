@@ -2,16 +2,127 @@ const express = require('express');
 const UserSignUp = require('../Db/models/StudentSignUpSchema');
 const checktoken = require('../middleware/check-token');
 const classes = require('../Db/models/ClassSchema');
+const QuizEvaluationSchema = require('../Db/models/QuizEvaluationSchema');
+const UserOnlineTime = require('../Db/models/UserOnlineTime');
+const Score = require('../Db/models/ScoreSchema');
 const router = express.Router();
 
 router.get('/students', checktoken, async (req, res) => {
   try {
-    const response = await UserSignUp.find({ instituteCode: req.user.code });
-    res.status(201).json(response);
+    // 1. Lấy danh sách user theo instituteCode
+    const users = await UserSignUp.find({ instituteCode: req.user.code });
+    const userIds = users.map(user => user._id.toString());
+
+    // 2. Lấy bài làm đã hoàn thành
+    const evaluations = await QuizEvaluationSchema.find({
+      studentId: { $in: userIds },
+      status: 'done',
+    }).select('evaluation studentId createdAt');
+
+    // 3. Tính ngày bắt đầu (7 ngày trước)
+    const startDate = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+
+    // 4. Lấy tổng thời gian online 7 ngày qua
+    const onlineTimes = await UserOnlineTime.aggregate([
+      {
+        $match: {
+          userId: { $in: users.map(u => u._id) },
+          date: { $gte: startDate }
+        }
+      },
+      {
+        $group: {
+          _id: '$userId',
+          totalSeconds: { $sum: '$secondsOnline' }
+        }
+      }
+    ]);
+
+    // Map onlineTime theo userId
+    const onlineTimeMap = {};
+    onlineTimes.forEach(item => {
+      onlineTimeMap[item._id.toString()] = item.totalSeconds;
+    });
+const scores = await Score.aggregate([
+  {
+    $match: { studentId: { $in: userIds } }
+  },
+  {
+    $addFields: {
+      categoryObjId: { $toObjectId: "$categoryId" } // chuyển string thành ObjectId
+    }
+  },
+  {
+    $lookup: {
+      from: "categories",
+      localField: "categoryObjId",
+      foreignField: "_id",
+      as: "categoryInfo"
+    }
+  },
+  {
+    $unwind: {
+      path: "$categoryInfo",
+      preserveNullAndEmptyArrays: true
+    }
+  },
+  {
+    $group: {
+      _id: {
+        studentId: "$studentId",
+        categoryId: "$categoryId"  // vẫn giữ string để dễ map
+      },
+      maxScore: { $max: { $toDouble: "$score" } },
+      minScore: { $min: { $toDouble: "$score" } },
+      categoryName: { $first: "$categoryInfo.category" }
+    }
+  },
+  {
+    $project: {
+      studentId: "$_id.studentId",
+      categoryId: "$_id.categoryId",
+      maxScore: 1,
+      minScore: 1,
+      categoryName: 1
+    }
+  }
+]);
+const scoreMap = {}; // { studentId: [{ categoryId, categoryName, maxScore, minScore }, ...] }
+
+scores.forEach(s => {
+  if (!scoreMap[s.studentId]) {
+    scoreMap[s.studentId] = [];
+  }
+  scoreMap[s.studentId].push({
+    categoryId: s.categoryId,
+    categoryName: s.categoryName || 'Không rõ',
+    maxScore: s.maxScore,
+    minScore: s.minScore
+  });
+});
+
+    // 5. Kết hợp users + evaluations + online time
+  const result = users.map(user => {
+  const userIdStr = user._id.toString();
+  const userEvaluations = evaluations.filter(e => e.studentId === userIdStr);
+  const onlineSeconds = onlineTimeMap[userIdStr] || 0;
+  const scoresByCategory = scoreMap[userIdStr] || [];
+
+  return {
+    ...user.toObject(),
+    evaluations: userEvaluations,
+    onlineTimeLast7Days: onlineSeconds,
+    scoresByCategory
+  };
+});
+
+
+    res.status(201).json(result);
   } catch (e) {
     res.status(500).json(e.message);
   }
 });
+
 router.post('/students', checktoken, async (req, res) => {
   try {
     const studentId = req.body.studentId;

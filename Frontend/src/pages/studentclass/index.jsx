@@ -523,7 +523,7 @@ const StudentClass = () => {
         </Modal.Header>
         <Modal.Body>
         <div style={{ whiteSpace: 'pre-line',margin:'auto',width:'80%' }}>
-  {evaModalData}
+          <div  dangerouslySetInnerHTML={{ __html:evaModalData  }} />
       </div>
        </Modal.Body>
         {/* <Modal.Footer>

@@ -34,6 +34,7 @@ import QuestionGroup from './pages/teacher/teacherquestiongroup';
 import GroupManagement from './pages/teacher/questiongroup';
 import BundleManagement from './pages/teacher/questionbundle';
 import StudentExam from './pages/student/studentquestionexam';
+import useTrackOnlineTime from './components/useTrackOnlineTime';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -51,7 +52,7 @@ const App = () => {
 
   // Kiểm tra nếu route hiện tại là `/studentanswer`
   const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam')||location.pathname.includes('/studentscore');
-
+   useTrackOnlineTime(localStorage.getItem('id'));
   return (
     <MathJaxContext>
       {!hideNav && (

@@ -442,7 +442,7 @@ router.post('/score',checkToken, async (req, res) => {
   checkCorret = true;
 }
 
-      dataEve.push({question:question.question,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
+      dataEve.push({question:question.question,options:question.options,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
     }
 
   const record = await QuizEvaluationSchema.create({ studentId, quiz:dataEve,categoryId });

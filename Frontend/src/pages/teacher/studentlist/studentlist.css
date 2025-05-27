@@ -9,9 +9,9 @@
 
 .student-list-main {
   width: 100%;
-  max-width: 1100px;
+  /* max-width: 1100px; */
   text-align: center;
-  max-height: 600px;
+  /* max-height: 600px; */
   overflow-y: scroll;
 }
 
