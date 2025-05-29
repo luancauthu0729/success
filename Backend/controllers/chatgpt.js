@@ -13,7 +13,7 @@ async function evaluateQuiz(quizResponses,namequiz,totalQuest,totalScore) {
 }
 
 function generatePrompt(quiz,namequiz,totalQuest,totalScore) {
-  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em)\n\n \n  - Tổng số câu hỏi của bài quiz là: ${totalQuest} \n -Sau đây là ${quiz.length}  câu mà học sinh đã làm (có thể đúng hoặc sai): \n\n`;
+  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em)\n\n \n  - Tổng số câu hỏi của bài quiz là: ${totalQuest} \n -Sau đây là ${quiz.length}  câu mà học sinh đã làm (chưa biết đúng sai, đúng hay sai thì nằm ở dưới bài làm chi tiết): \n\n`;
   quiz.forEach((item, index) => {
     content += `Câu ${index + 1}:\n- Câu hỏi: ${item.question}\n - Các options: ${item.options} \n - Loại câu hỏi: ${item.type?'tự luận':'trắc nghiệm'} \n - Đáp án đúng: ${item.answer} \n- Giải Thích của giáo viên cho câu này: ${item.explanation}\n-Câu trả lời của học sinh: ${item.answerSelect} \n-câu này học sinh làm :${item.corret?'Đúng':'sai'} \n\n`;
   });
