@@ -13,9 +13,9 @@ async function evaluateQuiz(quizResponses,namequiz,totalQuest,totalScore) {
 }
 
 function generatePrompt(quiz,namequiz,totalQuest,totalScore) {
-  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em)\n\n \n  - Tổng số câu hỏi của bài quiz là: ${totalQuest} \n -Sau đây là ${quiz.length}  câu mà học sinh đã làm được: \n\n`;
+  let content = `Bạn là một giáo viên chuyên môn. Hãy đánh giá bài quiz có tên là: (${namequiz}) của học sinh dưới đây (xưng hô với học sinh sao cho thân thiện nhất, xưng thầy hoặc cô chọn ngẫu nhiên, và gọi học sinh là em)\n\n \n  - Tổng số câu hỏi của bài quiz là: ${totalQuest} \n -Sau đây là ${quiz.length}  câu mà học sinh đã làm (có thể đúng hoặc sai): \n\n`;
   quiz.forEach((item, index) => {
-    content += `Câu ${index + 1}:\n- Câu hỏi: ${item.question}\n - Các options: ${item.options} \n - Loại câu hỏi: ${item.type?'tự luận':'trắc nghiệm'} \n - Đáp án đúng: ${item.answer} \n- Giải Thích của giáo viên cho câu này: ${item.explanation}\n-Câu trả lời của học sinh: ${item.answerSelect} \n-câu này học sinh làm ${item.corret?'Đúng':'sai'} \n\n`;
+    content += `Câu ${index + 1}:\n- Câu hỏi: ${item.question}\n - Các options: ${item.options} \n - Loại câu hỏi: ${item.type?'tự luận':'trắc nghiệm'} \n - Đáp án đúng: ${item.answer} \n- Giải Thích của giáo viên cho câu này: ${item.explanation}\n-Câu trả lời của học sinh: ${item.answerSelect} \n-câu này học sinh làm :${item.corret?'Đúng':'sai'} \n\n`;
   });
 
   content += `\nHãy dựa vào "Giải Thích của giáo viên" để đưa ra giải thích tại sao học sinh chọn đáp án đó lại sai cho từng câu sai (Các options của từng câu vào để học sinh tiện so sánh, nhớ làm sao cho dễ nhìn). Sau đó Hãy đưa ra đánh giá tổng thể, điểm mạnh, điểm yếu và lời khuyên cải thiện  \n\n - Làm đẹp đoạn nhận xét trên (html) `;
