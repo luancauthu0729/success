@@ -441,9 +441,11 @@ router.post('/score',checkToken, async (req, res) => {
   }
   checkCorret = true;
 }
-
-      dataEve.push({question:question.question,options:question.options,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
+    if(answer.selectedoption!=''){
+dataEve.push({question:question.question,type:question.type,options:question.options,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
     }
+      
+}
 
   const record = await QuizEvaluationSchema.create({ studentId, quiz:dataEve,categoryId });
       res.json({ username, score, category,totalScore,totalQuest,categoryId,correctanswer });
