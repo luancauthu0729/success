@@ -216,7 +216,7 @@ const TeacherDashboard = () => {
   <h4>{localStorage.getItem('myReferralCode')}</h4>
   <p>Dùng mã này để giới thiệu bạn bè và nhận phần thưởng khi họ tham gia.</p> */}
 
-  <div className="referral-cost-details" style={{ marginTop: '1rem', background: '#f9f9f9', padding: '1rem', borderRadius: '8px' }}>
+  <div className="referral-cost-details" style={{ marginTop: '1rem', background: '#f9f9f9', padding: '2px', borderRadius: '8px' }}>
     <h4>📌 Cách tính chi phí khóa học:</h4>
     <ul style={{ paddingLeft: '1.2rem', marginBottom: '0.5rem' }}>
       <li>💰 Giá hiển thị = <strong>Giá gốc</strong> + <strong>25% phí nền tảng</strong></li>
@@ -228,7 +228,7 @@ const TeacherDashboard = () => {
     </p>
   </div>
 
-  <div className="dashboard-teachers-refferal" style={{ marginTop: '1rem' }}>
+  {/* <div className="dashboard-teachers-refferal" style={{ marginTop: '1rem' }}>
     <button
       className="view-more"
       onClick={() => {
@@ -249,7 +249,7 @@ const TeacherDashboard = () => {
     >
       🔗 Nhấn để Copy Link
     </button>
-  </div>
+  </div> */}
 </section>
 
         </div>
