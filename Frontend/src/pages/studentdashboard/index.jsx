@@ -268,7 +268,7 @@ const StudentDashboard = () => {
       </div>
     </section>
           <section className="dashboard-card leaderboard">
-            <h2>🎁 Mã Giới Thiệu</h2>
+            {/* <h2>🎁 Mã Giới Thiệu</h2>
             <h4>{ localStorage.getItem('myReferralCode')}</h4>
             <p>Dùng mã này để giới thiệu bạn bè</p>
             <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
@@ -284,7 +284,7 @@ const StudentDashboard = () => {
   }}
 >
   Nhấn để Copy Link
-</button>
+</button> */}
    <h2>🎁 Mã Học Sinh</h2>
    <h4>{ localStorage.getItem('id')}</h4>
     <p>Để được thêm vào lớp, sao chép Mã này gửi qua ZALO cho thầy cô:</p>

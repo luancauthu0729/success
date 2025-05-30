@@ -211,7 +211,7 @@ const TeacherDashboard = () => {
          
             
           </section>
-          <section className="dashboard-card leaderboard">
+          {/* <section className="dashboard-card leaderboard">
             <h2>🎁 Mã Giới Thiệu</h2>
             <h4>{ localStorage.getItem('myReferralCode')}</h4>
             <p>Dùng mã này để giới thiệu bạn bè</p>
@@ -232,7 +232,7 @@ const TeacherDashboard = () => {
 </button>
             </div>
      
-          </section>
+          </section> */}
         </div>
       </div>
     </div>
