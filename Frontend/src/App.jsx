@@ -68,7 +68,7 @@ const App = () => {
               </Link>
               {checkToken() && (
                 <Link className="nav-link" to={'/listcourse'}>
-                  Bộ Đề
+                  Ghi danh
                 </Link>
               )}
               {checkToken() ? (
@@ -101,7 +101,7 @@ const App = () => {
             </Link></NavDropdown.Item>
             {checkToken() ? (
                 <NavDropdown.Item eventKey="4.3">  <Link className="nav-link"  to={'/listcourse'}>
-                Bộ Đề
+                Ghi danh
               </Link></NavDropdown.Item>
             
             ) : ( 
