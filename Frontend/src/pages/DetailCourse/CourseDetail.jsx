@@ -5,11 +5,33 @@ import axios from '../../utils/axios';
 const CourseDetail = () => {
    const location = useLocation();
   const course = location.state?.course;
+  const messages = [
+    `Học ${course.subject} cho giỏi, mai mốt khỏi sợ đi chợ bị lừa.`,
+    `${course.subject} không khó, khó là bạn chưa chịu học!`,
+    `Học ${course.subject} hôm nay, thành công ngày mai.`,
+    `Tương lai nằm trong tay bạn… và cả trong giờ ${course.subject}.`,
+    `Học ${course.subject} để biết: đời không đơn giản như ta nghĩ!`,
+    `Mai này đi làm, bạn sẽ thấy ${course.subject} không thừa đâu.`,
+    `Học ${course.subject} – cứu cánh cho những ngày cuối tháng!`,
+    `Học đi, ${course.subject} không học thì biết gì mà nói chuyện!`,
+    `${course.subject} là chân ái, học đi kẻo lỡ.`,
+    `Bỏ học ${course.subject} một ngày, lạc hậu 10 năm!`,
+    `${course.subject} giúp bạn sống sót trong thế giới phức tạp này.`,
+    `Học ${course.subject} là tự đầu tư cho chính mình!`,
+    `Có ${course.subject} trong đầu, vào đời mới ngầu!`,
+    `Học ${course.subject} để còn biết đúng sai phải trái.`,
+    `${course.subject} – người bạn đồng hành không thể thiếu!`,
+    `Học ${course.subject} để mốt làm sếp không bị cấp dưới lừa!`,
+    `Chăm học ${course.subject}, mai này ngẩng cao đầu.`,
+    `Học không vì điểm, học để không bị quê!`,
+    `Đường dài mới biết ngựa hay, học nhiều mới biết ${course.subject} hay cỡ nào!`,
+    `${course.subject} giúp ta hiểu đời, hiểu người, và cả… hóa đơn!`,
+  ];
   return (
     <div className="course-detail-container">
       <div className="course-header">
         <h1 className="course-title">{course.title}</h1>
-        <p className="course-subtitle">Học {course.subject} nhiều sau này tính tiền cho nhanh .</p>
+        <p className="course-subtitle">{messages[Math.floor(Math.random() * messages.length)]}</p>
       </div>
 
       <div className="course-image">
