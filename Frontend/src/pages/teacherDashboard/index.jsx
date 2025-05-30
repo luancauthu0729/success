@@ -211,28 +211,47 @@ const TeacherDashboard = () => {
          
             
           </section>
-          {/* <section className="dashboard-card leaderboard">
-            <h2>🎁 Mã Giới Thiệu</h2>
-            <h4>{ localStorage.getItem('myReferralCode')}</h4>
-            <p>Dùng mã này để giới thiệu bạn bè</p>
-            <div className='dashboard-teachers-refferal'>
-            <button className="view-more" onClick={()=>{handleCopy(localStorage.getItem('myReferralCode'))}}>
-      Nhấn để Copy
-          </button>
-    <button 
-  className="view-more" 
-  onClick={() => {
-    const referralCode = localStorage.getItem('myReferralCode');
-    const currentDomain = window.location.origin;
-    const fullLink = `${currentDomain}/signup?referralCode=${referralCode}`;
-    handleCopy(fullLink);  // Giả sử handleCopy là hàm sao chép vào clipboard
-  }}
->
-  Nhấn để Copy Link
-</button>
-            </div>
-     
-          </section> */}
+<section className="dashboard-card leaderboard">
+  {/* <h2>🎁 Mã Giới Thiệu</h2>
+  <h4>{localStorage.getItem('myReferralCode')}</h4>
+  <p>Dùng mã này để giới thiệu bạn bè và nhận phần thưởng khi họ tham gia.</p> */}
+
+  <div className="referral-cost-details" style={{ marginTop: '1rem', background: '#f9f9f9', padding: '1rem', borderRadius: '8px' }}>
+    <h4>📌 Cách tính chi phí khóa học:</h4>
+    <ul style={{ paddingLeft: '1.2rem', marginBottom: '0.5rem' }}>
+      <li>💰 Giá hiển thị = <strong>Giá gốc</strong> + <strong>25% phí nền tảng</strong></li>
+      <li>🧾 Cộng thêm <strong>10% VAT</strong></li>
+      <li>📉 *Chưa bao gồm: <strong>8% thuế thu nhập cá nhân</strong> (tính trên giá gốc)</li>
+    </ul>
+    <p style={{ fontSize: '0.9rem', color: '#666' }}>
+      (Ví dụ: Nếu giá gốc là 100.000đ → Giá hiển thị ~ 137.500đ)
+    </p>
+  </div>
+
+  <div className="dashboard-teachers-refferal" style={{ marginTop: '1rem' }}>
+    <button
+      className="view-more"
+      onClick={() => {
+        handleCopy(localStorage.getItem('myReferralCode'));
+      }}
+    >
+      📋 Nhấn để Copy Mã
+    </button>
+
+    <button
+      className="view-more"
+      onClick={() => {
+        const referralCode = localStorage.getItem('myReferralCode');
+        const currentDomain = window.location.origin;
+        const fullLink = `${currentDomain}/signup?referralCode=${referralCode}`;
+        handleCopy(fullLink);
+      }}
+    >
+      🔗 Nhấn để Copy Link
+    </button>
+  </div>
+</section>
+
         </div>
       </div>
     </div>
