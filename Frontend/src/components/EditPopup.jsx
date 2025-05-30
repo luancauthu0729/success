@@ -49,7 +49,7 @@ const handleImageUpload = async (e) => {
 };
   const handleSave = async() => {
     try {
-            await axios.put(`/class/${currentData.id}`,{className:classname,price:price,pushlish:publish}, {
+            await axios.put(`/class/${currentData.id}`,{className:classname,price:price,timeframe:timeframe,numberStudent:numberStudent,description:description,pushlish:publish,subject:subject,benefits:benefits,title:title}, {
          headers: {
          Authorization: `Bearer ${localStorage.getItem('token')}`,
          },
