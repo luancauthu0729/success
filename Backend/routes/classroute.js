@@ -9,6 +9,19 @@ const Score = require('../Db/models/ScoreSchema');
 const QuizEvaluationSchema = require('../Db/models/QuizEvaluationSchema');
 const category = require('../Db/models/CategorySchema');
 const { ObjectId } = require('mongoose').Types;
+const multer = require('multer');
+const path = require('path');
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/'); // Thư mục lưu ảnh
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, file.fieldname + '-' + uniqueSuffix + ext);
+  }
+});
+const upload = multer({ storage });
 // const classes = require('../Db/models/ClassSchema');
 router.post('/add', checkToken, async (req, res) => {
   try {
@@ -16,13 +29,14 @@ router.post('/add', checkToken, async (req, res) => {
       return res.status(403).json({ message: 'Unauthorized' });
     }
 
-    const { className } = req.body;
+    const { className,price, pushlish } = req.body;
     // const already = await Class.findOne({ className });
     // if (already) {
     //   return res.status(403).json({ message: 'classes already exists' });
     // }
     const newClass = new Class({
       className,
+      price, pushlish,
       instituteCode: req.user.code,
     });
 
@@ -51,6 +65,38 @@ router.get('/all', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get('/course', checkToken, async (req, res) => {
+  try {
+    // Lấy danh sách lớp đã publish
+    const classes = await Class.find({ pushlish: true });
+
+    // Tìm thông tin giáo viên tương ứng từ instituteCode
+    const enhancedClasses = await Promise.all(
+      classes.map(async (cls) => {
+        const teacher = await teacherSignUp.findOne({
+          instituteCode: cls.instituteCode,
+          role: 'teacher',
+        }).select('fname lname instituteCode username email');
+
+        return {
+          ...cls.toObject(),
+          teacherInfo: teacher ? {
+            fullName: `${teacher.fname} ${teacher.lname}`,
+            email: teacher.email,
+            instituteCode: teacher.instituteCode,
+            username:teacher.username
+          } : null,
+        };
+      })
+    );
+
+    res.status(200).json(enhancedClasses);
+  } catch (err) {
+    console.error('Lỗi khi lấy dữ liệu lớp học:', err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
 router.get('/all', checkToken, async (req, res) => {
   try {
     // const StudentSignUpData = await StudentSignUp.findById(req.user.userId);
@@ -118,11 +164,37 @@ router.get('/student', checkToken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.post('/upload/:classId', upload.single('image'), async (req, res) => { 
+  try {
+    const classId = req.params.classId;
+    const imagePath = req.file.path;
+
+    const updated = await Class.findByIdAndUpdate(classId, {
+      image: imagePath
+    }, { new: true });
+
+    if (!updated) {
+      return res.status(404).json({ message: 'Question not found' });
+    }
+
+    res.json({ message: 'Image uploaded', question: updated });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Error uploading image' });
+  }
+});
 router.put('/:classId',async (req, res) => {
   try {
-    // const { email, password } = req.body;
-    const  classs = await Class.findByIdAndUpdate(req.params.classId,req.body, { new: true });
+    const { pushlish} = req.body;
+    if(pushlish){
+      req.body.createdAt=Date.now()
+  const  classs = await Class.findByIdAndUpdate(req.params.classId,req.body, { new: true });
     res.status(200).json(classs);
+    }else{
+  const  classs = await Class.findByIdAndUpdate(req.params.classId,req.body, { new: true });
+    res.status(200).json(classs);
+    }
+  
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

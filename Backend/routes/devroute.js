@@ -27,6 +27,30 @@ router.post('/createpayment',checktoken, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+router.post('/createpaymentcource',checktoken, async (req, res) => {
+  try {
+const {classId,instituteCode} = req.body;
+const classs = await classes.findById(classId);
+
+       const  amount=classs.price;
+        const  description=`${req.user.userId}-${classId}-${instituteCode}`;  
+//          if (!amount || !description) {
+//     return res.status(400).json({ error: "Amount and description are required" });
+//   }
+    try {
+    const paymentLink = generatePaymentLink(amount, description);
+       res
+      .status(201)
+      .json({ message: 'link payment created successfully',link: paymentLink });
+  } catch (error) {
+    res.status(500).json({ error: "Failed to generate payment link" });
+  }
+  
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 router.post('/payment', async (req, res) => {
   try {
   

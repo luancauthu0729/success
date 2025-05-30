@@ -45,7 +45,7 @@ const Home = () => {
     const interval = setInterval(() => {
       toast(`🦄 ${generateFakeUserActivities()}!`, {
         position: 'bottom-right',
-        autoClose: 7000,
+        autoClose: 2000,
         hideProgressBar: false,
         closeOnClick: false,
         pauseOnHover: true,
@@ -54,7 +54,7 @@ const Home = () => {
         theme: 'light',
         transition: Bounce,
       });
-    }, 4000); // Mỗi 3 giây
+    }, 10000); // Mỗi 3 giây
 
     return () => clearInterval(interval); // Dọn dẹp khi component unmount
   }, []);

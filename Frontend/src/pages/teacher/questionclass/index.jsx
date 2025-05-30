@@ -2,12 +2,24 @@ import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
 import './questioncategory.css';
 import { Link } from 'react-router-dom';
-
+import EditClassModal from '../../../components/EditPopup';
 const ClassManagement = () => {
   const [Classs, setClasss] = useState([]);
+  const [showModal, setShowModal] = useState(false);
   const [newClassname, setNewClassname] = useState('');
+  const [newClassprice, setNewClassprice] = useState(50000);
+  const [newClasspushlish, setNewClasspushlish] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
+    const [editPrice, setEditPrice] = useState('');
+      const [editPushlish, setEditPushlish] = useState('');
+
+        const [editSubject, setEditSubject] = useState('');
+        const [editNumberStudent, setEditNumberStudent] = useState(100);
+        const [editDescription, setEditDescription] = useState('');
+        const [editTimeframe, setEditTimeframe] = useState('');
+         const [editBenefits, setEditBenefits] = useState('');
+           const [editTitle, setEditTitle] = useState('');
   // const [scoreCategory, setScoreCategory] = useState('');
   const [error, setError] = useState(null);
 
@@ -40,7 +52,7 @@ const ClassManagement = () => {
     try {
       const response = await axios.post(
         '/class/add',
-        { className: newClassname },
+        { className: newClassname,price:newClassprice,pushlish:newClasspushlish },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -50,6 +62,8 @@ const ClassManagement = () => {
 
       fetchClasses();
       setNewClassname('');
+      setNewClassprice(50000);
+      setNewClasspushlish(false);
       setError(null);
     } catch (err) {
       setError('Failed to add category');
@@ -68,26 +82,6 @@ const ClassManagement = () => {
     } catch (err) {
       setError('Failed to delete category');
     }
-  };
-  const handleEdit = async(classs) => {
-    try {
-      if (editingId === classs._id) {
-            await axios.put(`/class/${classs._id}`,{className:editValue}, {
-         headers: {
-         Authorization: `Bearer ${localStorage.getItem('token')}`,
-         },
-       });
-        console.log('New value:', editValue);
-        setEditingId(null);
-        fetchClasses() // Thoát chế độ chỉnh sửa
-      } else {
-        setEditingId(classs._id); // Bật chế độ chỉnh sửa
-        setEditValue(classs.className); // Khởi tạo giá trị input
-      }
-    } catch (error) {
-      setError('Failed to delete category');
-    }
-
   };
   // const handleEdit = async category => {
   //   try {
@@ -118,6 +112,21 @@ const ClassManagement = () => {
           value={newClassname}
           onChange={e => setNewClassname(e.target.value)}
         />
+          <input
+          type="number"
+          placeholder="Enter Class price"
+          value={newClassprice}
+          onChange={e => setNewClassprice(e.target.value)}
+        />
+        <div>
+             <label>Xuất Bản Ngay</label>
+         <input
+          type="checkbox"
+          checked={newClasspushlish}
+          onChange={e => setNewClasspushlish(e.target.checked)}
+        />
+        </div>
+      
           {/* <input
           type="number"
           placeholder="Enter total score"
@@ -136,20 +145,67 @@ const ClassManagement = () => {
   <ul>
   {Classs.map(classs => (
     <li key={classs._id}>
-      {editingId === classs._id ? (
-        <input
+      {/* {editingId === classs._id ? (
+        <div>
+          <input
           value={editValue}
           onChange={(e) => setEditValue(e.target.value)}
         />
-      ) : (
+          <input
+          type='number'
+          value={editPrice}
+          onChange={(e) => setEditPrice(e.target.value)}
+        />
+        <div>
+          <label>Xuất bản ngay</label>
+           <input
+           type='checkbox'
+           checked={editPushlish}
+          onChange={(e) => setEditPushlish(e.target.checked)}
+        />
+        </div>
+      
+        </div>
+      
+      ) : ( */}
         <Link to={`/teacherbundle/${classs._id}`} className="category-link">
           {classs.className}
         </Link>
-      )}
+      {/* )} */}
 
-      <button onClick={() => handleEdit(classs)}>
-        ✏️ {editingId === classs._id ? 'Confirm' : 'Edit'}
+      <button onClick={() =>{ 
+        
+           //     setEditingId(classs._id); // Bật chế độ chỉnh sửa
+        setEditValue(classs.className); // Khởi tạo giá trị input
+        setEditPrice(classs.price);
+        setEditPushlish(classs.pushlish);
+        setEditingId(classs._id); 
+        setEditSubject(classs.subject)
+        setEditNumberStudent(classs.numberStudent)
+        setEditDescription(classs.description)
+        setEditTimeframe(classs.timeframe)
+        setEditBenefits(classs.benefits)
+        setEditTitle(classs.title)
+        setShowModal(true);}}>
+        edit
+        {/* ✏️ {editingId === classs._id ? 'Confirm' : 'Edit'} */}
       </button>
+       <EditClassModal
+        show={showModal}
+        onClose={() => setShowModal(false)}
+        currentData={{
+          id:editingId,
+          classname: editValue,
+          price: editPrice,
+          publish: editPushlish,
+          subject:editSubject,
+          numberStudent:editNumberStudent,
+          description:editDescription,
+          timeframe:editTimeframe,
+          benefits:editBenefits,
+          title:editTitle
+        }}
+      />
 
       <button onClick={() => handleDeleteCategory(classs)}>
         ❌ Delete
