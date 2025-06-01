@@ -178,6 +178,9 @@ const CategoryManagement = () => {
             <option key={1} value={1}>
                 {'Thi Thật'}
               </option>
+               <option key={2} value={2}>
+                {'Flash Card'}
+              </option>
           </select>
           <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
             <option value="">Select Bundle</option>

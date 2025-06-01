@@ -6,14 +6,20 @@ import { Link } from 'react-router-dom';
 const GroupManagement = () => {
   const [groups, setGroups] = useState([]);
   const [newGroup, setNewGroup] = useState('');
-  const [selectedType, setSelectedType] = useState(0);  // Danh sách lớp học // Lớp được chọn
+  const [selectedType, setSelectedType] = useState(0); // Dùng cho việc thêm mới
   const [error, setError] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
+
+  // --- State cho bộ lọc ---
+  const [searchTerm, setSearchTerm] = useState(''); // State cho từ khóa tìm kiếm tên nhóm
+  const [filterType, setFilterType] = useState(''); // State cho loại nhóm để lọc (để '' là không lọc theo loại)
+  // --- Kết thúc State cho bộ lọc ---
+
   useEffect(() => {
     fetchCategories();
   }, []);
-  // console.log(classId);
+
   const fetchCategories = async () => {
     try {
       const response = await axios.get('/groupquestions/all', {
@@ -21,46 +27,31 @@ const GroupManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
- 
-  
-        setGroups(response.data);
-  
+      setGroups(response.data);
     } catch (err) {
       setError('Failed to fetch categories');
     }
   };
 
-  // const fetchClasses = async () => {
-  //   try {
-  //     const response = await axios.get('/class/all', {
-  //       headers: {
-  //         Authorization: `Bearer ${localStorage.getItem('token')}`,
-  //       },
-  //     });
-  //     setClasses(response.data);
-  //   } catch (err) {
-  //     setError('Failed to fetch classes');
-  //   }
-  // };
-  const handleEdit =  async (group) => {
+  const handleEdit = async (group) => {
     try {
       if (editingId === group._id) {
-        await axios.put(`/groupquestions/${group._id}`,{groupName:editValue}, {
+        await axios.put(`/groupquestions/${group._id}`, { groupName: editValue }, {
           headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         });
-        fetchCategories()
+        fetchCategories();
         setEditingId(null);
       } else {
         setEditingId(group._id);
         setEditValue(group.groupName);
       }
     } catch (error) {
-      setError("error")
+      setError("error updating group");
     }
-
   };
+
   const handleAddCategory = async () => {
     if (!newGroup.trim()) {
       setError('Group name cannot be empty');
@@ -70,17 +61,16 @@ const GroupManagement = () => {
     try {
       await axios.post(
         '/groupquestions/add',
-        { groupName: newGroup,type:selectedType},
+        { groupName: newGroup, type: selectedType },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         }
       );
-
       fetchCategories();
       setNewGroup('');
-      // setSelectedClass('');
+      setSelectedType(0); // Reset lại selectedType sau khi thêm
       setError(null);
     } catch (err) {
       setError('Failed to add group');
@@ -94,10 +84,29 @@ const GroupManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-
       fetchCategories();
     } catch (err) {
       setError('Failed to delete category');
+    }
+  };
+
+  // --- Logic lọc ---
+  const filteredGroups = groups.filter(group => {
+    const nameMatch = group.groupName.toLowerCase().includes(searchTerm.toLowerCase());
+    const typeMatch = filterType === '' || group.type === parseInt(filterType); // So sánh số nguyên
+    return nameMatch && typeMatch;
+  });
+  // --- Kết thúc logic lọc ---
+
+  const getTypeDisplayName = (typeValue) => {
+    const typeInt = parseInt(typeValue); // Đảm bảo type là số nguyên để so sánh
+    switch (typeInt) {
+      case 0: return "Thường";
+      case 1: return "Đọc đoạn văn và viết trả lời câu hỏi";
+      case 2: return "Bài Đọc Chọn ACBD điền chỗ trống";
+      case 3: return "Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD";
+      case 4: return "Flash Card";
+      default: return "Loại bài không xác định";
     }
   };
 
@@ -113,66 +122,74 @@ const GroupManagement = () => {
             value={newGroup}
             onChange={e => setNewGroup(e.target.value)}
           />
-          
-          <select value={selectedType} onChange={e => setSelectedType(e.target.value)}>
-            <option value="">Select Type</option>
-          
-              <option key={0} value={0}>
-                Thường
-              </option>
-              <option key={1} value={1}>
-              Đọc đoạn văn và viết trả lời câu hỏi
-              </option>
-              <option key={2} value={2}>
-              Bài Đọc Chọn ACBD điền chỗ trống
-              </option>
-              <option key={3} value={3}>
-              Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD
-              </option>
-
+          <select value={selectedType} onChange={e => setSelectedType(parseInt(e.target.value))}>
+            {/* Giữ nguyên các option như cũ, đảm bảo value là số */}
+            <option value={0}>Thường</option>
+            <option value={1}>Đọc đoạn văn và viết trả lời câu hỏi</option>
+            <option value={2}>Bài Đọc Chọn ACBD điền chỗ trống</option>
+            <option value={3}>Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD</option>
+            <option value={4}>Flash Card</option>
           </select>
         </div>
-
         <button onClick={handleAddCategory}>Thêm Nhóm</button>
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
+      {/* --- Khu vực bộ lọc --- */}
+      <div className="filter-section" style={{ margin: '20px 0', display: 'flex', gap: '10px' }}>
+        <input
+          type="text"
+          placeholder="Lọc theo tên nhóm..."
+          value={searchTerm}
+          onChange={e => setSearchTerm(e.target.value)}
+          style={{ padding: '10px', width: '300px' }}
+        />
+        <select
+          value={filterType}
+          onChange={e => setFilterType(e.target.value)} // value ở đây là string, sẽ được parseInt khi lọc
+          style={{ padding: '10px' }}
+        >
+          <option value="">Tất cả các loại</option>
+          <option value="0">Thường</option>
+          <option value="1">Đọc đoạn văn và viết trả lời câu hỏi</option>
+          <option value="2">Bài Đọc Chọn ACBD điền chỗ trống</option>
+          <option value="3">Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD</option>
+          <option value="4">Flash Card</option>
+        </select>
+      </div>
+      {/* --- Kết thúc khu vực bộ lọc --- */}
+
       <div className="category-list">
-      {groups.length > 0 ? (
-        <ul>
-          {groups.map(group => (
-            <li key={group._id}>
-              {editingId === group._id ? (
-                <input
-                  value={editValue}
-                  onChange={(e) => setEditValue(e.target.value)}
-                />
-              ) : (
-                <Link
-                  to={`/teacherquestiongroup/${group._id}/${group.groupName}/${group.type}`}
-                  className="category-link"
-                >
-                  {group.groupName} |  {
-    group.type === 0 ? "Thường" :
-    group.type === 1 ? "Đọc đoạn văn và viết trả lời câu hỏi" :
-    group.type === 2 ? "Bài Đọc Chọn ACBD điền chỗ trống" :
-    group.type === 3 ? "Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD" :
-    "Loại bài không xác định"
-  }
-                </Link>
-              )}
-              <button onClick={() => handleEdit(group)}>
-                ✏️ {editingId === group._id ? 'Confirm' : 'Edit'}
-              </button>
-              <button onClick={() => handleDeleteCategory(group)}>❌ Delete</button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No group available.</p>
-      )}
-    </div>
+        {/* Sử dụng filteredGroups thay vì groups */}
+        {filteredGroups.length > 0 ? (
+          <ul>
+            {filteredGroups.map(group => (
+              <li key={group._id}>
+                {editingId === group._id ? (
+                  <input
+                    value={editValue}
+                    onChange={(e) => setEditValue(e.target.value)}
+                  />
+                ) : (
+                  <Link
+                    to={`/teacherquestiongroup/${group._id}/${group.groupName}/${group.type}`}
+                    className="category-link"
+                  >
+                    {group.groupName} | {getTypeDisplayName(group.type)}
+                  </Link>
+                )}
+                <button onClick={() => handleEdit(group)}>
+                  ✏️ {editingId === group._id ? 'Confirm' : 'Edit'}
+                </button>
+                <button onClick={() => handleDeleteCategory(group)}>❌ Delete</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No group available or matches the filter.</p>
+        )}
+      </div>
     </div>
   );
 };

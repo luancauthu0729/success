@@ -54,10 +54,12 @@ function MyVerticallyCenteredModal(props) {
               
           //   },
           // });
-          if(props.type){
+          if(props.type==1){
                navigate('/studentexam/' + props.categoryId+"/"+props.category);
-          }else{
+          }else if(props.type==0){
         navigate('/studentquestion/' + props.categoryId+"/"+props.category+`/?shuffle=${props.checkbox}&feedback=${props.checkboxfeedBack}`);
+          }else{
+            navigate('/studentflashcard/' + props.categoryId);
           }
   
           

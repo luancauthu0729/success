@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Button, Form } from 'react-bootstrap';
 import axios from '../utils/axios';
+import './EditPopup.css'
 function EditClassModal({ show, onClose, currentData, onSave }) {
   const [classname, setClassname] = useState('');
   const [price, setPrice] = useState('');
@@ -11,6 +12,10 @@ function EditClassModal({ show, onClose, currentData, onSave }) {
   const [timeframe, setTimeframe] = useState('');
    const [benefits, setBenefits] = useState('');
        const [title, setTitle] = useState('');
+         const basePrice = parseFloat(price) || 0;
+  const platformFee = basePrice * 0.25;
+  const vat = (basePrice + platformFee) * 0.10;
+  const total = basePrice + platformFee + vat;
   // const [price, setPrice] = useState('');
   // const [publish, setPublish] = useState(false);
   // Load dữ liệu khi mở modal
@@ -61,14 +66,14 @@ const handleImageUpload = async (e) => {
   };
 
   return (
-    <Modal show={show} onHide={onClose} centered>
+    <Modal show={show} onHide={onClose} centered fullscreen={true}>
       <Modal.Header closeButton>
         <Modal.Title>Chỉnh sửa lớp học</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Form>
+        <Form  style={{display:'grid',gridTemplateColumns:'repeat(2, 1fr)',gap:'1px',width:'70%',margin:'auto'}}>
           <Form.Group className="mb-3">
-            <Form.Label>Tên lớp</Form.Label>
+            <Form.Label className="fw-bold">Tên lớp</Form.Label>
             <Form.Control
               type="text"
               placeholder="Enter Class name"
@@ -77,7 +82,7 @@ const handleImageUpload = async (e) => {
             />
           </Form.Group>
  <Form.Group className="mb-3">
-            <Form.Label>Tiêu Đề</Form.Label>
+            <Form.Label className="fw-bold">Tiêu Đề</Form.Label>
             <Form.Control
               type="text"
               placeholder="Nhập tiêu đề"
@@ -85,17 +90,28 @@ const handleImageUpload = async (e) => {
               onChange={(e) => setTitle(e.target.value)}
             />
           </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label>Giá lớp học</Form.Label>
-            <Form.Control
-              type="number"
-              placeholder="Enter Class price"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-            />
-          </Form.Group>
+       <>
+      <Form.Group className="mb-3">
+        <Form.Label className="fw-bold">Giá lớp học (Giá gốc)</Form.Label>
+        <Form.Control
+          type="number"
+          placeholder="Nhập giá lớp học (VD: 50000)"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          min={10000}
+        />
+          <div className="mt-2" style={{ fontSize: '0.95rem', color: '#444' }}>
+        <strong className='text-danger'>HS phải trả:</strong>{' '}
+        {basePrice.toLocaleString()}đ + 25% phí nền tảng + 10% VAT
+        <br />
+        👉 <strong className='text-danger'>Tổng cộng: {Math.round(total).toLocaleString()}đ</strong>
+      </div>
+      </Form.Group>
+
+    
+    </>
               <Form.Group className="mb-3">
-            <Form.Label>Môn</Form.Label>
+            <Form.Label className="fw-bold">Môn</Form.Label>
             <Form.Control
               type="text"
               placeholder="Nhập Môn Học"
@@ -104,7 +120,7 @@ const handleImageUpload = async (e) => {
             />
           </Form.Group>
                <Form.Group className="mb-3">
-            <Form.Label>Số Lượng Học Sinh</Form.Label>
+            <Form.Label className="fw-bold">Số Lượng Học Sinh</Form.Label>
             <Form.Control
               type="number"
               placeholder="Nhập số lượng"
@@ -113,7 +129,7 @@ const handleImageUpload = async (e) => {
             />
           </Form.Group>
                  <Form.Group className="mb-3">
-            <Form.Label>Mô tả khóa học</Form.Label>
+            <Form.Label className="fw-bold">Mô tả khóa học</Form.Label>
             <Form.Control
               type="text"
               placeholder="Nhập mô tả"
@@ -123,7 +139,7 @@ const handleImageUpload = async (e) => {
             
           </Form.Group>
                    <Form.Group className="mb-3">
-            <Form.Label>Tải lên Ảnh bìa</Form.Label>
+            <Form.Label className="fw-bold">Tải lên Ảnh bìa</Form.Label>
             <Form.Control
               type="file"
               placeholder="Nhập mô tả"
@@ -133,7 +149,7 @@ const handleImageUpload = async (e) => {
             
           </Form.Group>
        <Form.Group className="mb-3">
-            <Form.Label>Lộ Trình</Form.Label>
+            <Form.Label className="fw-bold">Lộ Trình</Form.Label>
             <Form.Control
               type="text"
               placeholder="Nhập lộ trình"
@@ -142,7 +158,7 @@ const handleImageUpload = async (e) => {
             />
           </Form.Group>
     <Form.Group className="mb-3">
-            <Form.Label>Lợi ích</Form.Label>
+            <Form.Label className="fw-bold">Lợi ích</Form.Label>
             <Form.Control
             as="textarea"
               type="text"

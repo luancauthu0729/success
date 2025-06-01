@@ -114,7 +114,7 @@ tempDiv.style.boxSizing = 'border-box';
                   <td>{student.school}</td>
               
                        <td>{student.phonenumber}</td>
-                               <td>{formatSeconds(student.onlineTimeLast7Days)}</td>
+                              
                    <td>
                     <ul>
                        {student.scoresByCategory.map((item,i)=>{
@@ -128,6 +128,7 @@ tempDiv.style.boxSizing = 'border-box';
                  
                       
                   </td> 
+                   <td>{formatSeconds(student.onlineTimeLast7Days)}</td>
                   {/* <td>
                     {scores.some(s => s.studentId === student._id) ? (
                       scores.map(s =>

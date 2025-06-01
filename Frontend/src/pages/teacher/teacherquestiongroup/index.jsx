@@ -17,7 +17,7 @@ const QuestionGroup = () => {
   const [newComprehension, setNewComprehension] = useState('');
   const [options, setOptions] = useState(['', '', '', '']);
   const [correctOption, setCorrectOption] = useState('');
-  const [typeQuest, setTypeQuest] = useState(0);
+  const [typeQuest, setTypeQuest] = useState(type==4?2:0);
   const [explanation, setExplanation] = useState(''); // Thêm state cho lời giải thích
   const [error, setError] = useState(null);
   const [editMode, setEditMode] = useState(false);
@@ -164,15 +164,30 @@ const handleImageUpload = async (e) => {
 };
 
   const handleSaveQuestion = async () => {
+    if(type==4){
     if (
+      !newQuestion.trim() ||
+      !explanation.trim() // Kiểm tra lời giải thích
+    ) 
+    
+    {
+      setError('All fields are required.');
+      return;
+    }
+    }else{
+          if (
       !newQuestion.trim() ||
       (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
       !correctOption.trim() ||
       !explanation.trim() // Kiểm tra lời giải thích
-    ) {
+    ) 
+    
+    {
       setError('All fields are required.');
       return;
     }
+    }
+    
 
     try {
       if (editMode) {
@@ -445,6 +460,7 @@ const handleImageUpload = async (e) => {
         <select value={typeQuest} onChange={(e)=>setTypeQuest(e.target.value)}>
           <option value={0}>Trắc Nghiệm</option>
           <option  value={1}>Tự Luận</option>
+           <option  value={2}>Flash Card</option>
         </select>
        {typeQuest==0?( <div className="options-input">
           {options.map((option, index) => (
@@ -462,12 +478,12 @@ const handleImageUpload = async (e) => {
             />
           ))}
         </div>):''}
-        <input
+        {typeQuest!=2?<input
           type="text"
           placeholder="Enter correct option"
           value={correctOption}
           onChange={e => setCorrectOption(e.target.value)}
-        />
+        />:''}
         {/* Textarea cho lời giải thích */}
         <textarea
           placeholder="Enter explanation"
@@ -499,7 +515,7 @@ const handleImageUpload = async (e) => {
                 {question.image?      <img src={`${import.meta.env.VITE_API_BASE_URL+question.image}`} style={{width:"30%"}} alt="uploaded image" />:''}
           
                 <p>
-                  <strong>type:</strong> {question.type==0?'Trắc Nghiệm':"Tự luận"}
+                  <strong>type:</strong> {question.type==0?'Trắc Nghiệm':question.type==1?"Tự luận":'Flash Card'}
                 </p>
                 <ul>
                   {question.options ? (

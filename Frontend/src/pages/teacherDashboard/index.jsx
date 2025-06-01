@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from '../../utils/axios';
 import { Link, useNavigate } from 'react-router-dom';
 import './teacherDashboard.css';
+import BankPaymentHistory from '../../components/bankHistory/BankPaymentHistory';
+import { Button, Modal } from 'react-bootstrap';
 
 const TeacherDashboard = () => {
   const [students, setStudents] = useState([]);
@@ -10,8 +12,8 @@ const TeacherDashboard = () => {
   const [studentId, setStudentId] = useState('');
   const [classes, setClasses] = useState([]); // Danh sách lớp học
   const [selectedClass, setSelectedClass] = useState(''); // Lớp học được chọn
-
-  useEffect(() => {
+   const [showModal,setShowModal] =useState(false);
+  useEffect(() => { 
     fetchStudents();
     fetchClasses();
   }, []);
@@ -77,6 +79,17 @@ const TeacherDashboard = () => {
 
   return (
     <div className="teacher-dashboard-container">
+          <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"  fullscreen={true}>
+              <Modal.Header closeButton>
+                <Modal.Title >{"Bank"}</Modal.Title>
+              </Modal.Header >
+              <Modal.Body>
+                      <BankPaymentHistory/>
+              </Modal.Body>
+              <Modal.Footer >
+  
+              </Modal.Footer>
+            </Modal>
       <div className="teacher-dashboard-main">
         <h1 className="teacher-dashboard-title">👨‍🏫 Teacher Dashboard</h1>
 
@@ -211,46 +224,9 @@ const TeacherDashboard = () => {
          
             
           </section>
-<section className="dashboard-card leaderboard">
-  {/* <h2>🎁 Mã Giới Thiệu</h2>
-  <h4>{localStorage.getItem('myReferralCode')}</h4>
-  <p>Dùng mã này để giới thiệu bạn bè và nhận phần thưởng khi họ tham gia.</p> */}
-
-  <div className="referral-cost-details" style={{ marginTop: '1rem', background: '#f9f9f9', padding: '2px', borderRadius: '8px' }}>
-    <h4>📌 Cách tính chi phí khóa học:</h4>
-    <ul style={{ paddingLeft: '1.2rem', marginBottom: '0.5rem' }}>
-      <li>💰 Giá hiển thị = <strong>Giá gốc</strong> + <strong>25% phí nền tảng</strong></li>
-      <li>🧾 Cộng thêm <strong>10% VAT</strong></li>
-      <li>📉 *Chưa bao gồm: <strong>8% thuế thu nhập cá nhân</strong> (tính trên giá gốc)</li>
-    </ul>
-    <p style={{ fontSize: '0.9rem', color: '#666' }}>
-      (Ví dụ: Nếu giá gốc là 100.000đ → Giá hiển thị ~ 137.500đ)
-    </p>
-  </div>
-
-  {/* <div className="dashboard-teachers-refferal" style={{ marginTop: '1rem' }}>
-    <button
-      className="view-more"
-      onClick={() => {
-        handleCopy(localStorage.getItem('myReferralCode'));
-      }}
-    >
-      📋 Nhấn để Copy Mã
-    </button>
-
-    <button
-      className="view-more"
-      onClick={() => {
-        const referralCode = localStorage.getItem('myReferralCode');
-        const currentDomain = window.location.origin;
-        const fullLink = `${currentDomain}/signup?referralCode=${referralCode}`;
-        handleCopy(fullLink);
-      }}
-    >
-      🔗 Nhấn để Copy Link
-    </button>
-  </div> */}
-</section>
+{/* <section className="dashboard-card leaderboard">
+        <Button onClick={()=>setShowModal(true)}>Xem lịch sử thanh toán</Button>
+</section> */}
 
         </div>
       </div>

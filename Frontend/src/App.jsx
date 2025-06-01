@@ -35,6 +35,7 @@ import GroupManagement from './pages/teacher/questiongroup';
 import BundleManagement from './pages/teacher/questionbundle';
 import StudentExam from './pages/student/studentquestionexam';
 import useTrackOnlineTime from './components/useTrackOnlineTime';
+import StudentFlashCard from './pages/studentflashcard/studentflashcard';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -51,7 +52,7 @@ const App = () => {
   };
 
   // Kiểm tra nếu route hiện tại là `/studentanswer`
-  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam')||location.pathname.includes('/studentscore');
+  const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam')||location.pathname.includes('/studentscore')||location.pathname.includes('/studentflashcard')
    useTrackOnlineTime(localStorage.getItem('id'));
   return (
     <MathJaxContext>
@@ -163,6 +164,7 @@ const App = () => {
           <Route path="/results" element={<Result />} />
           <Route path="/studentdashboard" element={<StudentDashboard />} />
           <Route path="/studentclass/:classId" element={< StudentClass/>} />
+           <Route path="/studentflashcard/:categoryId" element={<StudentFlashCard />} />
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
           <Route path="/teacherparticipant" element={<ParticipantPage />} />
           <Route path="/studentlist" element={<StudentList />} />
