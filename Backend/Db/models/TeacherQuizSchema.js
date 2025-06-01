@@ -3,7 +3,7 @@ const { Schema, model } = require('mongoose');
 const TeacherQuizSchema = Schema({
   question: { type: String, required: true },
   options: [{ type: String,default:'null' }],
-  correctanswer: { type: String, required: true },
+  correctanswer: { type: String, default:"" },
   groupName: { type: String, default: 'G K' },
   explanation:{type:String,default:''},
   instituteCode: { type: String, required: true },

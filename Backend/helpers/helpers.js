@@ -5,13 +5,15 @@ const MERCHANT_SECRET_KEY = "fqemR7LwSdJRpolAu2MuwHs06jWljzIYyXn";
 const END_POINT = "https://payment.9pay.vn";
 
 function getInvoiceNo(length) {
-  let result = "";
-  let characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const timestamp = Date.now().toString(36); // base36 time
+  const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let randomPart = "";
   for (let i = 0; i < length; i++) {
-    result += characters.charAt(Math.floor(Math.random() * characters.length));
+    randomPart += characters.charAt(Math.floor(Math.random() * characters.length));
   }
-  return result;
+  return `${timestamp}-${randomPart}`;
 }
+
 
 function buildHttpQuery(data) {
   const ordered = Object.keys(data)
