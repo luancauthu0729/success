@@ -255,13 +255,13 @@ router.get('/studentexams/:categoryId', checkToken, async (req, res) => {
     const code = userRole === 'teacher' 
       ? req.user.code 
       : (await Student.findById(userId)).instituteCode;
- const studentScore = await Studentscore.findOne({ 
-      categoryId: req.params.categoryId, 
-      studentId:userId
-    });
-    if(studentScore){
-       return res.json({questions:[],durationInSeconds:100000,status:409});
-    }
+//  const studentScore = await Studentscore.findOne({ 
+//       categoryId: req.params.categoryId, 
+//       studentId:userId
+//     });
+//     if(studentScore){
+//        return res.json({questions:[],durationInSeconds:100000,status:409});
+//     }
     // Tìm thông tin category
     const category = await Categorys.findOne({ 
       _id: req.params.categoryId, 
