@@ -161,7 +161,7 @@ const GroupManagement = () => {
       case 2: return "Bài Đọc Chọn ACBD điền chỗ trống";
       case 3: return "Bài Đọc Trả lời câu hỏi bằng cách chọn ABCD";
       case 4: return "Flash Card";
-      default: return "Không xác định";
+      default: return "Thường";
     }
   };
 
