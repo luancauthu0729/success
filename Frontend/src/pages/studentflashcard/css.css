@@ -1,33 +1,149 @@
-.studentflashcard-container{
+.studentflashcard-container {
     display: flex;
     justify-content: center;
     align-items: center;
-     height: 100%;
-     overflow: hidden;
-      background-image: url('/teacherdash.jpeg');
+    height: 100vh; /* Sử dụng vh để chiếm toàn bộ chiều cao màn hình */
+    overflow: hidden;
+    /* background-image: url('/teacherdash.jpeg'); Thay thế bằng gradient hoặc ảnh phù hợp hơn cho học sinh */
+    background: linear-gradient(135deg, #6DD5FA 0%, #FF758C 100%); /* Ví dụ gradient */
+    /* Hoặc một ảnh nền nhẹ nhàng, không gây xao nhãng */
+    /* background-image: url('path_to_your_new_student_friendly_background.jpg'); */
     background-size: cover;
-    background-position: center; 
+    background-position: center;
+    padding: 20px; /* Thêm padding để các element không bị sát viền */
 }
-.button-nav{
+
+.button-nav {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 20px; /* Tăng khoảng cách */
+    right: 20px; /* Tăng khoảng cách */
+    z-index: 10; /* Đảm bảo nút luôn ở trên */
 }
+
 .custom-back-btn {
-  border: 2px solid #ffa07a;
-  color: #ff6347;
-  font-weight: bold;
-  background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 12px;
-  padding: 6px 16px;
-  transition: all 0.3s ease-in-out;
-  font-size: 14px;
-  backdrop-filter: blur(5px);
+    border: 2px solid #FFFFFF; /* Viền trắng nổi bật trên nền gradient */
+    color: #FFFFFF; /* Chữ trắng */
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.2); /* Nền hơi tối để dễ đọc */
+    border-radius: 25px; /* Bo tròn nhiều hơn */
+    padding: 10px 20px; /* Tăng padding */
+    transition: all 0.3s ease-in-out;
+    font-size: 16px; /* Tăng kích thước chữ */
+    backdrop-filter: blur(3px); /* Giảm blur một chút nếu quá nặng */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Bóng đổ rõ hơn */
 }
 
 .custom-back-btn:hover {
-  background-color: rgba(255, 160, 122, 0.2);
-  color: #ff4500;
-  transform: scale(1.05);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: #FFF;
+    transform: scale(1.08); /* Tăng hiệu ứng hover */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Thêm style cho icon bên trong nút (nếu cần) */
+.custom-back-btn svg {
+    margin-right: 8px; /* Khoảng cách giữa icon và chữ */
+    vertical-align: middle; /* Căn chỉnh icon và chữ */
+}
+
+/* Styling cho thanh thông báo loading (nếu muốn tùy chỉnh) */
+.loading-container {
+    display: flex;
+    flex-direction: column; /* Cho chữ "Đang tải..." xuống dưới spinner */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #6DD5FA 0%, #FF758C 100%); /* Đồng bộ background */
+    color: white; /* Màu chữ cho loading */
+    font-size: 1.2rem;
+}
+.loading-container .spinner-border{
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem; /* Khoảng cách giữa spinner và text */
+}
+
+/* CSS cho phần hiển thị ảnh trên flashcard */
+/* ... (các style đã có cho .studentflashcard-container, .button-nav, .custom-back-btn, .loading-container) ... */
+
+.flashcard-image {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    width: 95%; /* Cho ảnh chiếm toàn bộ chiều rộng của không gian dành cho nó bên trong thẻ */
+    /* height: 250px;  Loại bỏ chiều cao cố định */
+    max-width: 400px; /* Giới hạn chiều rộng tối đa để không quá lớn trên màn hình rộng, bạn có thể điều chỉnh giá trị này */
+    height: 250px; 
+    aspect-ratio: 16 / 9; /* Giữ tỷ lệ khung hình 16:9. Bạn có thể thay đổi (ví dụ: 4/3, 3/2, 1/1) */
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy không gian tỷ lệ, cắt nếu cần */
+    border-radius: 12px; /* Có thể giảm nhẹ cho màn hình nhỏ hơn nếu muốn, ví dụ 8px hoặc 10px */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    display: block; /* Đảm bảo xử lý như một block element */
+    /* margin-left: auto; và margin-right: auto; không cần thiết nếu thẻ đã là flex column và align-items: center */
+}
+
+.tts-icon-container {
+    cursor: pointer;
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 1.8rem; /* Sử dụng rem để có thể thay đổi theo font-size gốc của html nếu cần */
+    color: #555;
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.tts-icon-container:hover {
+    color: #007bff; /* Màu khi hover */
+    transform: scale(1.1); /* Phóng to nhẹ khi hover */
+}
+
+/* === Media Queries for Responsiveness === */
+
+/* Cho máy tính bảng và các thiết bị nhỏ hơn */
+@media (max-width: 768px) {
+    .custom-back-btn {
+        font-size: 14px; /* Giảm kích thước chữ của nút BACK */
+        padding: 8px 16px; /* Giảm padding của nút */
+    }
+
+    .flashcard-image {
+        /* Có thể bạn muốn thay đổi aspect-ratio trên màn hình nhỏ hơn nếu cần */
+        /* aspect-ratio: 4 / 3; */
+        border-radius: 10px; /* Giảm bo góc một chút */
+    }
+
+    /* Kích thước chữ trong flashcard sẽ được xử lý bằng clamp() trong JSX,
+       nhưng nếu bạn định nghĩa chúng trong CSS, đây là nơi để điều chỉnh */
+}
+
+/* Cho điện thoại di động */
+@media (max-width: 480px) {
+    /* .studentflashcard-container {
+        padding: 10px; /* Giảm padding của container chính trên màn hình rất nhỏ */
+    /* } */
+
+    .custom-back-btn {
+        font-size: 13px;
+        padding: 6px 12px;
+        top: 15px; /* Điều chỉnh vị trí nút BACK nếu cần */
+        right: 15px;
+    }
+
+    .flashcard-image {
+        aspect-ratio: 4 / 3; /* Cân nhắc tỷ lệ khung hình vuông hơn cho điện thoại */
+        margin-bottom: 15px; /* Giảm margin nếu không gian chật hẹp */
+        border-radius: 8px;
+    }
+
+    .tts-icon-container {
+        font-size: 1.5rem; /* Giảm kích thước icon TTS */
+        bottom: 10px;
+        right: 10px;
+    }
+
+    /* Ví dụ điều chỉnh padding cho thẻ nếu không gian quá hẹp */
+    /* Điều này sẽ cần bạn áp dụng một class cho FlashcardArray hoặc style trực tiếp
+    .flashcard-content-padding-small {
+        padding: 15px !important;
+    }
+    */
 }

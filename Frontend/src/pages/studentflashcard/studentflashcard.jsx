@@ -5,117 +5,179 @@ import { Button, Spinner } from "react-bootstrap";
 import { BsArrowLeft, BsVolumeUp } from 'react-icons/bs';
 import axiosLocal from "../../utils/axios";
 import axios from "axios";
-import './css.css';
+import './css.css'; // Đảm bảo import CSS
 
-
+// Hàm format không đổi, nhưng có thể đặt ra ngoài nếu dùng ở nhiều nơi khác
 function formatExplanationForHtml(explanationString) {
   if (typeof explanationString !== 'string') {
-    // Xử lý trường hợp đầu vào không phải là chuỗi (ví dụ: trả về nguyên gốc hoặc báo lỗi)
     console.warn("Hàm formatExplanationForHtml mong đợi một chuỗi.");
     return explanationString;
   }
-
-  // Regex sẽ tìm kiếm theo thứ tự ưu tiên:
-  // 1. Chuỗi literal "/n"
-  // 2. Một hoặc nhiều dấu "/" liên tiếp (ví dụ: "//", "///", hoặc "/")
-  // 3. Ký tự xuống dòng thực sự (\n)
   return explanationString.replace(/(\/n)|(\/+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
-    if (literalSlashN) {
-      // Khớp với chuỗi "/n" (ví dụ: "text /n text")
-      return '<br/>';
-    } else if (multipleSlashes) {
-      // Khớp với một hoặc nhiều dấu "/" (ví dụ: "/", "//", "///")
-      // multipleSlashes sẽ là chuỗi các dấu "/" đã khớp (ví dụ: "/", "//")
-      // Số lượng <br/> sẽ bằng số lượng dấu "/"
-      return '<br/>'.repeat(multipleSlashes.length);
-    } else if (actualNewline) {
-      // Khớp với ký tự xuống dòng thực sự (\n)
-      return '<br/>';
-    }
-    // Trường hợp này không nên xảy ra nếu regex được thiết kế đúng
+    if (literalSlashN) return '<br/>';
+    if (multipleSlashes) return '<br/>'.repeat(multipleSlashes.length);
+    if (actualNewline) return '<br/>';
     return match;
   });
 }
+
+// Style cho Flashcard (có thể đặt trong file CSS hoặc ở đây)
+const commonCardStyle = {
+  borderRadius: "20px", // Bo tròn nhiều hơn
+  boxShadow: "0 8px 30px rgba(0, 0, 0, 0.15)", // Bóng đổ mềm mại hơn
+  display: "flex",
+  flexDirection: 'column', // Để icon TTS có thể đặt ở dưới cùng
+  justifyContent: "center",
+  alignItems: "center",
+  padding: "25px",
+  position: 'relative', // Để định vị icon TTS
+  boxSizing: 'border-box', // Đảm bảo padding không làm tăng kích thước
+  minHeight: '350px', // Chiều cao tối thiểu cho thẻ
+};
+
+const frontCardStyle = {
+  ...commonCardStyle,
+  backgroundColor: "#FFFFFF", // Nền trắng tinh tế
+  color: "#333",
+  fontWeight: "bold",
+  fontSize: "20px", // Tăng kích thước chữ câu hỏi
+};
+
+const backCardStyle = {
+  ...commonCardStyle,
+  backgroundColor: "#F0F8FF", // AliceBlue - một màu xanh nhạt nhẹ nhàng
+  color: "#2A2A2A",
+  fontWeight: "normal",
+  fontSize: "18px", // Tăng kích thước chữ câu trả lời
+  lineHeight: "1.6", // Giãn dòng cho dễ đọc
+};
+
+
 function StudentFlashCard() {
   const { categoryId } = useParams();
   const navigate = useNavigate();
   const [cards, setCards] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [currentCardIndex, setCurrentCardIndex] = useState(0); // Theo dõi thẻ hiện tại
+
+  // !! QUAN TRỌNG: Chuyển API Key này ra biến môi trường !!
+  // Ví dụ: const PEXELS_API_KEY = process.env.REACT_APP_PEXELS_API_KEY;
+  const PEXELS_API_KEY = '9G8qY5TKqPY7euVsNmBMVnXN0ZUNtYRAGWKOAevtpI72tgur2Sj2xMTo'; // TẠM THỜI - CẦN THAY ĐỔI
 
   useEffect(() => {
     async function fetchCards() {
-         const token = localStorage.getItem("token");
+      const token = localStorage.getItem("token");
       try {
-        const res = await axiosLocal.get(`/teacherquestions/studentquestions/${categoryId}`,  {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+        const res = await axiosLocal.get(`/teacherquestions/studentquestions/${categoryId}`, {
+          headers: { Authorization: `Bearer ${token}` },
         });
         const data = res.data.questions;
 
-        // Giả sử mỗi phần tử có dạng: { question: string, answer: string }
-const formattedCards = await Promise.all(
-  data.map(async (item, index) => {
-    const API_KEY = '9G8qY5TKqPY7euVsNmBMVnXN0ZUNtYRAGWKOAevtpI72tgur2Sj2xMTo';
+        const formattedCards = await Promise.all(
+          data.map(async (item, index) => {
+            const questionText = item.question.replace(/\s*\(.*?\)\s*/g, '').trim();
+            const pexelsQueryTerm = (item.question.match(/\(([^)]+)\)/) || [])[1] || questionText;
+            let imageUrl = null;
 
-    const res = await axios.get('https://api.pexels.com/v1/search', {
-      params: {
-        query: (item.question.match(/\(([^)]+)\)/) || [])[1] || ""?(item.question.match(/\(([^)]+)\)/) || [])[1] || "":item.question.replace(/\s*\(.*?\)\s*/g, '').trim(),
-        per_page: 1,
-      },
-      headers: {
-        Authorization: API_KEY,
-      },
-    });
+            if (PEXELS_API_KEY && pexelsQueryTerm) { // Chỉ gọi Pexels nếu có key và query term
+              try {
+                const pexelsRes = await axios.get('https://api.pexels.com/v1/search', {
+                  params: { query: pexelsQueryTerm, per_page: 1 },
+                  headers: { Authorization: PEXELS_API_KEY },
+                });
+                imageUrl = pexelsRes.data.photos?.[0]?.src?.large || null; // Lấy ảnh large cho chất lượng tốt hơn
+              } catch (pexelsError) {
+                console.warn("Lỗi khi gọi Pexels API:", pexelsError.response?.data || pexelsError.message);
+                // Không chặn luồng, chỉ log lỗi và tiếp tục không có ảnh
+              }
+            }
+            
+            const questionHtml = `<div>${questionText}</div>`;
 
-    const image = res.data.photos?.[0]?.src?.original || null;
-
-    return {
-      id: index + 1,
-      frontHTML: (
-        <>
-      
-          <div dangerouslySetInnerHTML={{ __html: item.question.replace(/\s*\(.*?\)\s*/g, '').trim() }} />
-                 <div
-  style={{ cursor: "pointer", float: "right", fontSize: "1.5rem" }}
-  onClick={(e) => {
-    e.stopPropagation(); // Ngăn click lan ra flashcard
-    const utterance = new SpeechSynthesisUtterance(item.question.replace(/\s*\(.*?\)\s*/g, '').trim());
-    utterance.pitch = 2;
-speechSynthesis.speak(utterance);
-
-  }}
-  title="Nghe đọc"
->
-  <BsVolumeUp fontSize='40px'/>
-</div>
-          {image && <img src={image} alt="pexels" style={{ marginTop: 10, width: '300px',height:'230px' }} />}
-        </>
-      ),
-      backHTML: <div dangerouslySetInnerHTML={{ __html:  formatExplanationForHtml(item.explanation) }} />,
-      image,
-    };
-  })
-);
-
-        console.log(formattedCards)
+            return {
+              id: index + 1,
+              frontHTML: (
+                <>
+                  <div style={{ textAlign: 'center', marginBottom: imageUrl ? '15px' : 'auto' }} dangerouslySetInnerHTML={{ __html: questionHtml }} />
+                  {imageUrl && <img src={imageUrl} alt={`Hình ảnh minh họa cho: ${questionText.substring(0,50)}...`} className="flashcard-image" />}
+                  <div
+                    className="tts-icon-container"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const utterance = new SpeechSynthesisUtterance(questionText);
+                      // utterance.pitch = 1; // Thử bỏ hoặc đặt pitch = 1
+                      speechSynthesis.speak(utterance);
+                    }}
+                    title="Nghe đọc câu hỏi"
+                    aria-label="Nghe đọc câu hỏi" // Accessibility
+                  >
+                    <BsVolumeUp />
+                  </div>
+                </>
+              ),
+              backHTML: (
+                <>
+                  <div style={{width: '100%', textAlign: 'center'}} dangerouslySetInnerHTML={{ __html: formatExplanationForHtml(item.explanation) }} />
+                  {/* <div
+                     className="tts-icon-container"
+                     onClick={(e) => {
+                       e.stopPropagation();
+                       const utterance = new SpeechSynthesisUtterance(item.explanation);
+                       // utterance.pitch = 1; // Thử bỏ hoặc đặt pitch = 1
+                       speechSynthesis.speak(utterance);
+                     }}
+                     title="Nghe đọc giải thích"
+                     aria-label="Nghe đọc giải thích"
+                   >
+                     <BsVolumeUp />
+                   </div> */}
+                </>
+              ),
+            };
+          })
+        );
         setCards(formattedCards);
       } catch (err) {
         console.error("Lỗi khi tải dữ liệu flashcard:", err);
+        // TODO: Hiển thị thông báo lỗi cho người dùng thân thiện hơn
       } finally {
         setLoading(false);
       }
     }
 
-    fetchCards();
-  }, [categoryId]);
+    if (categoryId) { // Chỉ fetch khi có categoryId
+        fetchCards();
+    } else {
+        setLoading(false); // Không có categoryId thì không load gì cả
+        // Có thể navigate về trang trước hoặc hiển thị thông báo
+        console.warn("Không có categoryId để tải flashcards.");
+    }
+
+  }, [categoryId, PEXELS_API_KEY]); // Thêm PEXELS_API_KEY vào dependency array nếu nó là biến state/prop
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: "100vh" }}>
-        <Spinner animation="border" variant="primary" />
+      <div className="loading-container">
+        <Spinner animation="border" variant="light" style={{width: '3rem', height: '3rem'}} />
+        <p style={{marginTop: '1rem', fontSize: '1.2rem'}}>Đang tải flashcards...</p>
       </div>
     );
+  }
+
+  if (!cards.length && !loading) {
+    return (
+        <div className="studentflashcard-container" style={{flexDirection: 'column'}}>
+             <Button
+                variant="outline-light"
+                className="custom-back-btn button-nav"
+                onClick={() => navigate(-1)}
+            >
+                <BsArrowLeft /> {/* Style cho icon đã được thêm vào CSS */}
+                QUAY LẠI
+            </Button>
+            <h3 style={{color: 'white', textAlign: 'center'}}>Không tìm thấy flashcard nào cho chủ đề này.</h3>
+        </div>
+    )
   }
 
   return (
@@ -125,38 +187,40 @@ speechSynthesis.speak(utterance);
         className="custom-back-btn button-nav"
         onClick={() => navigate(-1)}
       >
-        <BsArrowLeft style={{ marginRight: '6px' }} />
-        BACK
+        <BsArrowLeft /> {/* Style cho icon đã được thêm vào CSS */}
+        QUAY LẠI
       </Button>
 
+      {/* Optional: Progress Bar */}
+      { cards.length > 0 && (
+        <div style={{
+            position: 'absolute',
+            top: '20px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            color: 'white',
+            backgroundColor: 'rgba(0,0,0,0.3)',
+            padding: '5px 15px',
+            borderRadius: '10px',
+            fontSize: '1rem',
+            zIndex: 5
+        }}>
+            Thẻ {currentCardIndex + 1} / {cards.length}
+        </div>
+      )}
+
       <FlashcardArray
-      // cycle={true}
         cards={cards}
-        frontContentStyle={{
-          backgroundColor: "#fffaf0",
-          color: "#333",
-          fontWeight: "bold",
-          fontSize: "18px",
-          borderRadius: "16px",
-          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexDirection:'column',
-          padding: "20px"
+        frontContentStyle={frontCardStyle}
+        backContentStyle={backCardStyle}
+        // cycle={true} // Cho phép lặp lại vòng thẻ
+        onCardChange={(id, index) => { // Lấy index thẻ hiện tại
+            setCurrentCardIndex(index);
         }}
-        backContentStyle={{
-          backgroundColor: "#e0ffff",
-          color: "#222",
-          fontWeight: "normal",
-          fontSize: "16px",
-          borderRadius: "16px",
-          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: "20px"
-        }}
+        // Các props khác của react-quizlet-flashcard có thể hữu ích:
+        // width="600px" // Set chiều rộng cố định nếu muốn
+        // height="400px" // Set chiều cao cố định nếu muốn
+        // showCount={false} // Ẩn bộ đếm mặc định nếu bạn tự làm (như ở trên)
       />
     </div>
   );
