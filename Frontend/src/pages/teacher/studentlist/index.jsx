@@ -142,10 +142,10 @@ const StudentList = () => {
                             <span className="sl-quiz-category-name">{item.categoryName}</span>
                             <div className="sl-quiz-scores">
                               <span className="sl-quiz-score sl-quiz-score-max">
-                                Max: {item.maxScore}
+                                Max: {item.maxScore?item.maxScore.toFix(1):''}
                               </span>
                               <span className="sl-quiz-score sl-quiz-score-min">
-                                Min: {item.minScore}
+                                Min: {item.minScore?item.minScore.toFix(1):''}
                               </span>
                             </div>
                           </li>
