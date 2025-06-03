@@ -7,6 +7,18 @@ import Loading from '../../loading/index'; // Giả sử bạn có một compone
 import { Globe, Question ,BookOpen} from 'phosphor-react';
 import { Button, Modal, Pagination } from 'react-bootstrap';
 import { Howl } from 'howler';
+function formatExplanationForHtml(explanationString) {
+  if (typeof explanationString !== 'string') {
+    console.warn("Hàm formatExplanationForHtml mong đợi một chuỗi.");
+    return explanationString;
+  }
+  return explanationString.replace(/(\/n)|(\|+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
+    if (literalSlashN) return '<br/>';
+    if (multipleSlashes) return '<br/>'.repeat(multipleSlashes.length);
+    if (actualNewline) return '<br/>';
+    return match;
+  });
+}
 const StudentQuestion = () => {
   const { categoryId,category } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -139,9 +151,9 @@ const StudentQuestion = () => {
     console.log(questions[currentQuestion])
    const isCorrect = correctAnswer
   .toLowerCase()
-  .replace(/[^\w\sÀ-ỹ|]/gi, '')       // Bỏ dấu câu nhưng giữ chữ cái và dấu tiếng Việt, giữ dấu |
+  .replace(/[^\w\sÀ-ỹ/]/gi, '')       // Bỏ dấu câu nhưng giữ chữ cái và dấu tiếng Việt, giữ dấu |
   .replace(/\s+/g, '')               // Bỏ khoảng trắng
-  .split('|')
+  .split('/')
   .includes(
     selectedOption
       .replace(/<\/?(b|strong|i|em|u)>/gi, '')       // Xóa các thẻ HTML
@@ -270,13 +282,7 @@ const StudentQuestion = () => {
                 <div
                   className="Explanation-content"
                   dangerouslySetInnerHTML={{
-                    __html:(!hideAnswer || holdAnswer?questions[currentQuestion].question.replace(
-                      /\n/g,
-                      '<br/>'
-                    )+`${questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:``}`:questions[currentQuestion].question.replace(
-                      /\n/g,
-                      '<br/>'
-                    ).replace(/\s*\(.*?\)/g, '')
+                    __html:(!hideAnswer || holdAnswer?formatExplanationForHtml(questions[currentQuestion].question)+`${questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:``}`:formatExplanationForHtml(questions[currentQuestion].question).replace(/\s*\(.*?\)/g, '')
                     .trim())+`${questions[currentQuestion].image?`<br/> <img src="${ import.meta.env.VITE_API_BASE_URL_IMAGE+questions[currentQuestion].image}" alt="uploaded image"   style="width: 30%;  display: block; margin: 0 auto;"  />`:``}`
                   }}
                 />
@@ -354,10 +360,7 @@ const StudentQuestion = () => {
                 <div
                   className="Explanation-feedback"
                   dangerouslySetInnerHTML={{
-                    __html:modalMessage.replace(
-                      /\n/g,
-                      '<br/>'
-                    ),
+                    __html:formatExplanationForHtml(modalMessage)
                   }}
                 />
               </div>

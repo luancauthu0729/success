@@ -1,206 +1,249 @@
+/* ParticipantPage.css */
 .participant-page {
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern, readable font */
   padding: 20px;
-  background-color: #fff9c4;
-  border-radius: 10px;
+  background-color: #f8f9fa; /* Softer background color */
+  border-radius: 12px; /* Slightly larger border radius */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
 }
 
-.title {
-  font-size: 24px;
-  margin-bottom: 20px;
+.title { /* Assuming you might want to re-enable a title */
+  font-size: 28px;
+  font-weight: 600;
+  color: #343a40; /* Darker, more professional text color */
+  margin-bottom: 25px;
+  text-align: center;
 }
 
 .participant-table {
   width: 100%;
-  border-collapse: collapse;
-  height: 100%;
+  border-collapse: collapse; /* Keeps borders clean */
 }
-.participant-table thead select{
-  border: none;
-  background-color: inherit;
-  font-weight: 600;
+
+.participant-table thead th { /* Styling for table headers */
+  background-color: #e9ecef; /* Light grey for header background */
+  color: #495057; /* Header text color */
+  font-weight: 600; /* Bold header text */
+  padding: 15px 12px; /* Increased padding */
+  text-align: center;
+  border-bottom: 2px solid #dee2e6; /* Stronger bottom border for header */
 }
-.participant-table thead select:focus{
+
+.participant-table thead select {
+  border: 1px solid #ced4da; /* Subtle border for select */
+  background-color: #fff; /* White background for select */
+  font-weight: 500; /* Slightly less bold than headers */
+  padding: 8px 12px; /* Padding for select */
+  border-radius: 6px; /* Rounded corners for select */
+  cursor: pointer;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.participant-table thead select:focus {
   outline: none;
-  border: none;
-  background-color: inherit;
+  border-color: #80bdff; /* Highlight color on focus */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Focus glow */
 }
-.custom-select {
+
+.custom-select { /* Kept for compatibility, but enhanced above */
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   text-align: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E"); /* Basic dropdown arrow */
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+  padding-right: 2.5rem; /* Space for the arrow */
 }
-.participant-table th,
+
+
 .participant-table td {
-  border-top: 1px solid #ddd; /* Viền trên */
-  /* border-bottom: 1px solid #ddd; */
-  border-left: none;  /* Loại bỏ viền trái */
-  border-right: none;
-  padding: 10px;
+  border-top: 1px solid #e9ecef; /* Lighter border for rows */
+  padding: 12px; /* Consistent padding */
   text-align: center;
-  /* border: none;  */
+  font-size: 1rem; /* Relative font size for better scalability */
+  color: #495057; /* Standard text color */
 }
 
-.participant-table th {
-  background-color: #f4f4f4;
+.participant-table tbody tr:nth-child(even) {
+  background-color: #fdfdfe; /* Subtle striping for readability */
 }
 
+.participant-table tbody tr:hover {
+  background-color: #e9ecef; /* Hover effect for rows */
+}
+
+/* Progress Bar Styling */
 .progress-bar-container {
   width: 100%;
-  background-color: #9b1a1a;
-  border-radius: 10px;
-  height: 20px;
+  background-color: #e9ecef; /* Light grey background for progress bar track */
+  border-radius: 8px; /* Rounded corners */
+  height: 18px; /* Adjusted height */
+  overflow: hidden; /* Ensure progress bar stays within bounds */
 }
 
 .progress-bar {
   height: 100%;
-  background-color: #4caf50;
-  border-radius: 10px;
+  background-color: #28a745; /* Vibrant green for progress */
+  border-radius: 8px; /* Rounded corners */
+  transition: width 0.3s ease-in-out; /* Smooth transition for width changes */
 }
 
+/* Circular Progress Bar Styling */
+.CircularProgressbarContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the circular progress bar if it's the only child */
+  /* Default size can be controlled by inline styles in JSX if varied sizes are needed,
+     or you can set a default here e.g., width: 70px; height: 70px; */
+}
+
+.CircularProgressbar .CircularProgressbar-path {
+  stroke: #007bff; /* Primary color for circular progress path */
+}
+.CircularProgressbar .CircularProgressbar-trail {
+  stroke: #e9ecef; /* Light trail for the circular progress */
+}
+.CircularProgressbar .CircularProgressbar-text {
+  fill: #343a40; /* Text color inside circular progress */
+  font-size: 1.3rem; /* Adjusted for better readability within the circle, assumes score/total format */
+  font-weight: 500;
+}
+
+
+.td-progress-bar {
+  display: flex;
+  justify-content: center; /* Center items horizontally */
+  align-items: center;
+  gap: 15px; /* Reduced gap */
+}
+
+/* Sticky Row Styling */
+.participant-table tbody tr[style*="sticky"] { /* Targeting the sticky row more specifically */
+  background: #fff3cd !important; /* Lighter, more pleasant yellow */
+  font-weight: bold;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1); /* Shadow to lift it off the content */
+}
+/*
+.participant-table tbody tr[style*="sticky"] td:first-child {
+  border-bottom-left-radius: 8px;
+}
+.participant-table tbody tr[style*="sticky"] td:last-child {
+  border-bottom-right-radius: 8px;
+}
+*/
+
+/* Button Styling (if re-enabled) */
 .evaluate-button {
-  background-color: #8e44ad;
+  background-color: #007bff; /* Primary blue */
   color: white;
-  padding: 5px 10px;
+  padding: 8px 15px; /* More padding */
   border: none;
-  border-radius: 5px;
+  border-radius: 6px; /* Rounded corners */
   cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
 }
 
 .evaluate-button:hover {
-  background-color: #9b59b6;
+  background-color: #0056b3; /* Darker blue on hover */
 }
-.td-progress-bar{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  height: 100%;
+
+/* Icon/Rank Styling */
+.participant-table td:first-child { /* Targeting rank column */
+  font-weight: bold;
+  font-size: 1.1rem;
 }
-.CircularProgressbar {
-  width:100px;
+
+/* Alignment */
+.Accuracy-title {
+  text-align: right !important;
 }
-.table-hide-pc{
+
+/* Responsive Adjustments */
+.table-hide-pc {
   display: none;
 }
-.CircularProgressbarContainer{
-  display: flex;
-  align-items: center;
-}
-.Accuracy-title{
- text-align: right !important;
-}
-.participant-table td{
-  font-size: 20px;
-}
+
 @media (max-width: 990px) {
-  .table-hide-mobile{
-   display: none;
+  .table-hide-mobile {
+    display: none;
   }
-  .CircularProgressbarContainer-text{
-    font-size: 8px;
+  .Accuracy-title {
+    text-align: center !important;
   }
-  .table-open-mobile{
-   display: block;
+  .CircularProgressbarContainer { /* Adjust container if controlling size here */
+    /* Example: width: 60px !important; height: 60px !important; */
   }
-  .Accuracy-title{
-   text-align: center !important;
+   .CircularProgressbar .CircularProgressbar-text {
+    font-size: 1.1rem; /* Adjust for smaller circle */
   }
-  .CircularProgressbarContainer{
-   width: 60px !important;
-   height: 60px !important;
+  .participant-table thead th {
+    font-size: 0.85rem; /* Smaller font for headers */
+    padding: 12px 8px;
   }
-  thead{
-   font-size: 11px;
+  .participant-table td {
+    font-size: 0.9rem; /* Smaller font for table data */
+    padding: 10px 8px;
   }
-  .modal-body{
-   padding: 10px;
-  }
-  .participant-page{
-   padding:10px
+  .participant-page {
+    padding: 15px;
   }
 }
+
 @media (max-width: 600px) {
-  .modal-title{
-    font-size: 15px;
+  .participant-table td {
+    padding: 8px 5px;
+    font-size: 0.75rem; /* Further reduce font size */
     word-break: break-word;
   }
-  .modal-content .lb-category{
-    font-size: 9px;
-    gap:5px;
-    /* justify-content:space-around; */
-    margin-top:0px;
-    margin-bottom: 10px;
-    grid-template-columns: repeat(4, 1fr);
+  .td-progress-bar {
+    gap: 8px; /* Reduce gap for smaller screens */
   }
-  .participant-table td{
-    padding: 5px;
-    font-size: 10px;
-    word-break: break-word;
-  }
-  .td-progress-bar{
-    border-bottom:none !important;
-   
-    height: 98%;
-  }
-  .checkbox-container{
-    width: 120px;
-    /* height: 50px; */
-    font-size: 13px !important;
-    text-align: center ;
-  }
-   .table-hide-mobile{
-    display: none;
-   }
-   .table-open-mobile{
-    display: block;
-   }
-   .Accuracy-title{
-    text-align: center !important;
-   }
-   .CircularProgressbarContainer{
-    width: 50px !important;
-    height: 50px !important;
+  .CircularProgressbarContainer { /* Adjust container if controlling size here */
+    /* Example: width: 45px !important; height: 45px !important; */
     flex-direction: column;
-    gap:5px;
-    justify-content: flex-end;
-   }
-
-   thead{
-    font-size: 9px ;
-   }
-   .modal-body{
-    padding: 10px;
-   }
-   .participant-page{
-    padding:10px
-   }
-   .table-hide-pc{
-    display: block;
-   }
- }
-
-
- @media (max-height: 750px) and (max-width: 600px) {
-  /* thead{
-    font-size: 5px;
-   } */
-   .modal-title {
-    font-size: 10px;
-   }
-    thead{
-      font-size: 7px;
-     }
-   .participant-table td {
-    font-size: 8px;
-   }
-   .checkbox-container{ 
-    font-size: 12px !important;
-   }
-   .modal-content .lb-category{
-    font-size: 9px;
-
+    gap: 3px;
+    justify-content: center;
   }
- 
- }
+  .CircularProgressbar .CircularProgressbar-text {
+    font-size: 0.8rem; /* Smaller text for very small circles */
+  }
+  .CircularProgressbarContainer-text { /* Text below circular progress bar on mobile */
+    font-size: 0.65rem;
+    color: #555;
+    text-align: center;
+    display: block; /* Ensure it's visible */
+  }
+  .participant-table thead th {
+    font-size: 0.7rem; /* Smaller header font */
+  }
+  .participant-page {
+    padding: 10px;
+  }
+  .table-hide-pc {
+    display: block; /* Show elements intended for small screens */
+  }
+  .participant-table thead select {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+    background-size: 14px 10px;
+    padding-right: 2rem;
+  }
+}
+
+@media (max-height: 750px) and (max-width: 600px) {
+  .participant-table thead th {
+    font-size: 0.65rem;
+  }
+  .participant-table td {
+    font-size: 0.7rem;
+  }
+  .CircularProgressbarContainer { /* Adjust container if controlling size here */
+    /* Example: width: 40px !important; height: 40px !important; */
+  }
+   .CircularProgressbar .CircularProgressbar-text {
+    font-size: 0.7rem;
+  }
+}

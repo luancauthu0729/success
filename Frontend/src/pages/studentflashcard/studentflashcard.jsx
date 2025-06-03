@@ -13,7 +13,7 @@ function formatExplanationForHtml(explanationString) {
     console.warn("Hàm formatExplanationForHtml mong đợi một chuỗi.");
     return explanationString;
   }
-  return explanationString.replace(/(\/n)|(\/+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
+  return explanationString.replace(/(\/n)|(\|+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
     if (literalSlashN) return '<br/>';
     if (multipleSlashes) return '<br/>'.repeat(multipleSlashes.length);
     if (actualNewline) return '<br/>';

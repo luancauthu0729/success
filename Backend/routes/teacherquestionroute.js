@@ -423,9 +423,9 @@ router.post('/score',checkToken, async (req, res) => {
   question &&
   question.correctanswer
     .toLowerCase()
-    .replace(/[^\w\sÀ-ỹ|]/gi, '') // Bỏ dấu câu nhưng giữ dấu tiếng Việt và dấu |
+    .replace(/[^\w\sÀ-ỹ/]/gi, '') // Bỏ dấu câu nhưng giữ dấu tiếng Việt và dấu |
     .replace(/\s+/g, '')
-    .split('|')
+    .split('/')
     .includes(
       answer.selectedoption
         .replace(/<\/?(b|strong|i|em|u)>/gi, '')   // Xóa thẻ HTML

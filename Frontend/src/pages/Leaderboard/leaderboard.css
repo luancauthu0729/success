@@ -17,7 +17,9 @@
   position: relative;
   overflow: hidden; /* To contain pseudo-elements if needed */
 }
-
+.table-responsive{
+  min-height: 50vh;
+}
 /* Banner */
 .leaderboard-container::before {
   content: 'BẢNG XẾP HẠNG'; /* Vietnamese */
@@ -79,7 +81,7 @@
 .leaderboard-table td {
   padding: 18px 15px; /* Consistent padding */
   border: 1px solid #dee2e6; /* Lighter border color */
-  text-align: left; /* Align text to left for readability */
+  text-align: center; /* Align text to left for readability */
   font-size: 16px;
   vertical-align: middle;
 }
@@ -191,39 +193,15 @@
     margin-right: 5px;
   }
   /* Force table to not be like tables anymore */
-  .leaderboard-table thead {
+  /* .leaderboard-table thead {
     display: none;
-  }
-  .leaderboard-table tbody, .leaderboard-table tr, .leaderboard-table td {
+  } */
+  /* .leaderboard-table tbody, .leaderboard-table tr, .leaderboard-table td {
     display: block;
     width: 100%;
-  }
-  .leaderboard-table tr {
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden; /* Ensures rounded corners apply to children */
-  }
-  .leaderboard-table td {
-    text-align: right; /* Align text to right */
-    padding-left: 50%; /* Create space for label */
-    position: relative;
-    border: none; /* Remove individual cell borders */
-    border-bottom: 1px solid #eee; /* Add bottom border for separation */
-  }
-  .leaderboard-table td:last-child {
-    border-bottom: none;
-  }
-  .leaderboard-table td::before {
-    content: attr(data-label); /* Use data-label for pseudo-element */
-    position: absolute;
-    left: 10px;
-    width: calc(50% - 20px); /* Adjust width */
-    padding-right: 10px;
-    font-weight: bold;
-    text-align: left;
-    white-space: nowrap;
-  }
+  } */
+
+
   .leaderboard-table .top-user,
   .leaderboard-table .second-user,
   .leaderboard-table .third-user,
@@ -257,9 +235,30 @@
     padding: 8px 15px;
   }
   .leaderboard-table td {
-    font-size: 13px;
+    font-size: 11px;
   }
    .leaderboard-table td::before {
     font-size: 13px;
   }
+}
+@media (max-width: 360px) {
+  .lb-category {
+    grid-template-columns: auto auto; /* Two columns for very small screens */
+    gap: 8px;
+  }
+  .lb-category p {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .leaderboard-container::before {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+  .leaderboard-table td {
+    font-size: 10px;
+  }
+   .leaderboard-table th {
+    font-size: 11px;
+  }
+ 
 }
