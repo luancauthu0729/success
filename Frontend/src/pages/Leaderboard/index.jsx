@@ -259,7 +259,7 @@ const Leaderboard = () => {
               <th style={{ position: 'relative' }}><i className="fas fa-percentage"></i> Điểm TB</th>
               <th style={{ position: 'relative' }}>
                   <span style={headerTextStyle} onClick={() => toggleOptions(setShowDistrictOptions, showDistrictOptions)}>
-                      <i className="fas fa-map-marker-alt"></i> Huyện
+                      <i className="fas fa-map-marker-alt"></i> Huyện 🔽
                   </span>
                   {showDistrictOptions && (
                       <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
@@ -269,7 +269,7 @@ const Leaderboard = () => {
               </th>
               <th style={{ position: 'relative' }}>
                   <span style={headerTextStyle} onClick={() => toggleOptions(setShowProvinceOptions, showProvinceOptions)}>
-                      <i className="fas fa-city"></i> Tỉnh
+                      <i className="fas fa-city"></i> Tỉnh 🔽
                   </span>
                   {showProvinceOptions && (
                       <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
@@ -301,7 +301,7 @@ const Leaderboard = () => {
               <th style={{ position: 'relative' }}><i className="fas fa-percentage"></i> Điểm TB</th>
               <th style={{ position: 'relative' }}>
                   <span style={headerTextStyle} onClick={() => toggleOptions(setShowProvinceOptions, showProvinceOptions)}>
-                      <i className="fas fa-city"></i> Tỉnh
+                      <i className="fas fa-city"></i> Tỉnh 🔽
                   </span>
                   {showProvinceOptions && (
                       <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
