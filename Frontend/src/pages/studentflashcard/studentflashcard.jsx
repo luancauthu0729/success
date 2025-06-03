@@ -96,25 +96,59 @@ function StudentFlashCard() {
 
             return {
               id: index + 1,
-              frontHTML: (
-                <>
-                  <div style={{ textAlign: 'center', marginBottom: imageUrl ? '15px' : 'auto' }} dangerouslySetInnerHTML={{ __html: questionHtml }} />
-                  {imageUrl && <img src={imageUrl} alt={`Hình ảnh minh họa cho: ${questionText.substring(0,50)}...`} className="flashcard-image" />}
-                  <div
-                    className="tts-icon-container"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const utterance = new SpeechSynthesisUtterance(questionText);
-                      // utterance.pitch = 1; // Thử bỏ hoặc đặt pitch = 1
-                      speechSynthesis.speak(utterance);
-                    }}
-                    title="Nghe đọc câu hỏi"
-                    aria-label="Nghe đọc câu hỏi" // Accessibility
-                  >
-                    <BsVolumeUp />
-                  </div>
-                </>
-              ),
+           frontHTML: (
+  <>
+    <div
+      style={{ textAlign: 'center', marginBottom: imageUrl ? '15px' : 'auto' }}
+      dangerouslySetInnerHTML={{ __html: questionHtml }}
+    />
+    
+    {imageUrl && (
+      <img
+        src={imageUrl}
+        alt={`Hình minh họa cho: ${questionText.substring(0, 50)}...`}
+        className="flashcard-image"
+      />
+    )}
+
+    <div
+      className="tts-icon-container"
+      onClick={(e) => {
+        e.stopPropagation();
+
+        // Kiểm tra trình duyệt có hỗ trợ tính năng đọc văn bản không
+        if ('speechSynthesis' in window) {
+          // Hủy bất kỳ lời nói nào đang phát
+          window.speechSynthesis.cancel();
+
+          const utterance = new SpeechSynthesisUtterance(questionText);
+
+          // Thiết lập ngôn ngữ đọc là tiếng Anh (có thể thay đổi nếu cần)
+          utterance.lang = 'en-US';
+          utterance.volume = 1.0;
+          // Cố gắng chọn một giọng đọc tiếng Anh phù hợp
+          const voices = window.speechSynthesis.getVoices();
+          const englishVoice = voices.find(voice =>
+            voice.lang === 'en-US' || voice.lang.startsWith('en')
+          );
+          if (englishVoice) {
+            utterance.voice = englishVoice;
+          }
+
+          // Phát đọc văn bản
+          window.speechSynthesis.speak(utterance);
+        } else {
+          // Thông báo nếu trình duyệt không hỗ trợ
+          alert('Trình duyệt của bạn không hỗ trợ chức năng đọc văn bản.');
+        }
+      }}
+      title="Nghe đọc câu hỏi"
+      aria-label="Nghe đọc câu hỏi"
+    >
+      <BsVolumeUp />
+    </div>
+  </>
+),
               backHTML: (
                 <>
                   <div style={{width: '100%', textAlign: 'center'}} dangerouslySetInnerHTML={{ __html: formatExplanationForHtml(item.explanation) }} />
