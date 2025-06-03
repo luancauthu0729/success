@@ -223,8 +223,8 @@
 
 @media (max-width: 480px) {
   .filteraddcontainer{
-   width: 200px;
-   left: -50px;
+   width: 200px !important;
+   left: -50px !important;
 }
   .lb-category {
     grid-template-columns: auto auto; /* Two columns for very small screens */
