@@ -228,7 +228,7 @@ const GroupManagement = () => {
         </div>
 
         <div className="group-management-container__filter-item">
-          <label htmlFor="filterBundleName" className="group-management-container__filter-label">Bundle Name:</label>
+          <label htmlFor="filterBundleName" className="group-management-container__filter-label">Tên Bộ Đề:</label>
           <select
             id="filterBundleName"
             value={filterBundleName}
@@ -237,7 +237,7 @@ const GroupManagement = () => {
           >
             {allBundleNames.map((bundleName, index) => (
               <option key={`bundle-${bundleName}-${index}`} value={bundleName}>
-                {bundleName === '' ? 'Tất cả Bundle' : bundleName}
+                {bundleName === '' ? 'Tất cả Bộ Đề' : bundleName}
               </option>
             ))}
           </select>
@@ -253,7 +253,7 @@ const GroupManagement = () => {
           >
             {allClassNames.map((className, index) => (
               <option key={`class-${className}-${index}`} value={className}>
-                {className === '' ? 'Tất cả Class' : className}
+                {className === '' ? 'Tất cả Lớp Học' : className}
               </option>
             ))}
           </select>
