@@ -1,108 +1,430 @@
-/* General styles for the container */
-.course-detail-container {
-    font-family: 'Arial', sans-serif;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Header section */
-  .course-header {
+/* CourseDetail.css - Sales Oriented */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap');
+
+:root {
+  --primary-font: 'Nunito Sans', sans-serif;
+  --heading-font: 'Poppins', sans-serif;
+  --primary-color: #3498db; /* Xanh dương hiện đại */
+  --secondary-color: #2ecc71; /* Xanh lá cho thành công, lợi ích */
+  --accent-color: #e67e22; /* Cam cho CTA nổi bật */
+  --text-color-dark: #2c3e50; /* Xám đậm cho chữ chính */
+  --text-color-light: #7f8c8d; /* Xám nhạt cho chữ phụ */
+  --background-color: #f7f9fb; /* Nền trắng xám nhẹ */
+  --white-color: #ffffff;
+  --border-color: #e0e4e8;
+  --danger-color: #e74c3c;
+
+  --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.07);
+  --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.1);
+  --border-radius-main: 10px;
+  --border-radius-small: 6px;
+}
+
+body { /* Đảm bảo body có font cơ bản */
+  font-family: var(--primary-font);
+  color: var(--text-color-dark);
+  background-color: var(--background-color);
+  line-height: 1.6;
+}
+
+.course-detail-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: var(--white-color); /* Nền trắng cho nội dung chính */
+}
+
+/* Hero Section */
+.course-hero-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px 20px;
+  background-color: #eaf5fc; /* Nền xanh nhạt cho hero */
+  border-radius: var(--border-radius-main);
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.course-main-title {
+  font-family: var(--heading-font);
+  font-size: 2.8rem; /* To hơn */
+  font-weight: 700;
+  color: var(--text-color-dark);
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.course-tagline {
+  font-size: 1.15rem;
+  color: var(--text-color-light);
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.course-meta-short {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+}
+.course-meta-short span {
+  display: flex;
+  align-items: center;
+}
+.course-meta-short svg {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.hero-image-container {
+  flex: 1;
+  min-width: 300px;
+  max-width: 550px; /* Giới hạn kích thước ảnh */
+  position: relative;
+}
+
+.course-hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-main);
+  box-shadow: var(--shadow-medium);
+  object-fit: cover;
+}
+.course-price-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  padding: 8px 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--border-radius-small);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+/* Content Section Layout */
+.course-content-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.main-course-column {
+  flex: 2; /* Chiếm 2/3 không gian */
+  min-width: 300px;
+}
+
+.sidebar-course-column {
+  flex: 1; /* Chiếm 1/3 không gian */
+  min-width: 280px;
+}
+.sticky-sidebar-content {
+    position: sticky;
+    top: 20px; /* Khoảng cách từ top khi dính */
+}
+
+
+/* Course Section Styling */
+.course-section {
+  margin-bottom: 35px;
+  padding: 25px;
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-main);
+  box-shadow: var(--shadow-soft);
+}
+.section-title {
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-color-dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+}
+.section-title-icon {
+  margin-right: 12px;
+  color: var(--primary-color);
+  font-size: 1.3em;
+}
+
+.course-description-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-color-dark);
+}
+
+/* Custom Lists */
+.custom-list {
+  list-style: none;
+  padding-left: 0;
+  font-size: 1rem;
+}
+.custom-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  color: var(--text-color-dark);
+}
+.custom-list .list-icon {
+  margin-right: 10px;
+  margin-top: 4px; /* Căn chỉnh icon */
+  flex-shrink: 0;
+}
+.checkmark-list .list-icon {
+  color: var(--secondary-color);
+}
+.star-list .list-icon {
+  color: var(--accent-color); /* Hoặc #FFD700 (gold) */
+}
+
+
+/* Sidebar Boxes */
+.course-enroll-box, .teacher-info-box {
+  background-color: var(--white-color);
+  padding: 25px;
+  border-radius: var(--border-radius-main);
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+}
+
+.enroll-box-title, .teacher-box-title {
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--text-color-dark);
+}
+.teacher-box-title {
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+
+.enroll-box-price {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--text-color-dark);
+}
+.enroll-box-price strong {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+.enroll-box-offer {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.cta-button {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white-color);
+  background-color: var(--accent-color); /* Màu CTA chính */
+  border: none;
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.cta-button:hover {
+  background-color: #d35400; /* Màu đậm hơn của accent */
+  transform: translateY(-2px);
+}
+.cta-button:active {
+  transform: translateY(0);
+}
+.cta-button:disabled {
+  background-color: #bdc3c7; /* Xám khi disabled */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.enrollment-error-message {
+  background-color: #ffebee;
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+  padding: 10px 15px;
+  border-radius: var(--border-radius-small);
+  margin-top: 15px; /* Để dưới nút */
+  font-size: 0.9rem;
+  text-align: center;
+}
+.enrollment-error-message svg {
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.enroll-box-assurances {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+}
+.enroll-box-assurances li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.enroll-box-assurances svg {
+  color: var(--secondary-color);
+  margin-right: 8px;
+}
+
+/* Teacher Info Box */
+.teacher-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: 3px solid var(--border-color);
+}
+.teacher-info-box h4 {
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: var(--text-color-dark);
+}
+.teacher-info-box p {
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+.teacher-profile-link {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+.teacher-profile-link:hover {
+  text-decoration: underline;
+}
+
+/* Error page specific */
+.error-container {
     text-align: center;
-    margin-bottom: 30px;
-  }
-  
-  .course-title {
-    font-size: 36px;
-    font-weight: bold;
-    color: #343a40;
-  }
-  
-  .course-subtitle {
-    font-size: 18px;
-    color: #6c757d;
-    margin-top: 10px;
-  }
-  
-  /* Image section */
-  .course-image {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 30px;
-  }
-  
-  .course-thumbnail {
-    width: 100%;
-    max-width: 800px;
-    height: auto;
-    border-radius: 8px;
-  }
-  
-  /* Course info sections */
-  .course-info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  
-  .info-box {
-    flex: 1;
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .info-heading {
-    font-size: 20px;
-    font-weight: bold;
-    color: #007bff;
+    padding: 50px 20px;
+    background-color: var(--white-color);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--shadow-medium);
+    max-width: 700px;
+    margin: 50px auto;
+}
+.error-container h2 {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    color: var(--danger-color);
     margin-bottom: 15px;
+}
+.error-container p {
+    font-size: 1.1rem;
+    color: var(--text-color-light);
+    margin-bottom: 30px;
+}
+.error-icon {
+    color: var(--danger-color);
+    margin-bottom: 20px;
+}
+.error-button {
+    background-color: var(--primary-color); /* Sử dụng màu chính cho nút quay lại */
+    max-width: 300px;
+    margin: 0 auto;
+}
+.error-button:hover {
+    background-color: #2980b9; /* Màu đậm hơn của primary */
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .course-main-title {
+    font-size: 2.4rem;
   }
-  
-  .info-text {
-    font-size: 16px;
-    color: #495057;
-    line-height: 1.6;
+  .course-hero-section {
+    padding: 30px 15px;
   }
-  
-  .benefits-list {
-    list-style-type: none;
-    padding-left: 0;
+}
+
+@media (max-width: 768px) {
+  .course-hero-section {
+    flex-direction: column-reverse; /* Ảnh lên trên trên mobile */
+    padding: 20px 10px;
   }
-  
-  .benefits-list li {
-    font-size: 16px;
-    color: #495057;
-    margin-bottom: 8px;
+  .hero-content {
+      text-align: center; /* Canh giữa nội dung hero trên mobile */
   }
-  
-  /* Enroll button */
-  .enroll-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
+  .course-meta-short {
+      justify-content: center;
   }
-  
-  .enroll-button {
-    font-size: 18px;
-    background-color: #007bff;
-    color: #fff;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  .course-main-title {
+    font-size: 2rem;
   }
-  
-  .enroll-button:hover {
-    background-color: #0056b3;
+  .course-tagline {
+    font-size: 1rem;
   }
-  
-  .enroll-button:active {
-    background-color: #004085;
+  .course-content-section {
+    flex-direction: column;
   }
-  
+  .sidebar-course-column {
+      margin-top: 30px; /* Khoảng cách khi sidebar xuống dưới */
+  }
+  .sticky-sidebar-content {
+      position: static; /* Bỏ sticky trên mobile */
+  }
+  .section-title {
+    font-size: 1.4rem;
+  }
+  .course-enroll-box, .teacher-info-box {
+      padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-main-title {
+    font-size: 1.8rem;
+  }
+  .course-tagline {
+    font-size: 0.95rem;
+  }
+  .course-price-badge {
+    font-size: 1rem;
+    padding: 6px 12px;
+    top: 10px; right: 10px;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+  .cta-button {
+    font-size: 1.05rem;
+    padding: 12px 15px;
+  }
+}

@@ -1,220 +1,414 @@
-/* Các kiểu cho các input lọc */
+/* Thêm vào đầu file nếu chưa có (ví dụ Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+/* Cân nhắc thêm một font display cho tiêu đề lớn nếu muốn tạo điểm nhấn đặc biệt */
+/* @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap'); */
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f7f9fc; /* Nền trang tổng thể nhẹ nhàng hơn */
+  color: #333; /* Màu chữ mặc định */
+  line-height: 1.6;
+    
+}
+
+/* --- CONTAINER CHUNG --- */
+.course-list-page {
+  width: 100%;
+
+  background-color: #ffffff; /* Nền trắng cho phần nội dung chính */
+  padding: 30px 40px; /* Tăng padding */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07); /* Bóng đổ tinh tế hơn */
+  background-image: url('bg-seller.png');
+}
+
+h1.page-title { /* Đặt class riêng cho tiêu đề trang */
+  font-size: 36px; /* Tăng kích thước */
+  font-weight: 700; /* Hoặc 900 nếu muốn rất đậm */
+  /* font-family: 'Montserrat', sans-serif; */ /* Nếu dùng font display */
+  color: #2c3e50; /* Màu tối, sang trọng */
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* --- BỘ LỌC VÀ SẮP XẾP --- */
+.filters-sort-container { /* Container mới bọc cả filter và sort */
+  display: flex;
+  flex-direction: column; /* Mặc định cho mobile */
+  gap: 25px;
+  margin-bottom: 35px;
+  padding: 25px;
+  background-color: #f8f9fa; /* Nền nhẹ cho khu vực filter */
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
 .filters {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-bottom: 30px;
-    justify-content: center;
-  }
-  
-  .filter-group {
-    display: flex;
-    gap: 20px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-  .filter-group-select {
-    display: flex;
-    gap: 20px;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    flex-direction: column;
-  }
-  .filter-input, .filter-select {
-    padding: 12px;
-    font-size: 16px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    width: 100%;
-    max-width: 300px;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  .filter-checkbox {
-    padding: 12px;
-    font-size: 16px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    /* width: 100%; */
-    max-width: 300px;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  .filter-input:focus, .filter-select:focus {
-    border-color: #4e73df;
-    outline: none;
-    box-shadow: 0 4px 10px rgba(78, 115, 223, 0.2);
-  }
-  
-  .free-course-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    flex-wrap: nowrap; /* Không cho phép xuống dòng */
-    white-space: nowrap;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column; /* Mặc định cho mobile */
+  gap: 15px;
+}
+.filter-group-row { /* Class mới cho các group muốn nằm trên 1 hàng ở desktop */
+  display: flex;
+  flex-direction: column; /* Mặc định mobile */
+  gap: 15px;
+  align-items: center; /* Căn giữa các item khi ở dạng row */
+}
+
+
+.filter-input, .filter-select {
+  padding: 12px 18px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: #fff;
+  width: 100%; /* Full width trên mobile */
+  flex-grow: 1;
+  min-width: 180px; /* Giảm min-width một chút */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.filter-input::placeholder {
+  color: #868e96;
+}
+.filter-input:focus, .filter-select:focus {
+  border-color: #4e73df; /* Giữ màu primary khi focus */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15); /* Viền focus mềm mại hơn */
+}
+
+.free-course-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  white-space: nowrap;
+  padding: 12px 18px; /* Đồng nhất padding */
+  border-radius: 8px;
+  background-color: #e9f0ff; /* Màu nền nhẹ nhàng cho free */
+  color: #4e73df; /* Màu chữ tương ứng */
+  border: 1px solid #c9d9ff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%; /* Full width trên mobile, hoặc auto khi inline */
+  justify-content: center;
+}
+.free-course-label:hover {
+  background-color: #d9e4ff;
+}
+.filter-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #4e73df;
+  cursor: pointer;
+}
+
+.sort-container {
+  display: flex;
+  flex-direction: column; /* Mặc định mobile */
+  align-items: flex-start; /* Căn trái label trên mobile */
+  gap: 8px;
+}
+.sort-container label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #495057;
+}
+.sort-container .filter-select {
+  width: 100%; /* Full width trên mobile */
+}
+
+/* --- DANH SÁCH KHÓA HỌC --- */
+.course-list {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 cột trên mobile */
+  gap: 30px; /* Tăng gap */
+  margin-top: 20px;
+}
+
+.course-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e9ecef; /* Thêm border nhẹ */
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.course-image-container { /* Container để giữ tỷ lệ ảnh */
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0; /* Màu placeholder khi ảnh chưa load */
+}
+.course-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-card-content {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #343a40; /* Màu đậm hơn cho tên */
+  margin-bottom: 10px;
+  line-height: 1.3;
+  /* Giới hạn số dòng cho tên khóa học nếu quá dài */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Số dòng tối đa */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.6em; /* Đảm bảo chiều cao cho 2 dòng */
+}
+
+.course-category {
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 12px;
+  font-weight: 500;
+  background-color: #eef2f7; /* Tag category */
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block; /* Để padding có tác dụng */
+  margin-bottom: 15px; /* Tăng khoảng cách */
+}
+.course-category .icon { /* Class cho icon */
+  margin-right: 6px;
+  font-size: 14px; /* Điều chỉnh kích thước icon nếu cần */
+}
+
+.course-info-item { /* Class chung cho các dòng thông tin */
+  font-size: 14px;
+  color: #495057;
+  margin-bottom: 8px; /* Đổi từ margin-top thành margin-bottom */
+  line-height: 1.5;
+  display: flex;
+  align-items: center; /* Căn icon và text */
+  gap: 8px;
+}
+.course-info-item .icon {
+  color: #4e73df; /* Màu icon */
+  font-size: 16px; /* Kích thước icon */
+}
+.course-info-item strong {
+  color: #343a40;
+  font-weight: 500;
+}
+
+.course-price {
+  margin-top: auto; /* Đẩy giá xuống cuối card */
+  padding-top: 15px; /* Tăng padding */
+  font-weight: 700;
+  font-size: 18px; /* Tăng kích thước giá */
+  color: #007bff; /* Màu xanh dương nổi bật cho giá */
+  /* border-top: 1px solid #f1f1f1; */ /* Đường kẻ nhẹ phía trên giá */
+  text-align: right; /* Căn phải cho giá */
+}
+.course-price.free { /* Style riêng cho giá miễn phí */
+  color: #28a745; /* Màu xanh lá */
+}
+.course-price .icon {
+  margin-right: 6px;
+  font-size: 18px;
+}
+
+/* --- KHÔNG CÓ KẾT QUẢ --- */
+.no-results {
+  font-size: 18px;
+  color: #555;
+  text-align: center;
+  padding: 50px 20px; /* Tăng padding */
+  background-color: #fff;
+  border-radius: 12px; /* Đồng bộ border-radius */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-top: 30px;
+  line-height: 1.7;
+}
+.no-results .icon { /* Icon cho no-results */
+  font-size: 48px; /* Icon lớn */
+  color: #4e73df;
+  margin-bottom: 15px;
+  display: block; /* Để margin bottom có tác dụng */
+}
+
+/* --- PHÂN TRANG --- */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px; /* Tăng margin */
+  padding: 15px 0;
+}
+
+.pagination {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  gap: 10px; /* Tăng gap */
+}
+
+.page-item .page-link {
+  padding: 10px 16px; /* Tăng padding */
+  border: 1px solid #dee2e6;
+  color: #007bff; /* Màu link */
+  background-color: #fff;
+  border-radius: 8px; /* Bo góc mềm mại hơn */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 15px; /* Tăng font-size */
+  font-weight: 500;
+}
+
+.page-item .page-link:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+  color: #0056b3;
+}
+
+.page-item.active .page-link {
+  background-color: #007bff; /* Màu primary */
+  color: white;
+  border-color: #007bff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
   .course-list-page {
-    width: 90%;
-    margin: 0 auto;
-    background-color: #f9f9f9;
-    padding: 40px 20px;
-    border-radius: 12px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    width: 95%;
+    padding: 20px 15px;
+    margin: 20px auto;
   }
-  
-  h1 {
-    font-size: 36px;
-    font-weight: 700;
-    color: #2c3e50;
-    margin-bottom: 20px;
-    text-align: center;
+  h1.page-title {
+    font-size: 28px;
+    margin-bottom: 30px;
   }
-  
-  .course-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 30px;
-    margin-top: 20px;
-  }
-  
-  .course-card {
-    background-color: #fff;
+  .filters-sort-container {
     padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    transition: all 0.3s ease;
+    gap: 20px;
   }
-  
-  .course-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  .filter-group, .filter-group-row {
+    flex-direction: column;
+    gap: 15px;
   }
-  
+  .filter-input, .filter-select, .free-course-label, .sort-container{
+    width: 100%;
+  }
+  .course-list {
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+    gap: 20px;
+  }
+  .course-image-container { /* Điều chỉnh chiều cao ảnh trên mobile nếu cần */
+    /* padding-top: 60%; */ /* Ví dụ, nếu muốn ảnh cao hơn chút */
+  }
   .course-name {
-    font-size: 24px;
-    font-weight: 700;
-    color: #4e73df;
-    margin-bottom: 10px;
-  }
-  
-  .course-category {
-    font-size: 16px;
-    color: #7f8c8d;
-    margin-bottom: 15px;
-  }
-  
-  .course-teacher, .course-students, .course-date, .course-price {
-    font-size: 14px;
-    color: #555;
-    margin-top: 10px;
-  }
-  
-  .no-results {
     font-size: 18px;
-    color: #e74c3c;
-    text-align: center;
   }
-  
-  /* Responsive for Mobile (width <= 600px) */
-  @media (max-width: 600px) {
-    .filters {
-      flex-direction: column;
-    }
-  
-    .filter-group {
-      flex-direction: column;
-      gap: 10px;
-    }
-  
-    .filter-input, .filter-select, .filter-checkbox {
-      max-width: 100%;
-    }
-  
-    .course-list-page {
-      padding: 20px;
-    }
-  
-    h1 {
-      font-size: 28px;
-    }
-  
-    .course-name {
-      font-size: 20px;
-    }
-  
-    .course-category, .course-teacher, .course-students, .course-date, .course-price {
-      font-size: 12px;
-    }
+  .course-price {
+    font-size: 16px;
   }
-  
-  /* Responsive for Tablet (width <= 768px) */
-  @media (max-width: 768px) {
-    .filters {
-      flex-direction: column;
-    }
-  
-    .filter-group {
-      flex-direction: column;
-      gap: 10px;
-    }
-  
-    .filter-input, .filter-select, .filter-checkbox {
-      max-width: 100%;
-    }
-  
-    .course-list-page {
-      padding: 30px;
-    }
-  
-    h1 {
-      font-size: 30px;
-    }
-  
-    .course-name {
-      font-size: 22px;
-    }
-  
-    .course-category, .course-teacher, .course-students, .course-date, .course-price {
-      font-size: 14px;
-    }
+  .sort-container {
+    align-items: stretch;
   }
-  
-  /* Responsive for Large Screens (width >= 1200px) */
-  @media (min-width: 1200px) {
-    .filters {
-      flex-direction: row;
-      gap: 30px;
-    }
-  
-    .filter-group {
-      flex-direction: row;
-      gap: 20px;
-    }
-  
-    .filter-input, .filter-select, .filter-checkbox {
-      max-width: 250px;
-    }
-  
-    .course-list-page {
-      padding: 50px;
-    }
-  
-    h1 {
-      font-size: 38px;
-    }
-  
-    .course-name {
-      font-size: 26px;
-    }
-  
-    .course-category, .course-teacher, .course-students, .course-date, .course-price {
-      font-size: 16px;
-    }
+  .sort-container label {
+    margin-bottom: 5px; /* Giữ lại nếu cần */
   }
-  
+  .pagination-container {
+    margin-top: 30px;
+  }
+  .page-item .page-link {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 769px) { /* Tablet và nhỏ hơn Desktop */
+  .filter-group { /* Cho phép group filter nằm ngang nếu có không gian */
+    /* flex-direction: row; */ /* Bỏ comment nếu muốn các input trong 1 group nằm ngang */
+    /* flex-wrap: wrap; */
+    /* align-items: center; */
+  }
+  .filter-group-row { /* Class này sẽ là row trên desktop */
+     flex-direction: row;
+     flex-wrap: wrap;
+  }
+  .free-course-label {
+    width: auto; /* Cho phép co giãn tự nhiên */
+    justify-content: flex-start;
+  }
+   .sort-container {
+    flex-direction: row; /* Sắp xếp nằm ngang */
+    align-items: center;
+    gap: 15px; /* Khoảng cách giữa label và select */
+  }
+  .sort-container .filter-select {
+     width: auto; /* Cho phép co giãn tự nhiên */
+     min-width: 220px; /* Đảm bảo độ rộng tối thiểu */
+  }
+}
+
+
+@media (min-width: 992px) {
+  .course-list {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Giữ nguyên hoặc điều chỉnh minmax */
+  }
+  .filters-sort-container {
+    flex-direction: row; /* Filter và sort cùng hàng */
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Cho phép wrap nếu không đủ chỗ */
+  }
+  .filters {
+     /* flex-direction: row; */ /* Các cụm filter chính có thể nằm ngang */
+     /* align-items: center; */
+     /* gap: 20px; */ /* Giảm gap nếu cần */
+     flex-grow: 1; /* Cho phép phần filters chiếm không gian */
+  }
+  .filter-group {
+    /* flex-basis: auto; */ /* Cho phép co giãn tự nhiên */
+    /* Có thể thêm max-width cho các input để không quá dài */
+  }
+  .sort-container {
+    margin-bottom: 0;
+    width: auto; /* Thu nhỏ lại */
+    flex-shrink: 0; /* Không cho co lại khi không đủ chỗ */
+  }
+}
+
+@media (min-width: 1200px) {
+  .course-list {
+     gap: 35px; /* Tăng gap cho màn hình lớn hơn */
+  }
+  /* Có thể bạn muốn các input filter có kích thước cố định hơn trên màn hình lớn */
+  /* .filter-input, .filter-select {
+    max-width: 250px;
+  } */
+}

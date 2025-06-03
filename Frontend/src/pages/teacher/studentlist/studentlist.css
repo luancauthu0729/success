@@ -1,83 +1,314 @@
-.student-list-container {
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*
+  LƯU Ý QUAN TRỌNG VỀ STYLE BODY:
+  Nếu component này là một phần của một ứng dụng lớn hơn, việc style cho thẻ <body>
+  từ đây có thể gây xung đột với style toàn cục của ứng dụng.
+  Cân nhắc xóa bỏ hoặc chuyển các style này ra file CSS toàn cục của dự án.
+*/
+body {
+  margin: 0;
+  background-color: #f0f2f5;
+  color: #333;
   font-family: 'Poppins', sans-serif;
-  background-color: #f8f9fc;
-  height: 80vh;
+}
+
+.sl-container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 30px;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.student-list-main {
+.sl-main {
   width: 100%;
-  /* max-width: 1100px; */
-  text-align: center;
-  /* max-height: 600px; */
-  overflow-y: scroll;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
 }
 
-.student-list-title {
-  font-size: 32px;
-  font-weight: bold;
-  color: #3949ab;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #5e35b1;
-}
-
-.error-message {
-  color: red;
-  font-size: 18px;
-  margin-top: 10px;
-}
-
-.student-table {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-}
-
-.student-table th,
-.student-table td {
-  border: 1px solid #ddd;
-  padding: 12px;
+.sl-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  padding-bottom: 15px;
+  margin-top: 0;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #e0e0e0;
   text-align: center;
 }
 
-.student-table th {
-  background-color: #3949ab;
-  color: white;
-  font-size: 18px;
-}
-
-.student-table td {
+.sl-error-message {
+  color: #e74c3c;
+  background-color: #fdd;
   font-size: 16px;
-  color: #333;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e74c3c;
+  text-align: center;
 }
 
-.student-table tr:nth-child(even) {
-  background-color: #f3f5fc;
+.sl-no-students-message {
+  color: #555;
+  font-size: 16px;
+  margin-top: 30px;
+  text-align: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
 }
 
-.view-details {
-  color: #5e35b1;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.sl-table {
+  width: 100%;
+  margin-top: 25px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-.view-details:hover {
-  color: #3949ab;
-  text-decoration: underline;
+.sl-table th,
+.sl-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
 }
-.kick-btn {
-  padding: 5px 10px;
-  background-color: red;
+
+.sl-table th {
+  background-color: #3498db;
   color: white;
-  border: none;
-  cursor: pointer;
-  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.kick-btn:hover {
-  background-color: darkred;
+.sl-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sl-table td {
+  font-size: 15px;
+  color: #444;
+}
+
+.sl-table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.sl-table tbody tr:hover {
+  background-color: #e9ecef;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.sl-quiz-category-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.sl-quiz-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sl-quiz-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.sl-quiz-item:first-child {
+    padding-top: 0;
+}
+
+.sl-quiz-category-name {
+  display: block;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  white-space: normal; /* Cho phép tên category xuống dòng nếu quá dài */
+}
+
+.sl-quiz-scores {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các tag xuống dòng nếu không đủ không gian */
+  gap: 8px;
+  align-items: center;
+}
+
+.sl-quiz-score {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap; /* Giữ nội dung tag trên một dòng */
+}
+
+.sl-quiz-score-max {
+  background-color: #28a745;
+}
+
+.sl-quiz-score-min {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.sl-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease, border-color 0.25s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 100px;
+  text-align: center;
+  color: white;
+  white-space: nowrap; /* Ngăn text trong button xuống dòng */
+}
+
+.sl-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.sl-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.sl-btn-pdf {
+  background-color: #17a2b8;
+  border: 1px solid #138496;
+}
+
+.sl-btn-pdf:hover {
+  background-color: #138496;
+  border-color: #117a8b;
+}
+
+.sl-btn-kick {
+  background-color: #dc3545;
+  border: 1px solid #c82333;
+}
+
+.sl-btn-kick:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.sl-pdf-export-content {
+  font-family: 'Arial', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #fff;
+  padding: 15mm;
+  box-sizing: border-box;
+  width: 210mm;
+}
+
+.sl-pdf-export-content div {
+    page-break-after: always;
+}
+
+.sl-pdf-export-content div:last-child {
+    page-break-after: auto;
+}
+
+/* === Responsive Adjustments === */
+
+/* Tablets and larger phones */
+@media (max-width: 768px) {
+  .sl-main {
+    padding: 20px 15px; /* Điều chỉnh padding cho tablet */
+  }
+  .sl-title {
+    font-size: 24px;
+  }
+  .sl-table {
+    display: block;
+    overflow-x: auto; /* Cho phép cuộn ngang bảng */
+    -webkit-overflow-scrolling: touch; /* Cuộn mượt hơn trên iOS */
+     border-radius: 0; /* Bỏ border-radius của table khi nó cuộn ngang để không bị cắt bóng */
+     box-shadow: none; /* Bỏ box-shadow của table khi nó cuộn ngang */
+  }
+   /* Bọc table trong một div để div đó có border-radius và shadow nếu muốn */
+  /* Ví dụ: <div class="sl-table-wrapper"><table class="sl-table">...</table></div> */
+  /* Và style cho .sl-table-wrapper { border-radius: 8px; box-shadow: ...; overflow: hidden; } */
+
+
+  .sl-table th,
+  .sl-table td {
+    white-space: nowrap; /* Quan trọng: Giữ nội dung cell trên một dòng khi cuộn ngang */
+    padding: 12px 15px; /* Tăng padding một chút cho dễ chạm */
+  }
+  .sl-btn {
+    padding: 10px 14px; /* Tăng padding cho dễ chạm */
+    font-size: 13.5px;
+    min-width: 95px;
+  }
+  .sl-quiz-category-name {
+    font-size: 0.88rem;
+  }
+  .sl-quiz-score {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+  .sl-container {
+    padding: 10px; /* Giảm padding ngoài cùng */
+  }
+  .sl-main {
+    padding: 15px 10px; /* Giảm padding bên trong */
+    border-radius: 8px; /* Giảm bo góc một chút */
+  }
+  .sl-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .sl-table th,
+  .sl-table td {
+    padding: 10px 12px; /* Giảm padding cell */
+    font-size: 14px; /* Giảm font chữ trong bảng một chút */
+  }
+   .sl-table th {
+    font-size: 14.5px; /* Giảm font chữ header bảng */
+  }
+  .sl-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+    min-width: 80px; /* Cho phép button nhỏ hơn nữa */
+    gap: 6px; /* Giảm khoảng cách nếu có icon */
+  }
+  .sl-quiz-category-name {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+  }
+  .sl-quiz-score {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+  .sl-error-message, .sl-no-students-message {
+    font-size: 14px;
+    padding: 12px;
+  }
 }
