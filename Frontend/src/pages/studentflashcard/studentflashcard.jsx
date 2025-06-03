@@ -58,7 +58,7 @@ function StudentFlashCard() {
   const navigate = useNavigate();
   const [cards, setCards] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [currentCardIndex, setCurrentCardIndex] = useState(0); // Theo dõi thẻ hiện tại
+  const [currentCardIndex, setCurrentCardIndex] = useState(1); // Theo dõi thẻ hiện tại
 
   // !! QUAN TRỌNG: Chuyển API Key này ra biến môi trường !!
   // Ví dụ: const PEXELS_API_KEY = process.env.REACT_APP_PEXELS_API_KEY;
@@ -205,7 +205,7 @@ function StudentFlashCard() {
             fontSize: '1rem',
             zIndex: 5
         }}>
-            Thẻ {currentCardIndex + 1} / {cards.length}
+            Thẻ {currentCardIndex } / {cards.length}
         </div>
       )}
 
@@ -214,7 +214,8 @@ function StudentFlashCard() {
         frontContentStyle={frontCardStyle}
         backContentStyle={backCardStyle}
         // cycle={true} // Cho phép lặp lại vòng thẻ
-        onCardChange={(id, index) => { // Lấy index thẻ hiện tại
+        onCardChange={(id, index) => { 
+          console.log(index)// Lấy index thẻ hiện tại
             setCurrentCardIndex(index);
         }}
         // Các props khác của react-quizlet-flashcard có thể hữu ích:
