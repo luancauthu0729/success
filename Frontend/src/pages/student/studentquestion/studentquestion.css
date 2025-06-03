@@ -65,8 +65,10 @@
   /* display: inline-block; */
 }
 .question-section .options-section {
-  display: flex;
-  flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+  /* display: flex;
+  flex-direction: column; */
   gap: 30px;
   margin-top: 30px;
   /* max-height: 800px; */
@@ -75,9 +77,6 @@
   word-break: break-word;
   overflow-y: auto;
   overflow-x:hidden
-  /* overflow-y: scroll;
-  
-   */
 }
 .student-question-container .question-section p{
   position: absolute;
@@ -408,6 +407,10 @@ text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
       
       }
 @media (max-width: 600px) {
+  .question-section .options-section{
+    display: flex;
+  flex-direction: column;
+  }
   .modaldialog{
     max-width: 100vw !important;
   }
