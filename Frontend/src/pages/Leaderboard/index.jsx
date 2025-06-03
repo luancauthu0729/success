@@ -141,6 +141,7 @@ const Leaderboard = () => {
     return (
       <>
         <div
+          className='filteraddcontainer'
           style={!currentFilterValue ? activeItemStyle : itemStyle}
           onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
           onMouseLeave={(e) => e.currentTarget.style.backgroundColor = !currentFilterValue ? '#e9ecef' : 'transparent'}
