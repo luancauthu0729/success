@@ -37,7 +37,7 @@ const StudentAnswer = () => {
           }
         );
 
-        setQuestions(shuffleArray(response.data));
+        setQuestions(shuffleArray(response.data.questions));
       } catch (error) {
         console.error(
           'Failed to fetch questions:',
