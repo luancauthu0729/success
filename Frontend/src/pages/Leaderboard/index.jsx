@@ -141,7 +141,7 @@ const Leaderboard = () => {
     return (
       <>
         <div
-          className='filteraddcontainer'
+          
           style={!currentFilterValue ? activeItemStyle : itemStyle}
           onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
           onMouseLeave={(e) => e.currentTarget.style.backgroundColor = !currentFilterValue ? '#e9ecef' : 'transparent'}
@@ -250,7 +250,7 @@ const Leaderboard = () => {
                       <i className="fas fa-school"></i> Trường
                   </span>
                   {showSchoolOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(schoolFilter, setSchoolFilter, uniqueSchools, "Tất cả Trường", () => setShowSchoolOptions(false))}
                       </div>
                   )}
@@ -263,7 +263,7 @@ const Leaderboard = () => {
                       <i className="fas fa-map-marker-alt"></i> Huyện 🔽
                   </span>
                   {showDistrictOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(districtFilter, setDistrictFilter, uniqueDistricts, "Tất cả Huyện", () => setShowDistrictOptions(false))}
                       </div>
                   )}
@@ -273,7 +273,7 @@ const Leaderboard = () => {
                       <i className="fas fa-city"></i> Tỉnh 🔽
                   </span>
                   {showProvinceOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(provinceFilter, setProvinceFilter, uniqueProvinces, "Tất cả Tỉnh", () => setShowProvinceOptions(false))}
                       </div>
                   )}
@@ -292,7 +292,7 @@ const Leaderboard = () => {
                       <i className="fas fa-map-marker-alt"></i> Huyện
                   </span>
                   {showDistrictOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(districtFilter, setDistrictFilter, uniqueDistricts, "Tất cả Huyện", () => setShowDistrictOptions(false))}
                       </div>
                   )}
@@ -305,7 +305,7 @@ const Leaderboard = () => {
                       <i className="fas fa-city"></i> Tỉnh 🔽
                   </span>
                   {showProvinceOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(provinceFilter, setProvinceFilter, uniqueProvinces, "Tất cả Tỉnh", () => setShowProvinceOptions(false))}
                       </div>
                   )}
@@ -324,7 +324,7 @@ const Leaderboard = () => {
                       <i className="fas fa-city"></i> Tỉnh
                   </span>
                   {showProvinceOptions && (
-                      <div style={optionsContainerStyle} onClick={(e) => e.stopPropagation()}>
+                      <div style={optionsContainerStyle} className='filteraddcontainer' onClick={(e) => e.stopPropagation()}>
                           {renderCustomFilterOptions(provinceFilter, setProvinceFilter, uniqueProvinces, "Tất cả Tỉnh", () => setShowProvinceOptions(false))}
                       </div>
                   )}
