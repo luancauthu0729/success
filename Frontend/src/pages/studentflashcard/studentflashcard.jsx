@@ -6,6 +6,36 @@ import { BsArrowLeft, BsVolumeUp } from 'react-icons/bs';
 import axiosLocal from "../../utils/axios";
 import axios from "axios";
 import './css.css';
+
+
+function formatExplanationForHtml(explanationString) {
+  if (typeof explanationString !== 'string') {
+    // Xử lý trường hợp đầu vào không phải là chuỗi (ví dụ: trả về nguyên gốc hoặc báo lỗi)
+    console.warn("Hàm formatExplanationForHtml mong đợi một chuỗi.");
+    return explanationString;
+  }
+
+  // Regex sẽ tìm kiếm theo thứ tự ưu tiên:
+  // 1. Chuỗi literal "/n"
+  // 2. Một hoặc nhiều dấu "/" liên tiếp (ví dụ: "//", "///", hoặc "/")
+  // 3. Ký tự xuống dòng thực sự (\n)
+  return explanationString.replace(/(\/n)|(\/+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
+    if (literalSlashN) {
+      // Khớp với chuỗi "/n" (ví dụ: "text /n text")
+      return '<br/>';
+    } else if (multipleSlashes) {
+      // Khớp với một hoặc nhiều dấu "/" (ví dụ: "/", "//", "///")
+      // multipleSlashes sẽ là chuỗi các dấu "/" đã khớp (ví dụ: "/", "//")
+      // Số lượng <br/> sẽ bằng số lượng dấu "/"
+      return '<br/>'.repeat(multipleSlashes.length);
+    } else if (actualNewline) {
+      // Khớp với ký tự xuống dòng thực sự (\n)
+      return '<br/>';
+    }
+    // Trường hợp này không nên xảy ra nếu regex được thiết kế đúng
+    return match;
+  });
+}
 function StudentFlashCard() {
   const { categoryId } = useParams();
   const navigate = useNavigate();
@@ -30,7 +60,7 @@ const formattedCards = await Promise.all(
 
     const res = await axios.get('https://api.pexels.com/v1/search', {
       params: {
-        query: item.question,
+        query: (item.question.match(/\(([^)]+)\)/) || [])[1] || ""?(item.question.match(/\(([^)]+)\)/) || [])[1] || "":item.question.replace(/\s*\(.*?\)\s*/g, '').trim(),
         per_page: 1,
       },
       headers: {
@@ -45,25 +75,24 @@ const formattedCards = await Promise.all(
       frontHTML: (
         <>
       
-          <div dangerouslySetInnerHTML={{ __html: item.question }} />
+          <div dangerouslySetInnerHTML={{ __html: item.question.replace(/\s*\(.*?\)\s*/g, '').trim() }} />
                  <div
   style={{ cursor: "pointer", float: "right", fontSize: "1.5rem" }}
   onClick={(e) => {
     e.stopPropagation(); // Ngăn click lan ra flashcard
-    const utterance = new SpeechSynthesisUtterance(item.question);
-    utterance.pitch = 2
-console.log(speechSynthesis.getVoices());
+    const utterance = new SpeechSynthesisUtterance(item.question.replace(/\s*\(.*?\)\s*/g, '').trim());
+    utterance.pitch = 2;
 speechSynthesis.speak(utterance);
 
   }}
   title="Nghe đọc"
 >
-  <BsVolumeUp />
+  <BsVolumeUp fontSize='40px'/>
 </div>
-          {image && <img src={image} alt="pexels" style={{ marginTop: 10, maxWidth: '40%' }} />}
+          {image && <img src={image} alt="pexels" style={{ marginTop: 10, width: '300px',height:'230px' }} />}
         </>
       ),
-      backHTML: <div dangerouslySetInnerHTML={{ __html: item.explanation }} />,
+      backHTML: <div dangerouslySetInnerHTML={{ __html:  formatExplanationForHtml(item.explanation) }} />,
       image,
     };
   })
@@ -101,6 +130,7 @@ speechSynthesis.speak(utterance);
       </Button>
 
       <FlashcardArray
+      // cycle={true}
         cards={cards}
         frontContentStyle={{
           backgroundColor: "#fffaf0",

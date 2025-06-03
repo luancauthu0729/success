@@ -125,3 +125,158 @@
   flex-direction: column;
   gap: 5px;
 }
+
+/* questiongroup.css */
+
+/* ... (các style hiện có của bạn) ... */
+
+/* --- Kiểu cho Khu vực Bộ lọc --- */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các item xuống dòng trên màn hình nhỏ */
+  gap: 15px; /* Khoảng cách giữa các filter items */
+  padding: 15px;
+  background-color: #ffffff; /* Nền trắng cho khu vực filter */
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Bóng đổ nhẹ */
+  margin: 20px 0; /* Khoảng cách trên dưới */
+  width: 100%; /* Chiếm toàn bộ chiều rộng container */
+  max-width: 900px; /* Giới hạn chiều rộng tối đa nếu cần */
+  box-sizing: border-box;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column; /* Label ở trên, input ở dưới */
+  flex: 1 1 200px; /* flex-grow, flex-shrink, flex-basis (cho phép co giãn và đặt kích thước cơ bản) */
+  min-width: 180px; /* Chiều rộng tối thiểu trước khi xuống dòng */
+}
+.filter-item-action { /* Dành cho item chứa nút reset để căn chỉnh */
+  display: flex;
+  align-items: flex-end; /* Căn nút xuống dưới nếu label có độ cao khác nhau */
+}
+
+
+.filter-label {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px; /* Khoảng cách giữa label và input/select */
+  display: block; /* Đảm bảo label chiếm một dòng */
+}
+
+.filter-input,
+.filter-select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px; /* Kích thước font nhất quán */
+  width: 100%; /* Chiếm toàn bộ chiều rộng của .filter-item */
+  box-sizing: border-box; /* Để padding không làm tăng kích thước tổng */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  border-color: #5e35b1; /* Màu primary của bạn */
+  outline: none; /* Bỏ outline mặc định */
+  box-shadow: 0 0 0 2px rgba(94, 53, 177, 0.2); /* Hiệu ứng focus nhẹ nhàng */
+}
+
+.filter-reset-button {
+  background-color: #6c757d; /* Màu xám cho nút phụ */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.2s ease-in-out;
+  height: 40px; /* Đồng bộ chiều cao với input/select nếu cần */
+  width: 100%; /* Chiếm hết chiều rộng của filter-item-action */
+}
+
+.filter-reset-button:hover {
+  background-color: #5a6268; /* Darken màu khi hover */
+}
+
+/* --- Cải thiện style cho danh sách group (tùy chọn) --- */
+.edit-group-input {
+  flex-grow: 1;
+  margin-right: 10px;
+  padding: 8px 10px;
+  border: 1px solid #5e35b1;
+  border-radius: 4px;
+}
+
+.group-info {
+  flex-grow: 1;
+  margin-right: 10px;
+  display: flex;
+  flex-direction: column; /* Tên nhóm và details theo chiều dọc */
+}
+
+.group-actions {
+  display: flex;
+  gap: 8px; /* Khoảng cách giữa nút Sửa và Xóa */
+}
+
+.group-categories-details {
+  font-size: 0.8em;
+  color: #555; /* Màu chữ sẫm hơn một chút */
+  margin-top: 5px;
+}
+
+.category-detail-item {
+  margin-left: 10px;
+  line-height: 1.4;
+}
+.category-list li {
+  /* ... các style hiện có ... */
+  align-items: flex-start; /* Nếu nội dung trong li có nhiều dòng, căn trên sẽ đẹp hơn */
+  padding: 12px 15px; /* Điều chỉnh padding nếu cần */
+}
+
+.category-link {
+  /* ... các style hiện có ... */
+  margin-bottom: 5px; /* Thêm khoảng cách nếu có details bên dưới */
+}
+
+.error-message { /* Đảm bảo class này có style */
+  color: red;
+  font-size: 16px; /* Giữ nguyên từ code gốc */
+  margin-bottom: 15px; /* Tăng khoảng cách một chút */
+  text-align: center; /* Căn giữa nếu muốn */
+  width: 100%;
+}
+
+/* Responsive adjustments cho bộ lọc nếu cần */
+@media (max-width: 768px) {
+  .filter-controls {
+    padding: 10px;
+    gap: 10px;
+  }
+  .filter-item {
+    flex-basis: calc(50% - 10px); /* 2 item mỗi hàng trên tablet nhỏ */
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-item {
+    flex-basis: 100%; /* 1 item mỗi hàng trên mobile */
+  }
+  .add-category {
+    flex-direction: column; /* Thêm nhóm cũng xuống dòng */
+  }
+  .add-category-input {
+    width: 100%;
+  }
+  .add-category-input input, .add-category-input select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .add-category button {
+    width: 100%;
+  }
+}
