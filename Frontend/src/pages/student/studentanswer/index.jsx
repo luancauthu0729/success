@@ -3,6 +3,19 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from '../../../utils/axios';
 import  { MathJax } from 'better-react-mathjax'
+
+function formatExplanationForHtml(explanationString) {
+  if (typeof explanationString !== 'string') {
+    console.warn("Hàm formatExplanationForHtml mong đợi một chuỗi.");
+    return explanationString;
+  }
+  return explanationString.replace(/(\/n)|(\|+)|(\n)/g, (match, literalSlashN, multipleSlashes, actualNewline) => {
+    if (literalSlashN) return '<br/>';
+    if (multipleSlashes) return '<br/>'.repeat(multipleSlashes.length);
+    if (actualNewline) return '<br/>';
+    return match;
+  });
+}
 const StudentAnswer = () => {
   const { categoryId } = useParams();
   const [questions, setQuestions] = useState([]);
@@ -130,7 +143,7 @@ const StudentAnswer = () => {
           
           <MathJax>
           <div style={{ maxHeight: '20vh', overflowY: 'auto' }} className="scrollable-container">
-   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].question.replace(/\n/g, '<br/>') }} />
+   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: formatExplanationForHtml(questions[currentQuestion].question) }} />
          </div>
 
        
@@ -173,7 +186,7 @@ const StudentAnswer = () => {
           {/* <h4>Giải thích:</h4> */}
           <MathJax>
           <div style={{ maxHeight:'200px' ,overflowY: 'auto' }} className='scrollable-container'>
-   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: questions[currentQuestion].explanation.replace(/\n/g, '<br/>') }} />
+   <div  className='Explanation-content' dangerouslySetInnerHTML={{ __html: formatExplanationForHtml(questions[currentQuestion].explanation) }} />
 </div>
         
        
