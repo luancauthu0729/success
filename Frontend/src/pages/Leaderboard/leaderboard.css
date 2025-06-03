@@ -1,222 +1,265 @@
 /* Main leaderboard container */
 .lb-body {
-  background-color: #f2f2f2;
+  background-color: #eef1f5; /* Light neutral background */
   padding: 20px;
   min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern system font */
 }
 
 .leaderboard-container {
-  /* max-width: 700px; */
   margin: 0 auto;
-  padding: 30px;
-  background: linear-gradient(135deg, #00bcd4, #8e44ad); /* Gradient background */
-  border-radius: 20px;
-  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 40px 30px; /* Increased padding */
+  background: #ffffff; /* Clean white background */
+  border-radius: 25px; /* Softer border radius */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1), 0 6px 12px rgba(0, 0, 0, 0.08); /* Softer, layered shadow */
   text-align: center;
-  color: black;
+  color: #333; /* Darker text for better readability */
   position: relative;
+  overflow: hidden; /* To contain pseudo-elements if needed */
 }
 
 /* Banner */
 .leaderboard-container::before {
-  content: 'LEADERBOARD';
+  content: 'BẢNG XẾP HẠNG'; /* Vietnamese */
   position: absolute;
-  top: -10px;
+  top: 0; /* Position at the very top */
   left: 50%;
   transform: translateX(-50%);
-  background-color: #fff;
-  color: #007bff;
+  background: linear-gradient(135deg, #007BFF, #0056b3); /* Vibrant blue gradient */
+  color: #fff;
   font-weight: bold;
-  font-size: 24px;
-  padding: 10px;
-  border-radius: 50px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-  /* margin-bottom: 20px; */
-}
-
-/* Stars for the top 3 users */
-.top-stars {
-  font-size: 30px;
-  color: #ffd700;
-  margin-bottom: 10px;
+  font-size: 22px; /* Adjusted font size */
+  padding: 12px 30px; /* Adjusted padding */
+  border-radius: 0 0 15px 15px; /* Rounded bottom corners */
+  box-shadow: 0px 4px 10px rgba(0, 91, 179, 0.3);
+  z-index: 10;
+  letter-spacing: 0.5px;
 }
 
 /* Category selection */
 .lb-category {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  margin-bottom: 30px;
-  margin-top: 30px;
+  gap: 15px; /* Slightly reduced gap */
+  margin-bottom: 35px;
+  margin-top: 70px; /* Increased margin-top to avoid overlap with banner */
 }
 
 .lb-category p {
-  padding: 10px 20px;
-  background-color: #f1f1f1;
-  color: rgb(0, 0, 0);
-  border-radius: 5px;
+  padding: 12px 25px; /* Increased padding */
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 8px; /* Softer radius */
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  font-weight: 500;
 }
 
 .lb-category p:hover {
-  background: #0056b3;
-  color: #f4f4f4;
+  background: #007BFF;
+  color: #fff;
+  transform: translateY(-2px); /* Subtle lift effect */
 }
 
 .lb-category .selected {
-  background: #0056b3;
-  color: #f4f4f4;
-}
-
-/* User boxes */
-.leaderboard-entry {
-  background-color: #f44336; /* Red for top 3 users */
-  margin: 15px 0;
-  padding: 15px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 20px;
+  background: #0056b3; /* Darker shade for selected */
   color: #fff;
-  font-weight: bold;
-}
-
-.leaderboard-entry:nth-child(even) {
-  background-color: #ff5722; /* A bit darker for variety */
-}
-
-/* Rank number */
-.rank {
-  font-size: 25px;
-}
-
-/* Username icon */
-.username-icon {
-  font-size: 28px;
-  margin-right: 10px;
-}
-
-/* Score styling */
-.score {
-  font-size: 22px;
-  font-weight: bold;
-}
-
-/* Category for each user */
-.category {
-  font-size: 18px;
-  color: #fff;
-  font-weight: normal;
+  box-shadow: 0 2px 5px rgba(0, 86, 179, 0.3);
+  transform: translateY(-1px);
 }
 
 /* Table styling */
 .leaderboard-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 30px;
-  /* border:20px solid #333; */
+  margin-top: 20px;
 }
 
-.leaderboard-table th {
-  padding: 15px 50px;
-  border: 1px solid #ddd;
-  text-align: center;
-  font-size: 18px;
-}
+.leaderboard-table th,
 .leaderboard-table td {
-  padding: 15px 25px;
-  border: 1px solid #ddd;
-  text-align: center;
-  font-size: 15px;
+  padding: 18px 15px; /* Consistent padding */
+  border: 1px solid #dee2e6; /* Lighter border color */
+  text-align: left; /* Align text to left for readability */
+  font-size: 16px;
+  vertical-align: middle;
 }
+
 .leaderboard-table th {
-  background:  #f2f2f2;
-  font-weight: bold;
-  color: #333;
+  background: #f8f9fa; /* Very light grey for header */
+  font-weight: 600;
+  color: #495057; /* Dark grey for header text */
+  text-align: center; /* Center align header text */
 }
 
-/* .leaderboard-table tr:nth-child(even) {
-  background: #fafafa;
-} */
-
-.leaderboard-table tr:hover {
-  background:  #f9f9f9;
+.leaderboard-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* Subtle striping for rows */
 }
 
-/* Top 3 User rank styling */
+.leaderboard-table tbody tr:hover {
+  background-color: #e9ecef; /* Hover effect for rows */
+}
+
+/* Top 3 User rank styling with richer colors */
 .leaderboard-table .top-user {
-  background-color: #ffd700; /* Gold for top rank */
+  background-color: #fff3cd; /* Light Gold */
+  color: #664d03; /* Dark Gold text */
   font-weight: bold;
+}
+.leaderboard-table .top-user td {
+  border-color: #ffeeba;
 }
 
 .leaderboard-table .second-user {
-  background-color: #c0c0c0; /* Silver for second place */
+  background-color: #e9ecef; /* Light Silver */
+  color: #495057; /* Dark Silver text */
   font-weight: bold;
+}
+.leaderboard-table .second-user td {
+  border-color: #d6d8db;
 }
 
 .leaderboard-table .third-user {
-  background-color: #cd7f32; /* Bronze for third place */
+  background-color: #ffe8cc; /* Light Bronze */
+  color: #664229; /* Dark Bronze text */
   font-weight: bold;
+}
+.leaderboard-table .third-user td {
+  border-color: #ffd8aa;
 }
 
 .leaderboard-table .other-user {
-  background-color: #e6e6e6; /* Light grey for other users */
+  background-color: #ffffff;
 }
 
 .leaderboard-table td i {
-  margin-right: 8px;
-  font-size: 20px;
-  color: #333;
+  margin-right: 10px;
+  font-size: 18px; /* Slightly larger icons */
+  color: #007BFF; /* Primary color for icons */
+  vertical-align: middle;
 }
 
-.leaderboard-table .fa-question {
-  color: #6c757d; /* Gray for unknown category */
-}
+/* Specific icon colors for visual distinction */
+.leaderboard-table .fa-crown { color: #ffc107; } /* Gold */
+.leaderboard-table .fa-medal { color: #6c757d; } /* Silver/Bronze general medal */
+.leaderboard-table .top-user .fa-medal, .leaderboard-table .top-user .fa-crown { color: #e6a800; }
+.leaderboard-table .second-user .fa-medal { color: #adb5bd;}
+.leaderboard-table .third-user .fa-medal { color: #d99c66;}
 
-.back-button {
-  margin-top: 20px;
-  padding: 12px 24px;
-  font-size: 16px;
-  color: white;
-  background: #007bff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+
+.leaderboard-table .fa-trophy { color: #ffc107; } /* Gold */
+.leaderboard-table .fa-user { color: #007BFF; } /* Blue */
+.leaderboard-table .fa-star { color: #fd7e14; } /* Orange-Gold for score */
+.leaderboard-table .fa-school { color: #28a745; } /* Green */
+.leaderboard-table .fa-map-marker-alt { color: #dc3545; } /* Red */
+.leaderboard-table .fa-city { color: #17a2b8; } /* Teal */
+
+
+.loading-text, .placeholder-text, .no-data td {
+  color: #6c757d;
+  font-size: 18px;
+  padding: 30px;
+  text-align: center;
 }
-.leaderboard-table .fa-trophy{
-  color: #FFD700;
+.no-data td {
+    background-color: #f9f9f9;
 }
-.leaderboard-table .fa-user{
-  color: #007bff;
-}
-/* .leaderboard-table .fa-user{
-  color: #007bff;
-} */
-.leaderboard-table .fa-star{
-  color: gold;
-}
-.back-button:hover {
-  background: #0056b3;
-}
-@media (max-width: 600px) {
-  .leaderboard-container{
-    height: 100vh;
-    padding: 15px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leaderboard-container {
+    padding: 30px 15px;
   }
-  .leaderboard-table td{
-    font-size: 13px;
-   padding: 20px 0px;
+  .leaderboard-container::before {
+    font-size: 18px;
+    padding: 10px 20px;
   }
-  .leaderboard-table th{
+  .lb-category {
+    gap: 10px;
+    margin-top: 60px;
+    flex-wrap: wrap; /* Allow categories to wrap on smaller screens */
+  }
+  .lb-category p {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+  .leaderboard-table td i {
     font-size: 16px;
-   padding: 20px 0px;
+    margin-right: 5px;
   }
-  .lb-category{
-    display: grid;
-    grid-template-columns: auto auto auto;
-    margin-top: 50px;
+  /* Force table to not be like tables anymore */
+  .leaderboard-table thead {
+    display: none;
+  }
+  .leaderboard-table tbody, .leaderboard-table tr, .leaderboard-table td {
+    display: block;
+    width: 100%;
+  }
+  .leaderboard-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners apply to children */
+  }
+  .leaderboard-table td {
+    text-align: right; /* Align text to right */
+    padding-left: 50%; /* Create space for label */
+    position: relative;
+    border: none; /* Remove individual cell borders */
+    border-bottom: 1px solid #eee; /* Add bottom border for separation */
+  }
+  .leaderboard-table td:last-child {
+    border-bottom: none;
+  }
+  .leaderboard-table td::before {
+    content: attr(data-label); /* Use data-label for pseudo-element */
+    position: absolute;
+    left: 10px;
+    width: calc(50% - 20px); /* Adjust width */
+    padding-right: 10px;
+    font-weight: bold;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .leaderboard-table .top-user,
+  .leaderboard-table .second-user,
+  .leaderboard-table .third-user,
+  .leaderboard-table .other-user {
+    background-color: #fff; /* Reset background for stacked view, styling via border or ::before */
+  }
+    .leaderboard-table .top-user { border-left: 5px solid #ffc107; }
+    .leaderboard-table .second-user { border-left: 5px solid #adb5bd; }
+    .leaderboard-table .third-user { border-left: 5px solid #d99c66; }
+
+    .leaderboard-table td:first-child { /* Rank cell */
+        padding-left: 10px; /* No label needed for rank */
+        text-align: left;
+    }
+     .leaderboard-table td:first-child::before {
+        content: ""; /* Remove label for rank */
+     }
+}
+
+@media (max-width: 480px) {
+  .lb-category {
+    grid-template-columns: auto auto; /* Two columns for very small screens */
+    gap: 8px;
+  }
+  .lb-category p {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .leaderboard-container::before {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+  .leaderboard-table td {
+    font-size: 13px;
+  }
+   .leaderboard-table td::before {
+    font-size: 13px;
   }
 }

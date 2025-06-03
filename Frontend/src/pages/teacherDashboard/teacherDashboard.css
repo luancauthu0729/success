@@ -1,213 +1,323 @@
+/* teacherDashboard.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #5e35b1; /* Tím đậm - có thể giữ hoặc chọn màu khác */
+  --primary-color-dark: #4a2a8a;
+  --accent-color: #ff0062; /* Hồng cho tiêu đề - nổi bật nhưng cần cân nhắc */
+  --secondary-accent-color: #007bff; /* Xanh dương cho các nút phụ */
+  --success-color: #28a745; /* Xanh lá cây cho nút submit */
+  --success-color-dark: #218838;
+  --text-color: #333;
+  --text-color-light: #5f6368;
+  --bg-color: #f4f7f6; /* Màu nền chính nhẹ nhàng hơn */
+  --card-bg-color: #ffffff;
+  --border-radius: 12px; /* Tăng độ bo tròn cho hiện đại */
+  --box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Bóng đổ mềm mại hơn */
+  --font-family-primary: 'Poppins', sans-serif;
+  --font-family-secondary: 'Roboto', sans-serif;
+}
+
 .teacher-dashboard-container {
-  font-family: 'Poppins', sans-serif;
-  /* background-color: #e0ffef; */
-  min-height: 81.2vh;
+  font-family: var(--font-family-primary);
+  background-color: var(--bg-color);
+  min-height: 100vh; /* Đảm bảo chiếm toàn bộ chiều cao viewport */
   display: flex;
   justify-content: center;
-  padding: 30px;
-  /* background-image: url('teacherdash.jpeg');
-  background-size: cover;
-  background-position: center; */
+  align-items: flex-start; /* Căn các item từ trên xuống */
+  padding: 40px 20px; /* Tăng padding container */
 }
 
 .teacher-dashboard-main {
   width: 100%;
-  max-width: 1100px;
-  text-align: center; 
+  max-width: 1200px; /* Tăng max-width cho rộng rãi hơn */
+  text-align: center;
 }
 
 .teacher-dashboard-title {
-  font-size: 32px;
-  font-weight: bold;
-  color: #ff0062;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #5e35b1;
+  font-size: 2.5rem; /* 40px */
+  font-weight: 700;
+  color: var(--primary-color); /* Sử dụng màu primary */
+  margin-bottom: 15px; /* Giảm margin dưới */
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--primary-color-dark);
+  display: inline-block; /* Để border chỉ chiếm độ rộng của text */
+}
+
+.teacher-dashboard-header {
+  margin-bottom: 40px; /* Tăng khoảng cách với phần card */
+  background-color: var(--card-bg-color);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  text-align: center;
 }
 
 .teacher-dashboard-header h2 {
-  font-size: 28px;
-  color: #1a237e;
+  font-size: 1.8rem; /* 28px */
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .teacher-dashboard-header h3 {
-  font-size: 20px;
-  color: #0f4586;
+  font-size: 1.1rem; /* 18px */
+  color: var(--text-color-light);
+  font-weight: 500;
+  margin-bottom: 5px;
 }
 
 .teacher-dashboard-header p {
-  font-size: 18px;
-  color: #5f6368;
+  font-size: 1rem; /* 16px */
+  color: var(--text-color-light);
 }
 
 .teacher-dashboard-cards {
-  display: flex;
-  justify-content: space-between;
+  display: grid; /* Sử dụng grid cho linh hoạt hơn */
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Responsive tự động */
   gap: 30px;
-  margin-top: 40px;
+  margin-top: 20px; /* Giảm margin-top vì header đã có margin-bottom */
 }
 
 .teacher-dashboard-card {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.337);
-  width: 48%;
-  padding: 25px;
+  background: var(--card-bg-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 30px; /* Tăng padding card */
   text-align: left;
-  transition: transform 0.3s ease;
-  background-color: #f6fff7;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex; /* Cho phép sắp xếp nội dung bên trong card tốt hơn */
+  flex-direction: column;
 }
 
 .teacher-dashboard-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
-.dashboard-card{
-  background-color: #f6fff7 !important;
+
+.teacher-dashboard-card h2 {
+  font-size: 1.5rem; /* 24px */
+  color: var(--primary-color);
+  margin-bottom: 25px; /* Tăng margin dưới tiêu đề card */
+  font-weight: 600;
+  /* display: flex; */
+  /* align-items: center; */
 }
-.teacher-dashboard-card h2 {  
-  font-size: 24px;
-  color: #333;
-  margin-bottom: 20px;
-}
+/* .teacher-dashboard-card h2 svg {
+  margin-right: 10px;
+} */
 
 .teacher-dashboard-card ul {
   list-style: none;
   padding: 0;
+  margin-bottom: 20px; /* Thêm margin dưới cho danh sách */
 }
 
 .teacher-dashboard-card li {
-  font-size: 18px;
-  margin: 15px 0;
-  align-items: center;
-}
-
-.teacher-dashboard-card li .student-score {
-  color: #5e35b1;
-  font-weight: bold;
-}
-
-.teacher-dashboard-card a {
-  color: #5e35b1;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.teacher-dashboard-card a:hover {
-  color: #3949ab;
-  text-decoration: underline;
-}
-.dashboard-teachers-refferal{
-  display: flex;
-}
-.view-more-btn {
-  display: inline-block;
-  margin-top: 12px;
-  color: #007bff;
-  font-size: 15px;
-  font-weight: bold;
-  text-decoration: none;
-  padding: 10px 15px;
-  border: 2px solid #007bff;
+  font-size: 1rem; /* 16px */
+  color: var(--text-color);
+  margin: 12px 0;
+  padding: 10px;
   border-radius: 6px;
-  transition: background 0.3s ease, color 0.3s ease;
- 
+  background-color: #f9f9f9; /* Nền nhẹ cho mỗi item */
 }
-.teacher-dashboard-btn-content{
-  display: grid;
-  gap: 15px;
+.teacher-dashboard-card li strong{
+  color: var(--primary-color);
+}
+
+
+/* Styles cho các nút điều hướng/hành động */
+.action-link, .view-more-btn {
+  display: flex; /* Sử dụng flex để căn icon và text */
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  color: var(--secondary-accent-color);
+  font-size: 0.95rem; /* 15px */
+  font-weight: 500;
+  text-decoration: none;
+  padding: 12px 20px; /* Tăng padding */
+  border: 2px solid var(--secondary-accent-color);
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  cursor: pointer; /* Đảm bảo có con trỏ chuột */
+  background-color: transparent; /* Nền trong suốt */
+  width: 100%; /* Chiếm toàn bộ chiều rộng nếu nằm trong .teacher-dashboard-btn-content */
   text-align: center;
 }
-.view-more-btn-add {
-  /* display: inline-block; */
-  margin-top: 12px;
-  color: #007bff;
-  font-size: 14px;
-  font-weight: bold;
-  text-decoration: none;
-  padding: 8px 15px;
-  border: 2px solid #007bff;
-  border-radius: 6px;
-  transition: background 0.3s ease, color 0.3s ease;
-  margin-left: 10px;
-}
-.view-more-btn:hover {
-  background: #007bff;
-  color: white;
-  text-decoration: none;
-  cursor: pointer;
-}
-/* Container chung cho form */
-.form-container {
-  /* width: 100%; */
-  max-width: 400px;
-  margin: 0 auto;
-  padding: 20px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+.action-link svg, .view-more-btn svg { /* Style cho icon trong nút */
+  margin-right: 8px;
 }
 
-/* Nhóm input, label */
+.action-link:hover, .view-more-btn:hover {
+  background-color: var(--secondary-accent-color);
+  color: white;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.action-link:hover svg, .view-more-btn:hover svg {
+  fill: white; /* Đổi màu icon khi hover nếu là SVG inline */
+}
+
+
+/* Form styling */
+.form-container {
+  width: 100%;
+  margin-top: 20px; /* Thêm khoảng cách phía trên form */
+  padding: 25px;
+  background-color: #fdfdfd; /* Màu nền form hơi khác card */
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Bóng đổ nhẹ hơn cho form */
+  border: 1px solid #e0e0e0; /* Thêm border nhẹ */
+}
+
 .input-group {
   margin-bottom: 20px;
 }
 
-/* Style cho label */
 .input-label {
-  font-size: 16px;
-  font-weight: bold;
-  color: #333;
+  font-size: 0.9rem; /* 14px */
+  font-weight: 600; /* Đậm hơn chút */
+  color: var(--text-color);
   display: block;
   margin-bottom: 8px;
+  text-align: left;
 }
 
-/* Style cho input */
-.input-field {
+.input-field,
+select.input-field { /* Áp dụng cho cả select */
   width: 100%;
-  padding: 10px;
-  font-size: 14px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 12px 15px; /* Tăng padding */
+  font-size: 1rem; /* 16px */
+  border: 1px solid #ddd; /* Border rõ hơn */
+  border-radius: 8px; /* Bo góc nhiều hơn */
   box-sizing: border-box;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.input-field:focus {
+.input-field:focus,
+select.input-field:focus {
   outline: none;
-  border-color: #4CAF50;
-  box-shadow: 0 0 5px rgba(0, 128, 0, 0.2);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(94, 53, 177, 0.15); /* Hiệu ứng focus đẹp hơn */
 }
 
-/* Style cho button */
 .submit-btn {
   width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  background-color: #4CAF50;
+  padding: 14px; /* Tăng padding */
+  font-size: 1rem; /* 16px */
+  font-weight: 600; /* Đậm hơn */
+  background-color: var(--success-color);
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.submit-btn svg {
+  margin-right: 8px;
 }
 
 .submit-btn:hover {
-  background-color: #45a049;
+  background-color: var(--success-color-dark);
+  transform: translateY(-2px);
 }
 
 .submit-btn:active {
-  background-color: #3e8e41;
+  transform: translateY(0);
 }
 
-/* Thêm một khoảng cách cho toàn bộ form */
-.form-container {
-  font-family: 'Arial', sans-serif;
+
+.teacher-dashboard-btn-content {
+  display: grid;
+  gap: 15px;
+  /* Các nút sẽ tự động chiếm full width do style của .view-more-btn */
 }
-@media (max-width: 600px) {
-  .teacher-dashboard-cards{
-    flex-direction: column;
+
+.empty-state-message {
+  font-size: 1rem;
+  color: var(--text-color-light);
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+}
+
+
+/* Modal Customization */
+.modal-content { /* Ghi đè style của react-bootstrap nếu cần */
+  border-radius: var(--border-radius) !important; /* Quan trọng để ghi đè */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.modal-header {
+  background-color: var(--primary-color);
+  color: white;
+  border-top-left-radius: var(--border-radius) !important;
+  border-top-right-radius: var(--border-radius) !important;
+  padding: 1rem 1.5rem;
+}
+.modal-header .modal-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.modal-header .btn-close { /* Nút close mặc định của bootstrap */
+ filter: brightness(0) invert(1); /* Đổi màu nút close thành trắng */
+}
+.modal-body {
+  padding: 2rem; /* Tăng padding body modal */
+  font-family: var(--font-family-secondary); /* Có thể dùng font khác cho nội dung chi tiết */
+}
+.modal-footer {
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa; /* Nền nhẹ cho footer */
+  border-bottom-left-radius: var(--border-radius) !important;
+  border-bottom-right-radius: var(--border-radius) !important;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .teacher-dashboard-title {
+    font-size: 2rem; /* 32px */
   }
-  .teacher-dashboard-card{
-    width: 100%;
+  .teacher-dashboard-header h2 {
+    font-size: 1.5rem; /* 24px */
   }
- }
+  .teacher-dashboard-header h3 {
+    font-size: 1rem; /* 16px */
+  }
+  .teacher-dashboard-cards {
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+  }
+  .teacher-dashboard-card {
+    padding: 20px;
+  }
+  .teacher-dashboard-card h2 {
+    font-size: 1.3rem; /* 21px */
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-dashboard-container {
+    padding: 20px 10px;
+  }
+  .teacher-dashboard-title {
+    font-size: 1.8rem; /* ~28px */
+  }
+  .action-link, .view-more-btn, .submit-btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+  .input-field, select.input-field {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+}

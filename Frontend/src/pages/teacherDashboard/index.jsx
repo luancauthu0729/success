@@ -1,19 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../utils/axios';
 import { Link, useNavigate } from 'react-router-dom';
-import './teacherDashboard.css';
+import './teacherDashboard.css'; // CSS đã được cập nhật
 import BankPaymentHistory from '../../components/bankHistory/BankPaymentHistory';
 import { Button, Modal } from 'react-bootstrap';
+
+// Import icons (ví dụ với Font Awesome từ react-icons)
+import { FaUserGraduate, FaUsers, FaPlusCircle, FaChalkboardTeacher, FaBook, FaLayerGroup, FaQuestionCircle, FaUniversity, FaIdCard, FaClipboardList, FaLandmark } from 'react-icons/fa';
+import { FiCopy } from 'react-icons/fi'; // Icon cho copy
 
 const TeacherDashboard = () => {
   const [students, setStudents] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
   const [studentId, setStudentId] = useState('');
-  const [classes, setClasses] = useState([]); // Danh sách lớp học
-  const [selectedClass, setSelectedClass] = useState(''); // Lớp học được chọn
-   const [showModal,setShowModal] =useState(false);
-  useEffect(() => { 
+  const [classes, setClasses] = useState([]);
+  const [selectedClass, setSelectedClass] = useState('');
+  const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
     fetchStudents();
     fetchClasses();
   }, []);
@@ -27,16 +32,20 @@ const TeacherDashboard = () => {
       });
       setStudents(response.data);
     } catch (err) {
-      setError('Failed to fetch student data');
+      setError('Failed to fetch student data. Please try again later.');
+      // Cân nhắc hiển thị lỗi này một cách thân thiện hơn trên UI
+      console.error(err);
     }
   };
+
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text).then(() => {
-      alert('Đã sao chép vào clipboard!'); // Thông báo khi sao chép thành công
+      alert('Đã sao chép vào clipboard!');
     }).catch(err => {
-      alert('Không thể sao chép: ', err); // Thông báo nếu có lỗi
+      alert('Không thể sao chép: ', err);
     });
   };
+
   const fetchClasses = async () => {
     try {
       const response = await axios.get('/class/all', {
@@ -46,7 +55,8 @@ const TeacherDashboard = () => {
       });
       setClasses(response.data);
     } catch (err) {
-      setError('Failed to fetch class data');
+      setError('Failed to fetch class data. Please try again later.');
+      console.error(err);
     }
   };
 
@@ -60,7 +70,7 @@ const TeacherDashboard = () => {
       return;
     }
     try {
-      const response = await axios.post(
+      await axios.post( // Không cần gán response nếu không dùng
         '/list/students',
         { studentId, classId: selectedClass },
         {
@@ -70,164 +80,146 @@ const TeacherDashboard = () => {
         }
       );
       alert('Thêm học sinh thành công!');
-
+      setStudentId(''); // Xóa input sau khi thêm
+      setSelectedClass(''); // Reset lựa chọn lớp
+      fetchStudents(); // Cập nhật lại danh sách học sinh nếu cần hiển thị ngay
     } catch (error) {
       console.error('Lỗi khi thêm học sinh:', error);
-      alert('Có lỗi xảy ra khi thêm học sinh');
+      alert(error.response?.data?.message || 'Có lỗi xảy ra khi thêm học sinh');
     }
   };
 
   return (
     <div className="teacher-dashboard-container">
-          <Modal show={showModal} onHide={() => setShowModal(false)} centered  backdrop="static"  fullscreen={true}>
-              <Modal.Header closeButton>
-                <Modal.Title >{"Bank"}</Modal.Title>
-              </Modal.Header >
-              <Modal.Body>
-                      <BankPaymentHistory/>
-              </Modal.Body>
-              <Modal.Footer >
-  
-              </Modal.Footer>
-            </Modal>
-      <div className="teacher-dashboard-main">
-        <h1 className="teacher-dashboard-title">👨‍🏫 Teacher Dashboard</h1>
+      {/* Modal hiển thị BankPaymentHistory */}
+      <Modal 
+        show={showModal} 
+        onHide={() => setShowModal(false)} 
+        centered 
+        backdrop="static" 
+        size="xl" /* Hoặc lg, thay vì fullscreen nếu không cần thiết */
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>
+            <FaLandmark style={{ marginRight: '10px' }} /> Lịch Sử Thanh Toán Ngân Hàng
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <BankPaymentHistory />
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowModal(false)}>
+            Đóng
+          </Button>
+        </Modal.Footer>
+      </Modal>
 
-        <div className="teacher-dashboard-header">
-          <h2>Chào Mừng, {localStorage.getItem('teacherName')}</h2>
-          <h3>
-            {localStorage.getItem('code')} &#40;
-            {localStorage.getItem('institute')}&#41;
-          </h3>
-          <p>Quản lý Lớp và Học sinh!</p>
+      <div className="teacher-dashboard-main">
+        <h1 className="teacher-dashboard-title">
+           👨‍🏫 Teacher Dashboard
+        </h1>
+
+        <header className="teacher-dashboard-header">
+          <h2>Chào Mừng, {localStorage.getItem('teacherName') || 'Giáo viên'}!</h2>
+          {/* <h3>
+            <FaUniversity style={{ marginRight: '8px', color: '#5e35b1' }} />
+            {localStorage.getItem('institute') || 'Tên Trường'} - Mã: {localStorage.getItem('code') || 'N/A'}
+          </h3> */}
+          <p>Nền tảng quản lý lớp học và học sinh của bạn.</p>
+        </header>
+
+        {/* Nút xem lịch sử thanh toán - có thể đặt ở đây hoặc vị trí khác phù hợp */}
+        <div style={{ marginBottom: '30px', textAlign: 'right' }}>
+            <Button variant="outline-primary" onClick={() => setShowModal(true)} className="action-link" style={{width: 'auto'}}>
+                <FaLandmark style={{ marginRight: '8px' }} /> Xem Lịch Sử Thanh Toán
+            </Button>
         </div>
+
+
+        {error && <p className="empty-state-message" style={{color: 'red', borderColor: 'red'}}>{error}</p>}
 
         <div className="teacher-dashboard-cards">
           <section className="teacher-dashboard-card students">
-            <h2>👩‍🎓 Học Sinh Của Bạn</h2>
+            <h2>
+              <FaUsers style={{ marginRight: '10px' }} /> Học Sinh Của Bạn
+            </h2>
             {students.length > 0 ? (
               <>
-                {/* <ul>
-                  {students.slice(0, 5).map((student, i) => (
-                    <li key={student._id}>
-                      <strong>{i + 1}. </strong>
-                      <strong>
-                        {student.fname} {student.lname}
-                      </strong>
-                    </li>
-                  ))}
-                </ul> */}
-                <p onClick={() => navigate('/studentlist')} className="view-more-btn">
-                  Xem Tất Cả Học Sinh 
+                <p 
+                  onClick={() => navigate('/studentlist')} 
+                  className="action-link" // Sử dụng class mới cho các nút/link hành động
+                  style={{marginBottom: '25px'}} // Thêm khoảng cách dưới
+                >
+                  <FaClipboardList style={{ marginRight: '8px' }} /> Xem Tất Cả Học Sinh ({students.length})
                 </p>
-
-                <div className="form-container">
-                  <div className="input-group">
-                    <label htmlFor="studentId" className="input-label">
-                      Student ID:
-                    </label>
-                    <input
-                      type="text"
-                      id="studentId"
-                      value={studentId}
-                      onChange={(e) => setStudentId(e.target.value)}
-                      className="input-field"
-                    />
-                  </div>
-
-                  <div className="input-group">
-                    <label htmlFor="classSelect" className="input-label">
-                      Chọn Lớp Học:
-                    </label>
-                    <select
-                      id="classSelect"
-                      value={selectedClass}
-                      onChange={(e) => setSelectedClass(e.target.value)}
-                      className="input-field"
-                    >
-                      <option value="">-- Chọn lớp học --</option>
-                      {classes.map((cls) => (
-                        <option key={cls._id} value={cls._id}>
-                          {cls.className}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <button onClick={handleAddStudent} className="submit-btn">
-                    Thêm học sinh
-                  </button>
-                </div>
               </>
             ) : (
-              <>
-                <p>No students found for your institute.</p>
-                <div className="form-container">
-                  <div className="input-group">
-                    <label htmlFor="studentId" className="input-label">
-                      Student ID:
-                    </label>
-                    <input
-                      type="text"
-                      id="studentId"
-                      value={studentId}
-                      onChange={(e) => setStudentId(e.target.value)}
-                      className="input-field"
-                    />
-                  </div>
-
-                  <div className="input-group">
-                    <label htmlFor="classSelect" className="input-label">
-                      Chọn Lớp Học:
-                    </label>
-                    <select
-                      id="classSelect"
-                      value={selectedClass}
-                      onChange={(e) => setSelectedClass(e.target.value)}
-                      className="input-field"
-                    >
-                      <option value="">-- Chọn lớp học --</option>
-                      {classes.map((cls) => (
-                        <option key={cls._id} value={cls._id}>
-                          {cls.className}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <button onClick={handleAddStudent} className="submit-btn">
-                    Thêm học sinh
-                  </button>
-                </div>
-              </>
+              !error && <p className="empty-state-message">Hiện tại chưa có học sinh nào trong hệ thống của bạn.</p>
             )}
+            
+            <div className="form-container">
+              <h3 style={{textAlign: 'center', marginBottom: '20px', color: 'var(--primary-color)'}}>Thêm Học Sinh Mới</h3>
+              <div className="input-group">
+                <label htmlFor="studentId" className="input-label">
+                  <FaIdCard style={{ marginRight: '8px' }} /> Student ID:
+                </label>
+                <input
+                  type="text"
+                  id="studentId"
+                  value={studentId}
+                  onChange={(e) => setStudentId(e.target.value)}
+                  className="input-field"
+                  placeholder="Nhập ID học sinh"
+                />
+              </div>
+
+              <div className="input-group">
+                <label htmlFor="classSelect" className="input-label">
+                  <FaChalkboardTeacher style={{ marginRight: '8px' }} /> Chọn Lớp Học:
+                </label>
+                <select
+                  id="classSelect"
+                  value={selectedClass}
+                  onChange={(e) => setSelectedClass(e.target.value)}
+                  className="input-field"
+                >
+                  <option value="">-- Chọn lớp học --</option>
+                  {classes.map((cls) => (
+                    <option key={cls._id} value={cls._id}>
+                      {cls.className}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button onClick={handleAddStudent} className="submit-btn">
+                <FaPlusCircle style={{ marginRight: '8px' }} /> Thêm Học Sinh
+              </button>
+            </div>
           </section>
 
           <section className="teacher-dashboard-card quizzes">
-            <h2>📚 Quản Lý Nội Dung</h2>
-            <p>Xem trước và chỉnh sửa các bài kiểm tra</p>
-            <p>Quản lý các bài kiểm tra thuộc các lớp khác nhau</p>
+            <h2>
+              <FaBook style={{ marginRight: '10px' }} /> Quản Lý Nội Dung
+            </h2>
+            <p style={{marginBottom: '20px', color: 'var(--text-color-light)'}}>
+              Tạo mới, xem trước và chỉnh sửa các bài kiểm tra, quản lý tài liệu học tập cho các lớp.
+            </p>
             <div className='teacher-dashboard-btn-content'>
-            <p onClick={() => navigate('/teacherclass')} className="view-more-btn">
-              Lớp Học
-            </p>
-            <p onClick={() => navigate('/teacherbundle')} className="view-more-btn">
-              Bộ Đề
-            </p>
-            <p onClick={() => navigate('/teachercategory')} className="view-more-btn">
-            Đề Thi
-            </p>
-            <p onClick={() => navigate('/teachergroup')} className="view-more-btn">
-            Nhóm Câu hỏi
-            </p>
+              <button onClick={() => navigate('/teacherclass')} className="action-link">
+                <FaChalkboardTeacher style={{ marginRight: '8px' }} /> Lớp Học
+              </button>
+              <button onClick={() => navigate('/teacherbundle')} className="action-link">
+                <FaLayerGroup style={{ marginRight: '8px' }} /> Bộ Đề Thi
+              </button>
+              <button onClick={() => navigate('/teachercategory')} className="action-link">
+                <FaBook style={{ marginRight: '8px' }} /> Đề Thi Lẻ
+              </button>
+              <button onClick={() => navigate('/teachergroup')} className="action-link">
+                <FaQuestionCircle style={{ marginRight: '8px' }} /> Nhóm Câu Hỏi
+              </button>
             </div>
-         
-            
           </section>
-{/* <section className="dashboard-card leaderboard">
-        <Button onClick={()=>setShowModal(true)}>Xem lịch sử thanh toán</Button>
-</section> */}
-
         </div>
       </div>
     </div>

@@ -1,321 +1,300 @@
-import  {  useEffect, useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-import axios from '../../utils/axios';
+import { useEffect, useState } from 'react';
+import axios from '../../utils/axios'; // Giả định đường dẫn này đúng
 import './leaderboard.css';
 
 const Leaderboard = () => {
   const [leaderboard, setLeaderboard] = useState([]);
-    const [data, setData] = useState([]);
+  const [data, setData] = useState([]); // Dữ liệu gốc từ API cho individual
   const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('individual');
-  // const navigate = useNavigate();
 
-  const lbcategoryselect = async (cat) => {
+  // Hàm fetch dữ liệu cá nhân ban đầu và khi chọn category 'individual'
+  const fetchIndividualLeaderboard = async () => {
     setLoading(true);
-    setSelectedCategory(cat);
     try {
-      const response = await axios.get(
-        `/leaderboard/${cat.toUpperCase()}`
-      );
-      setData(response.data);
-      setLeaderboard(response.data);
+      const response = await axios.get('/leaderboard/INDIVIDUAL'); // Luôn fetch INDIVIDUAL làm base
+      setData(response.data); // Lưu dữ liệu gốc
+      setLeaderboard(response.data); // Hiển thị dữ liệu cá nhân ban đầu
+      setSelectedCategory('individual'); // Đảm bảo category được set đúng
     } catch (error) {
       console.error('Failed to fetch leaderboard:', error);
+      setLeaderboard([]); // Xóa dữ liệu cũ nếu lỗi
     } finally {
       setLoading(false);
     }
   };
- const lbcategoryselectfilterSchools = async (cat) => {
-    setSelectedCategory(cat);
 
-    let schoolStats = {};
+  // useEffect để fetch dữ liệu cá nhân khi component mount lần đầu
+  useEffect(() => {
+    fetchIndividualLeaderboard();
+  }, []);
 
-    for (const s of data) {
+  const handleCategorySelect = (cat) => {
+    setSelectedCategory(cat); // Cập nhật category được chọn ngay
+
+    if (cat === 'individual') {
+      // Nếu dữ liệu gốc `data` đã có, sử dụng nó, không cần fetch lại trừ khi muốn refresh
+      if(data.length > 0) {
+        setLeaderboard(data);
+      } else {
+        fetchIndividualLeaderboard(); // Fetch nếu data rỗng
+      }
+      return;
+    }
+
+    setLoading(true); // Set loading cho các filter khác
+    let processedData = [];
+
+    if (cat === 'school') {
+      let schoolStats = {};
+      data.forEach(s => {
         if (!schoolStats[s.school]) {
-            schoolStats[s.school] = {
-                school: s.school,
-                province: s.province || null,
-                district: s.district || null,
-                totalScore: 0,
-                studentCount: 0
-            };
+          schoolStats[s.school] = {
+            school: s.school,
+            province: s.province || 'N/A',
+            district: s.district || 'N/A',
+            totalScore: 0,
+            studentCount: 0,
+          };
         }
-
         schoolStats[s.school].totalScore += s.score;
         schoolStats[s.school].studentCount += 1;
-    }
-
-    const result = Object.values(schoolStats)
+      });
+      processedData = Object.values(schoolStats)
         .map(school => ({
-            ...school,
-            averageScore: school.totalScore / school.studentCount
+          ...school,
+          averageScore: school.studentCount > 0 ? school.totalScore / school.studentCount : 0,
         }))
-        .sort((a, b) => b.totalScore - a.totalScore)
-        .map((school, index) => ({
-            ...school,
-            rank: index + 1
-        }));
-
-    setLeaderboard(result);
-};
- const lbcategoryselectfilterdistrics = async (cat) => {
-    setSelectedCategory(cat);
-
-    let districStats = {};
-
-    for (const s of data) {
-        if (!districStats[s.district]) {
-            districStats[s.district] = {
-                district: s.district,
-                province: s.province || null,
-                totalScore: 0,
-                studentCount: 0
-            };
+        .sort((a, b) => b.totalScore - a.totalScore); // Sắp xếp theo tổng điểm
+    } else if (cat === 'districs') { // Sửa 'districs' thành 'district' nếu tên category là 'district'
+      let districtStats = {};
+      data.forEach(s => {
+        if (!districtStats[s.district]) {
+          districtStats[s.district] = {
+            district: s.district || 'N/A',
+            province: s.province || 'N/A',
+            totalScore: 0,
+            studentCount: 0,
+          };
         }
-
-        districStats[s.district].totalScore += s.score;
-        districStats[s.district].studentCount += 1;
-    }
-
-    const result = Object.values(districStats)
-        .map(school => ({
-            ...school,
-            averageScore: school.totalScore / school.studentCount
+        districtStats[s.district].totalScore += s.score;
+        districtStats[s.district].studentCount += 1;
+      });
+      processedData = Object.values(districtStats)
+        .map(district => ({
+          ...district,
+          averageScore: district.studentCount > 0 ? district.totalScore / district.studentCount : 0,
         }))
-        .sort((a, b) => b.totalScore - a.totalScore)
-        .map((school, index) => ({
-            ...school,
-            rank: index + 1
-        }));
-
-    setLeaderboard(result);
-};
- const lbcategoryselectfilterprovinces = async (cat) => {
-    setSelectedCategory(cat);
-
-    let provinceStats = {};
-
-    for (const s of data) {
+        .sort((a, b) => b.totalScore - a.totalScore);
+    } else if (cat === 'provinces') { // Sửa 'provinces' thành 'province' nếu tên category là 'province'
+      let provinceStats = {};
+      data.forEach(s => {
         if (!provinceStats[s.province]) {
-            provinceStats[s.province] = {
-                province: s.province ,
-                totalScore: 0,
-                studentCount: 0
-            };
+          provinceStats[s.province] = {
+            province: s.province || 'N/A',
+            totalScore: 0,
+            studentCount: 0,
+          };
         }
-
         provinceStats[s.province].totalScore += s.score;
         provinceStats[s.province].studentCount += 1;
+      });
+      processedData = Object.values(provinceStats)
+        .map(province => ({
+          ...province,
+          averageScore: province.studentCount > 0 ? province.totalScore / province.studentCount : 0,
+        }))
+        .sort((a, b) => b.totalScore - a.totalScore);
     }
 
-    const result = Object.values(provinceStats)
-        .map(school => ({
-            ...school,
-            averageScore: school.totalScore / school.studentCount
-        }))
-        .sort((a, b) => b.totalScore - a.totalScore)
-        .map((school, index) => ({
-            ...school,
-            rank: index + 1
-        }));
+    setLeaderboard(processedData.map((item, index) => ({ ...item, rank: index + 1 })));
+    setLoading(false);
+  };
 
-    setLeaderboard(result);
-};
-useEffect(()=>{
-  lbcategoryselect('individual');
-},[])
+
+  const renderTableHeaders = () => {
+    if (selectedCategory === 'individual') {
+      return (
+        <thead>
+          <tr>
+            <th><i className="fas fa-trophy"></i> Hạng</th>
+            <th><i className="fas fa-user"></i> Tên</th>
+            <th><i className="fas fa-star"></i> Điểm</th>
+            <th><i className="fas fa-school"></i> Trường</th>
+            <th><i className="fas fa-map-marker-alt"></i> Huyện</th>
+            <th><i className="fas fa-city"></i> Tỉnh</th>
+          </tr>
+        </thead>
+      );
+    }
+    if (selectedCategory === 'school') {
+      return (
+        <thead>
+          <tr>
+            <th><i className="fas fa-trophy"></i> Hạng</th>
+            <th><i className="fas fa-school"></i> Trường</th>
+            <th><i className="fas fa-star"></i> Tổng Điểm</th>
+            <th><i className="fas fa-users"></i> Số HS</th>
+            <th><i className="fas fa-percentage"></i> Điểm TB</th>
+            <th><i className="fas fa-map-marker-alt"></i> Huyện</th>
+            <th><i className="fas fa-city"></i> Tỉnh</th>
+          </tr>
+        </thead>
+      );
+    }
+    if (selectedCategory === 'districs') { // hoặc 'district'
+      return (
+        <thead>
+          <tr>
+            <th><i className="fas fa-trophy"></i> Hạng</th>
+            <th><i className="fas fa-map-marker-alt"></i> Huyện</th>
+            <th><i className="fas fa-star"></i> Tổng Điểm</th>
+            <th><i className="fas fa-users"></i> Số HS</th>
+            <th><i className="fas fa-percentage"></i> Điểm TB</th>
+            <th><i className="fas fa-city"></i> Tỉnh</th>
+          </tr>
+        </thead>
+      );
+    }
+    if (selectedCategory === 'provinces') { // hoặc 'province'
+      return (
+        <thead>
+          <tr>
+            <th><i className="fas fa-trophy"></i> Hạng</th>
+            <th><i className="fas fa-city"></i> Tỉnh</th>
+            <th><i className="fas fa-star"></i> Tổng Điểm</th>
+            <th><i className="fas fa-users"></i> Số HS</th>
+            <th><i className="fas fa-percentage"></i> Điểm TB</th>
+          </tr>
+        </thead>
+      );
+    }
+    return null;
+  };
+
+  const renderTableRows = () => {
+    if (leaderboard.length === 0 && !loading) {
+      return (
+        <tr className="no-data">
+          <td colSpan={selectedCategory === 'individual' ? 6 : (selectedCategory === 'provinces' ? 5 : (selectedCategory === 'school' ? 7 : 6) )}>
+            Không có dữ liệu cho mục này
+          </td>
+        </tr>
+      );
+    }
+
+    return leaderboard.map((entry, index) => {
+      let rankClass = '';
+      let icon = null;
+      const rank = entry.rank || index + 1; // Sử dụng rank từ entry nếu có, nếu không thì +1
+
+      if (rank === 1) {
+        rankClass = 'top-user';
+        icon = <i className="fas fa-crown"></i>;
+      } else if (rank === 2) {
+        rankClass = 'second-user';
+        icon = <i className="fas fa-medal"></i>;
+      } else if (rank === 3) {
+        rankClass = 'third-user';
+        icon = <i className="fas fa-medal"></i>;
+      } else {
+        rankClass = 'other-user';
+      }
+
+      if (selectedCategory === 'individual') {
+        return (
+          <tr key={entry._id || `individual-${index}`} className={rankClass}>
+            <td data-label="Hạng">{icon} {rank}</td>
+            <td data-label="Tên">{entry.name}</td>
+            <td data-label="Điểm">{entry.score?.toFixed(0) || 0}</td>
+            <td data-label="Trường">{entry.school || 'N/A'}</td>
+            <td data-label="Huyện">{entry.district || 'N/A'}</td>
+            <td data-label="Tỉnh">{entry.province || 'N/A'}</td>
+          </tr>
+        );
+      }
+      if (selectedCategory === 'school') {
+        return (
+          <tr key={entry.school || `school-${index}`} className={rankClass}>
+            <td data-label="Hạng">{icon} {rank}</td>
+            <td data-label="Trường">{entry.school}</td>
+            <td data-label="Tổng Điểm">{entry.totalScore?.toFixed(0) || 0}</td>
+            <td data-label="Số HS">{entry.studentCount}</td>
+            <td data-label="Điểm TB">{entry.averageScore?.toFixed(2) || 0}</td>
+            <td data-label="Huyện">{entry.district || 'N/A'}</td>
+            <td data-label="Tỉnh">{entry.province || 'N/A'}</td>
+          </tr>
+        );
+      }
+      if (selectedCategory === 'districs') { // hoặc 'district'
+        return (
+          <tr key={entry.district || `district-${index}`} className={rankClass}>
+            <td data-label="Hạng">{icon} {rank}</td>
+            <td data-label="Huyện">{entry.district}</td>
+            <td data-label="Tổng Điểm">{entry.totalScore?.toFixed(0) || 0}</td>
+            <td data-label="Số HS">{entry.studentCount}</td>
+            <td data-label="Điểm TB">{entry.averageScore?.toFixed(2) || 0}</td>
+            <td data-label="Tỉnh">{entry.province || 'N/A'}</td>
+          </tr>
+        );
+      }
+      if (selectedCategory === 'provinces') { // hoặc 'province'
+        return (
+          <tr key={entry.province || `province-${index}`} className={rankClass}>
+            <td data-label="Hạng">{icon} {rank}</td>
+            <td data-label="Tỉnh">{entry.province}</td>
+            <td data-label="Tổng Điểm">{entry.totalScore?.toFixed(0) || 0}</td>
+            <td data-label="Số HS">{entry.studentCount}</td>
+            <td data-label="Điểm TB">{entry.averageScore?.toFixed(2) || 0}</td>
+          </tr>
+        );
+      }
+      return null;
+    });
+  };
+
   return (
     <div className="lb-body">
       <div className="leaderboard-container">
-        {/* <h2>Leaderboard</h2> */}
         <div className="lb-category">
           <p
-            className={selectedCategory == 'individual' ? 'selected' : ''}
-            onClick={() => lbcategoryselect('individual')}
+            className={selectedCategory === 'individual' ? 'selected' : ''}
+            onClick={() => handleCategorySelect('individual')}
           >
             Cá Nhân
           </p>
           <p
-            className={selectedCategory == 'school' ? 'selected' : ''}
-            onClick={() => lbcategoryselectfilterSchools('school')}
+            className={selectedCategory === 'school' ? 'selected' : ''}
+            onClick={() => handleCategorySelect('school')}
           >
             Trường
           </p>
           <p
-            className={selectedCategory == 'districs' ? 'selected' : ''}
-            onClick={() => lbcategoryselectfilterdistrics('districs')}
+            className={selectedCategory === 'districs' ? 'selected' : ''} // hoặc 'district'
+            onClick={() => handleCategorySelect('districs')} // hoặc 'district'
           >
             Huyện
           </p>
           <p
-            className={selectedCategory == 'provinces' ? 'selected' : ''}
-            onClick={() => lbcategoryselectfilterprovinces('provinces')}
+            className={selectedCategory === 'provinces' ? 'selected' : ''} // hoặc 'province'
+            onClick={() => handleCategorySelect('provinces')} // hoặc 'province'
           >
             Tỉnh
           </p>
         </div>
- 
-        {!selectedCategory && (
-          <p className="placeholder-text">
-            Please select a category to view the leaderboard.
-          </p>
+
+        {loading && <p className="loading-text">Đang tải...</p>}
+
+        {!loading && (
+          <div className="table-responsive"> {/* Bọc bảng để cuộn nếu cần trên màn hình nhỏ */}
+            <table className="leaderboard-table">
+              {renderTableHeaders()}
+              <tbody>
+                {renderTableRows()}
+              </tbody>
+            </table>
+          </div>
         )}
-
-        {loading && <p className="loading-text">Loading...</p>}
-
-        {!loading && selectedCategory && (
-          <table className="leaderboard-table">
-              {selectedCategory=='individual'?  <thead>
-              <tr>
-                <th>
-                  <i className="fas fa-trophy"></i> Hạng
-                </th>
-                <th>
-                  <i className="fas fa-user"></i> <br></br>Tên
-                </th>
-                <th>
-                  <i className="fas fa-star"></i> Điểm
-                </th>
-             <th>
-  <i className="fas fa-school"></i><br/> Trường
-</th>
-<th>
-  <i className="fas fa-map-marker-alt"></i><br/> Huyện 
-</th>
-<th>
-  <i className="fas fa-city"></i><br/> Tỉnh 
-</th>
-              </tr>
-            </thead>:''}
-            {selectedCategory=='school'?  <thead>
-              <tr>
-                <th>
-                  <i className="fas fa-trophy"></i> <br/> Hạng
-                </th>
-                <th>
-                   <i className="fas fa-school"></i><br/> Trường
-                </th>
-                <th>
-                  <i className="fas fa-star"></i>  <br/>Điểm
-                </th>
-    
-<th>
-  <i className="fas fa-map-marker-alt"></i><br/> Huyện 
-</th>
-<th>
-  <i className="fas fa-city"></i><br/> Tỉnh 
-</th>
-              </tr>
-            </thead>:''}
-  {selectedCategory=='districs'?  <thead>
-              <tr>
-                <th>
-                  <i className="fas fa-trophy"></i> <br/> Hạng
-                </th>
-               <th>
-  <i className="fas fa-map-marker-alt"></i><br/> Huyện 
-</th>
-                <th>
-                  <i className="fas fa-star"></i>  <br/>Điểm
-                </th>
-    
-
-<th>
-  <i className="fas fa-city"></i><br/> Tỉnh 
-</th>
-              </tr>
-            </thead>:''}
-             {selectedCategory=='provinces'?  <thead>
-              <tr>
-                <th>
-                  <i className="fas fa-trophy"></i> <br/> Hạng
-                </th>
-            <th>
-  <i className="fas fa-city"></i><br/> Tỉnh 
-</th>
-                <th>
-                  <i className="fas fa-star"></i>  <br/>Điểm
-                </th>
-    
-
-
-              </tr>
-            </thead>:''}
-            <tbody>
-              {leaderboard.length > 0 ? (
-                leaderboard.map((entry, index) => {
-                  let rankClass = '';
-                  let icon = null;
-
-                  // Apply styles based on rank and assign appropriate icon
-                  if (index === 0) {
-                    rankClass = 'top-user';
-                    icon = <i className="fas fa-crown"></i>; // Crown for top user
-                  } else if (index === 1) {
-                    rankClass = 'second-user';
-                    icon = <i className="fas fa-medal"></i>; // Medal for second place
-                  } else if (index === 2) {
-                    rankClass = 'third-user';
-                    icon = <i className="fas fa-medal"></i>; // Medal for third place
-                  } else {
-                    rankClass = 'other-user';
-                  }
-                if(selectedCategory=='school'){
-    return (
-                    <tr key={entry._id || index} className={rankClass}>
-                      <td>{icon} {index + 1}</td>
-                      <td>{entry.school}</td>
-                      <td>{entry.totalScore.toFixed(0)}</td>
-                          <td>{entry.district}</td>
-                              <td>{entry.province}</td>
-                    </tr>
-                  );
-                }
-                  if(selectedCategory=='districs'){
-    return (
-                    <tr key={entry._id || index} className={rankClass}>
-                      <td>{icon} {index + 1}</td>
-                      <td>{entry.district}</td>
-                      <td>{entry.totalScore.toFixed(0)}</td>
-                          {/* <td>{entry.district}</td> */}
-                              <td>{entry.province}</td>
-                    </tr>
-                  );
-                }
-                     if(selectedCategory=='provinces'){
-    return (
-                    <tr key={entry._id || index} className={rankClass}>
-                      <td>{icon} {index + 1}</td>
-                      <td>{entry.province}</td>
-                      <td>{entry.totalScore.toFixed(0)}</td>
-                          {/* <td>{entry.district}</td> */}
-                              {/* <td>{entry.province}</td> */}
-                    </tr>
-                  );
-                }
-                  return (
-                    <tr key={entry._id || index} className={rankClass}>
-                      <td>{icon} {index + 1}</td>
-                      <td>{entry.name}</td>
-                      <td>{entry.score.toFixed(0)}</td>
-                      <td>{entry.school}</td>
-                          <td>{entry.district}</td>
-                              <td>{entry.province}</td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr className="no-data">
-                  <td colSpan="4">No data available for this category</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        )}
-
-        {/* <button className="back-button" onClick={() => navigate('/')}>
-          Back to Home
-        </button> */}
       </div>
     </div>
   );

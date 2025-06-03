@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios'; // Giả sử đường dẫn này đúng
-import './questiongroup.css'; // Giả sử file CSS này tồn tại và đúng
+import './questiongroup.css'; // Đảm bảo file CSS này được import
 import { Link } from 'react-router-dom';
 
 const GroupManagement = () => {
@@ -88,13 +88,12 @@ const GroupManagement = () => {
         setEditingId(group._id);
         setEditValue(group.groupName);
       }
-    } catch (err) { // Đổi 'error' thành 'err' cho nhất quán
+    } catch (err) {
       setError("Error updating group");
       console.error("Update group error:", err);
     }
   };
 
-  // Đổi tên: handleAddCategory -> handleAddGroup
   const handleAddGroup = async () => {
     if (!newGroup.trim()) {
       setError('Group name cannot be empty');
@@ -120,7 +119,6 @@ const GroupManagement = () => {
     }
   };
 
-  // Đổi tên: handleDeleteCategory -> handleDeleteGroup
   const handleDeleteGroup = async (groupToDelete) => {
     if (window.confirm(`Are you sure you want to delete group "${groupToDelete.groupName}"?`)) {
       try {
@@ -138,7 +136,6 @@ const GroupManagement = () => {
     }
   };
 
-  // --- Hàm reset bộ lọc ---
   const handleResetFilters = () => {
     setSearchTerm('');
     setFilterType('');
@@ -169,18 +166,23 @@ const GroupManagement = () => {
   };
 
   return (
-    <div className="category-container"> {/* Giữ nguyên category-container cho layout tổng */}
-      <h1 className="category-title">📚 Quản Lý Nhóm Câu Hỏi</h1>
+    <div className="group-management-container"> {/* Đổi tên class cha */}
+      <h1 className="group-management-container__title">📚 Quản Lý Nhóm Câu Hỏi</h1>
 
-      <div className="add-category"> {/* Section thêm nhóm */}
-        <div className="add-category-input">
+      <div className="group-management-container__add-form">
+        <div className="group-management-container__add-form-inputs">
           <input
             type="text"
-            placeholder="Enter group name"
+            placeholder="Nhập tên nhóm câu hỏi..."
             value={newGroup}
             onChange={e => setNewGroup(e.target.value)}
+            className="group-management-container__input"
           />
-          <select value={selectedType} onChange={e => setSelectedType(parseInt(e.target.value))}>
+          <select 
+            value={selectedType} 
+            onChange={e => setSelectedType(parseInt(e.target.value))}
+            className="group-management-container__select"
+          >
             <option value={0}>Thường</option>
             <option value={1}>Đọc đoạn văn và viết trả lời câu hỏi</option>
             <option value={2}>Bài Đọc Chọn ACBD điền chỗ trống</option>
@@ -188,32 +190,33 @@ const GroupManagement = () => {
             <option value={4}>Flash Card</option>
           </select>
         </div>
-        <button onClick={handleAddGroup}>Thêm Nhóm</button>
+        <button onClick={handleAddGroup} className="group-management-container__button group-management-container__button--primary">
+          Thêm Nhóm
+        </button>
       </div>
 
-      {error && <p className="error-message">{error}</p>} {/* style color đã có trong CSS */}
+      {error && <p className="group-management-container__error-message">{error}</p>}
 
-      {/* --- Khu vực bộ lọc đã được làm đẹp --- */}
-      <div className="filter-controls">
-        <div className="filter-item">
-          <label htmlFor="searchTerm" className="filter-label">Tên nhóm:</label>
+      <div className="group-management-container__filter-controls">
+        <div className="group-management-container__filter-item">
+          <label htmlFor="searchTerm" className="group-management-container__filter-label">Tên nhóm:</label>
           <input
             id="searchTerm"
             type="text"
             placeholder="Lọc theo tên nhóm..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="filter-input"
+            className="group-management-container__input"
           />
         </div>
 
-        <div className="filter-item">
-          <label htmlFor="filterType" className="filter-label">Loại nhóm:</label>
+        <div className="group-management-container__filter-item">
+          <label htmlFor="filterType" className="group-management-container__filter-label">Loại nhóm:</label>
           <select
             id="filterType"
             value={filterType}
             onChange={e => setFilterType(e.target.value)}
-            className="filter-select"
+            className="group-management-container__select"
           >
             <option value="">Tất cả các loại</option>
             <option value="0">Thường</option>
@@ -224,91 +227,96 @@ const GroupManagement = () => {
           </select>
         </div>
 
-        <div className="filter-item">
-          <label htmlFor="filterBundleName" className="filter-label">Bundle Name:</label>
+        <div className="group-management-container__filter-item">
+          <label htmlFor="filterBundleName" className="group-management-container__filter-label">Bundle Name:</label>
           <select
             id="filterBundleName"
             value={filterBundleName}
             onChange={e => setFilterBundleName(e.target.value)}
-            className="filter-select"
+            className="group-management-container__select"
           >
             {allBundleNames.map((bundleName, index) => (
-              <option key={`bundle-${bundleName}-${index}`} value={bundleName}> {/* Key tốt hơn */}
+              <option key={`bundle-${bundleName}-${index}`} value={bundleName}>
                 {bundleName === '' ? 'Tất cả Bundle' : bundleName}
               </option>
             ))}
           </select>
         </div>
 
-        <div className="filter-item">
-          <label htmlFor="filterClassName" className="filter-label">Class Name:</label>
+        <div className="group-management-container__filter-item">
+          <label htmlFor="filterClassName" className="group-management-container__filter-label">Class Name:</label>
           <select
             id="filterClassName"
             value={filterClassName}
             onChange={e => setFilterClassName(e.target.value)}
-            className="filter-select"
+            className="group-management-container__select"
           >
             {allClassNames.map((className, index) => (
-              <option key={`class-${className}-${index}`} value={className}> {/* Key tốt hơn */}
+              <option key={`class-${className}-${index}`} value={className}>
                 {className === '' ? 'Tất cả Class' : className}
               </option>
             ))}
           </select>
         </div>
-        <div className="filter-item filter-item-action"> {/* Để button căn chỉnh phù hợp */}
-            <button onClick={handleResetFilters} className="filter-reset-button">
+        <div className="group-management-container__filter-item group-management-container__filter-item--action">
+            <button 
+              onClick={handleResetFilters} 
+              className="group-management-container__button group-management-container__button--secondary"
+            >
               Xóa bộ lọc
             </button>
         </div>
       </div>
 
-      <div className="category-list">
+      <div className="group-management-container__list">
         {filteredGroups.length > 0 ? (
           <ul>
             {filteredGroups.map(group => (
-              <li key={group._id}>
+              <li key={group._id} className="group-management-container__list-item">
                 {editingId === group._id ? (
                   <input
                     type="text"
                     value={editValue}
                     onChange={(e) => setEditValue(e.target.value)}
-                    className="edit-group-input" // Thêm class để style nếu cần
+                    className="group-management-container__edit-input"
                   />
                 ) : (
-                  <div className="group-info"> {/* Bọc thông tin nhóm */}
+                  <div className="group-management-container__item-info">
                     <Link
                       to={`/teacherquestiongroup/${group._id}/${encodeURIComponent(group.groupName)}/${group.type}`}
-                      className="category-link"
+                      className="group-management-container__item-link"
                     >
-                      <strong>{group.groupName}</strong> | {getTypeDisplayName(group.type)} (Count: {group.questionCount || 0})
+                      <strong>{group.groupName}</strong>
                     </Link>
-                    {Array.isArray(group.categories) && group.categories.length > 0 && (
-                      <div className="group-categories-details">
-                        {group.categories.map((cat, idx) => (
-                          <div key={idx} className="category-detail-item">
-                            - Cat: {cat.name || 'N/A'} (Bundle: {cat.bundle?.name || 'N/A'}, Class: {cat.class?.name || 'N/A'})
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    <span className="group-management-container__item-type">
+                      {getTypeDisplayName(group.type)} (Count: {group.questionCount || 0})
+                    </span>
                     {Array.isArray(group.categories) && group.categories.length === 0 && (
-                       <div className="group-categories-details">
-                          <div className="category-detail-item">- No categories assigned</div>
+                       <div className="group-management-container__item-no-categories">
+                          - Chưa có chủ đề con
                        </div>
                     )}
                   </div>
                 )}
-                <div className="group-actions"> {/* Bọc các nút action */}
-                  <button className="edit-button" onClick={() => handleEdit(group)}>
+                <div className="group-management-container__item-actions">
+                  <button 
+                    className="group-management-container__button group-management-container__button--edit" 
+                    onClick={() => handleEdit(group)}
+                  >
                     {editingId === group._id ? '✅ Lưu' : '✏️ Sửa'}
                   </button>
-                  <button className="delete-button" onClick={() => handleDeleteGroup(group)}>❌ Xóa</button>
+                  <button 
+                    className="group-management-container__button group-management-container__button--delete" 
+                    onClick={() => handleDeleteGroup(group)}
+                  >
+                    ❌ Xóa
+                  </button>
                 </div>
               </li>
             ))}
           </ul>
         ) : (
-          <p>Không có nhóm câu hỏi nào phù hợp với bộ lọc hoặc chưa có nhóm nào được tạo.</p>
+          <p className="group-management-container__no-results">Không có nhóm câu hỏi nào phù hợp với bộ lọc hoặc chưa có nhóm nào được tạo.</p>
         )}
       </div>
     </div>

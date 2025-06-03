@@ -1,282 +1,307 @@
-.category-container {
+/* --- Global Styles for Group Management Container --- */
+.group-management-container {
   font-family: 'Poppins', sans-serif;
-  background-color: #f3f5fc;
+  background-color: #f0f2f5; /* Slightly softer background */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
-}
-
-.category-title {
-  font-size: 30px;
-  font-weight: bold;
-  color: #3949ab;
-  margin-bottom: 20px;
-}
-
-.add-category {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.add-category input {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 16px;
-
-}
-.add-category select {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 16px;
-
-}
-.add-category button {
-  background-color: #5e35b1;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.add-category button:hover {
-  background-color: #3949ab;
-}
-
-.error-message {
-  color: red;
-  font-size: 16px;
-  margin-bottom: 10px;
-}
-
-.category-list {
-  width: 100%;
-  max-width: 600px;
-  margin: 20px auto;
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0px 5px 20px rgba(110, 103, 103, 0.771);
-  font-family: 'Poppins', sans-serif;
-}
-
-.category-list ul {
-  list-style: none;
-  padding: 0;
-}
-
-.category-list li {
-  background: #f9fafb;
-  padding: 15px 18px;
-  margin: 10px 0;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: all 0.3s ease-in-out;
-  font-size: 18px;
-  font-weight: 600;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.category-list li:hover {
-  transform: translateY(-2px);
-  background: #e3e7ef;
-}
-
-.category-link {
-  text-decoration: none;
-  font-size: 20px;
-  font-weight: 700;
-  color: #0080ff;
-  transition: all 0.3s ease-in-out;
-  flex-grow: 1;
-  padding: 10px;
-}
-
-.category-link:hover {
-  color: #01a2a0;
-}
-
-.category-list button {
-  background-color: #ff4d4d;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  cursor: pointer;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 16px;
-  transition: all 0.3s ease-in-out;
-}
-
-.category-list button:hover {
-  background-color: #d32f2f;
-  transform: scale(1.05);
-}
-.add-category-input{
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-/* questiongroup.css */
-
-/* ... (các style hiện có của bạn) ... */
-
-/* --- Kiểu cho Khu vực Bộ lọc --- */
-.filter-controls {
-  display: flex;
-  flex-wrap: wrap; /* Cho phép các item xuống dòng trên màn hình nhỏ */
-  gap: 15px; /* Khoảng cách giữa các filter items */
-  padding: 15px;
-  background-color: #ffffff; /* Nền trắng cho khu vực filter */
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Bóng đổ nhẹ */
-  margin: 20px 0; /* Khoảng cách trên dưới */
-  width: 100%; /* Chiếm toàn bộ chiều rộng container */
-  max-width: 900px; /* Giới hạn chiều rộng tối đa nếu cần */
+  padding: 25px;
   box-sizing: border-box;
 }
 
-.filter-item {
-  display: flex;
-  flex-direction: column; /* Label ở trên, input ở dưới */
-  flex: 1 1 200px; /* flex-grow, flex-shrink, flex-basis (cho phép co giãn và đặt kích thước cơ bản) */
-  min-width: 180px; /* Chiều rộng tối thiểu trước khi xuống dòng */
-}
-.filter-item-action { /* Dành cho item chứa nút reset để căn chỉnh */
-  display: flex;
-  align-items: flex-end; /* Căn nút xuống dưới nếu label có độ cao khác nhau */
+.group-management-container__title {
+  font-size: 32px; /* Larger title */
+  font-weight: 700; /* Bolder */
+  color: #1A237E; /* Darker, more professional blue */
+  margin-bottom: 30px; /* More space below title */
+  text-align: center;
 }
 
-
-.filter-label {
-  font-size: 0.85em;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 5px; /* Khoảng cách giữa label và input/select */
-  display: block; /* Đảm bảo label chiếm một dòng */
-}
-
-.filter-input,
-.filter-select {
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 15px; /* Kích thước font nhất quán */
-  width: 100%; /* Chiếm toàn bộ chiều rộng của .filter-item */
-  box-sizing: border-box; /* Để padding không làm tăng kích thước tổng */
+/* --- Common Input/Select Styles --- */
+.group-management-container__input,
+.group-management-container__select {
+  padding: 12px 15px;
+  border: 1px solid #ced4da; /* Standard border color */
+  border-radius: 6px; /* Slightly more rounded */
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
   transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
-.filter-input:focus,
-.filter-select:focus {
-  border-color: #5e35b1; /* Màu primary của bạn */
-  outline: none; /* Bỏ outline mặc định */
-  box-shadow: 0 0 0 2px rgba(94, 53, 177, 0.2); /* Hiệu ứng focus nhẹ nhàng */
+.group-management-container__input:focus,
+.group-management-container__select:focus {
+  border-color: #3949ab; /* Highlight color from original */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.2); /* Softer focus shadow */
 }
 
-.filter-reset-button {
-  background-color: #6c757d; /* Màu xám cho nút phụ */
+/* --- Common Button Styles --- */
+.group-management-container__button {
   color: white;
   border: none;
-  padding: 10px 15px;
-  font-size: 15px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 5px;
-  transition: background-color 0.2s ease-in-out;
-  height: 40px; /* Đồng bộ chiều cao với input/select nếu cần */
-  width: 100%; /* Chiếm hết chiều rộng của filter-item-action */
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Space for icons if any */
 }
 
-.filter-reset-button:hover {
-  background-color: #5a6268; /* Darken màu khi hover */
+.group-management-container__button:hover {
+  transform: translateY(-1px); /* Subtle lift */
 }
 
-/* --- Cải thiện style cho danh sách group (tùy chọn) --- */
-.edit-group-input {
-  flex-grow: 1;
-  margin-right: 10px;
-  padding: 8px 10px;
-  border: 1px solid #5e35b1;
-  border-radius: 4px;
+.group-management-container__button--primary {
+  background-color: #3949ab; /* Primary blue */
+}
+.group-management-container__button--primary:hover {
+  background-color: #283593; /* Darker blue on hover */
 }
 
-.group-info {
-  flex-grow: 1;
-  margin-right: 10px;
+.group-management-container__button--secondary {
+  background-color: #6c757d; /* Grey for reset/secondary */
+}
+.group-management-container__button--secondary:hover {
+  background-color: #5a6268;
+}
+
+.group-management-container__button--edit {
+  background-color: #ffc107; /* Amber for edit */
+  color: #212529; /* Dark text for better contrast on yellow */
+}
+.group-management-container__button--edit:hover {
+  background-color: #e0a800;
+}
+
+.group-management-container__button--delete {
+  background-color: #dc3545; /* Red for delete */
+}
+.group-management-container__button--delete:hover {
+  background-color: #c82333;
+}
+
+
+/* --- Add Group Form --- */
+.group-management-container__add-form {
   display: flex;
-  flex-direction: column; /* Tên nhóm và details theo chiều dọc */
-}
-
-.group-actions {
-  display: flex;
-  gap: 8px; /* Khoảng cách giữa nút Sửa và Xóa */
-}
-
-.group-categories-details {
-  font-size: 0.8em;
-  color: #555; /* Màu chữ sẫm hơn một chút */
-  margin-top: 5px;
-}
-
-.category-detail-item {
-  margin-left: 10px;
-  line-height: 1.4;
-}
-.category-list li {
-  /* ... các style hiện có ... */
-  align-items: flex-start; /* Nếu nội dung trong li có nhiều dòng, căn trên sẽ đẹp hơn */
-  padding: 12px 15px; /* Điều chỉnh padding nếu cần */
-}
-
-.category-link {
-  /* ... các style hiện có ... */
-  margin-bottom: 5px; /* Thêm khoảng cách nếu có details bên dưới */
-}
-
-.error-message { /* Đảm bảo class này có style */
-  color: red;
-  font-size: 16px; /* Giữ nguyên từ code gốc */
-  margin-bottom: 15px; /* Tăng khoảng cách một chút */
-  text-align: center; /* Căn giữa nếu muốn */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   width: 100%;
+  max-width: 800px; /* Control max width */
+  box-sizing: border-box;
 }
 
-/* Responsive adjustments cho bộ lọc nếu cần */
+.group-management-container__add-form-inputs {
+  display: flex;
+  flex-direction: column; /* Stack input and select vertically */
+  gap: 10px;
+  flex-grow: 1; /* Take available space */
+}
+
+/* --- Error Message --- */
+.group-management-container__error-message {
+  color: #dc3545; /* Bootstrap danger color */
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  background-color: #f8d7da; /* Light red background */
+  border: 1px solid #f5c6cb; /* Red border */
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+}
+
+/* --- Filter Controls --- */
+.group-management-container__filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; /* Increased gap */
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 900px; /* Control max width */
+  box-sizing: border-box;
+}
+
+.group-management-container__filter-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px; /* Adjust flex-basis for desired item width */
+  min-width: 200px;
+}
+
+.group-management-container__filter-item--action {
+  flex-basis: 100%; /* Cho phép item này chiếm toàn bộ chiều rộng của flex container cha */
+  display: flex; /* Đảm bảo button bên trong có thể được căn chỉnh nếu cần */
+  justify-content: center; /* Căn giữa nút, hoặc dùng flex-start/flex-end nếu muốn */
+}
+.group-management-container__filter-item--action .group-management-container__button {
+  width: 100%; /* Make reset button full width of its container */
+  height: 42.5px; /* Match input/select height */
+}
+
+.group-management-container__filter-label {
+  font-size: 0.9em; /* Slightly smaller label */
+  font-weight: 600;
+  color: #495057; /* Dark grey for labels */
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* --- Group List --- */
+.group-management-container__list {
+  width: 100%;
+  max-width: 900px; /* Control max width */
+  margin: 0 auto; /* Center the list if max-width is applied */
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1); /* Softer, larger shadow */
+}
+
+.group-management-container__list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.group-management-container__list-item {
+  background: #f8f9fa; /* Lighter item background */
+  padding: 18px 22px; /* More padding */
+  margin-bottom: 15px; /* More space between items */
+  border-radius: 8px; /* Softer corners */
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Align items vertically */
+  transition: all 0.25s ease-in-out;
+  border: 1px solid #e9ecef; /* Subtle border */
+}
+
+.group-management-container__list-item:hover {
+  transform: translateY(-3px) scale(1.01); /* More pronounced hover */
+  background: #e9ecef; /* Slightly darker on hover */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.group-management-container__edit-input {
+  flex-grow: 1;
+  margin-right: 15px;
+  padding: 10px 12px;
+  border: 1px solid #3949ab;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.group-management-container__item-info {
+  flex-grow: 1;
+  margin-right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Space between link and type */
+}
+
+.group-management-container__item-link {
+  text-decoration: none;
+  font-size: 19px; /* Slightly larger */
+  font-weight: 600; /* Bolder */
+  color: #007bff; /* Standard link blue */
+  transition: color 0.2s ease;
+}
+
+.group-management-container__item-link:hover {
+  color: #0056b3; /* Darker blue on hover */
+  text-decoration: underline;
+}
+
+.group-management-container__item-type {
+  font-size: 0.85em;
+  color: #6c757d; /* Muted color for type */
+}
+.group-management-container__item-no-categories {
+  font-size: 0.8em;
+  color: #868e96;
+  font-style: italic;
+}
+
+
+.group-management-container__item-actions {
+  display: flex;
+  gap: 10px; /* Space between action buttons */
+  flex-shrink: 0; /* Prevent actions from shrinking */
+}
+
+.group-management-container__no-results {
+  text-align: center;
+  font-size: 17px;
+  color: #6c757d;
+  padding: 30px 0;
+}
+
+
+/* --- Responsive Adjustments --- */
 @media (max-width: 768px) {
-  .filter-controls {
-    padding: 10px;
-    gap: 10px;
+  .group-management-container {
+    padding: 15px;
   }
-  .filter-item {
-    flex-basis: calc(50% - 10px); /* 2 item mỗi hàng trên tablet nhỏ */
-    min-width: 150px;
+  .group-management-container__title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .group-management-container__filter-controls,
+  .group-management-container__add-form {
+    padding: 15px;
+    gap: 15px;
+  }
+  .group-management-container__filter-item {
+    flex-basis: calc(50% - 10px); /* 2 items per row */
+    min-width: 180px;
+  }
+  .group-management-container__list-item {
+    flex-direction: column; /* Stack item content on smaller screens */
+    align-items: flex-start; /* Align to start */
+    gap: 10px; /* Add gap when stacked */
+  }
+  .group-management-container__item-actions {
+    width: 100%; /* Make action buttons take full width */
+    justify-content: flex-start; /* Align buttons to start */
+  }
+  .group-management-container__button {
+     padding: 10px 15px;
+     font-size: 15px;
   }
 }
 
-@media (max-width: 480px) {
-  .filter-item {
-    flex-basis: 100%; /* 1 item mỗi hàng trên mobile */
+@media (max-width: 576px) { /* More granular for smaller screens */
+  .group-management-container__filter-item {
+    flex-basis: 100%; /* 1 item per row */
   }
-  .add-category {
-    flex-direction: column; /* Thêm nhóm cũng xuống dòng */
+  .group-management-container__add-form {
+    flex-direction: column;
   }
-  .add-category-input {
+  .group-management-container__add-form-inputs {
     width: 100%;
   }
-  .add-category-input input, .add-category-input select {
-    width: 100%;
-    box-sizing: border-box;
+  .group-management-container__add-form .group-management-container__button {
+    width: 100%; /* Full width add button */
   }
-  .add-category button {
-    width: 100%;
+  .group-management-container__edit-input {
+    width: calc(100% - 24px); /* Adjust for padding if needed */
   }
 }
