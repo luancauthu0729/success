@@ -1,0 +1,325 @@
+/* Global page styling */
+.pageContainer {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5; /* Lighter, modern background */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem; /* Responsive padding */
+  box-sizing: border-box;
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 900px; /* Control max width for better readability */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* Space between major sections */
+}
+
+.title {
+  font-size: 2.5rem; /* Larger title */
+  font-weight: 700; /* Bolder title */
+  color: #1a237e; /* Deep indigo */
+  text-align: center;
+  margin-bottom: 1rem; /* Space below title */
+}
+
+.subTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #303f9f; /* Indigo */
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e0e0; /* Subtle separator */
+  text-align: center;
+}
+
+/* Add Category Section Styling */
+.addCategorySection {
+  background-color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 12px; /* Softer corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Space between form elements and button */
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive grid */
+  gap: 1rem; /* Space between inputs */
+}
+
+.formInput,
+.formSelect {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db; /* Tailwind gray 300 */
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #374151; /* Tailwind gray 700 */
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; /* Ensure full width within grid cell */
+  box-sizing: border-box;
+}
+
+.formInput::placeholder,
+.formSelect option[value=""] {
+  color: #9ca3af; /* Tailwind gray 400 */
+}
+
+.formInput:focus,
+.formSelect:focus {
+  border-color: #3949ab; /* Indigo focus */
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.2);
+  outline: none;
+}
+
+.addButton {
+  background-color: #3949ab; /* Indigo */
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+  align-self: center; /* Align button to the right */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.addButton:hover {
+  background-color: #283593; /* Darker Indigo */
+  transform: translateY(-1px);
+}
+.addButton:disabled {
+  background-color: #9fa8da; /* Lighter indigo for disabled state */
+  cursor: not-allowed;
+}
+
+
+/* Error Message Styling */
+.errorMessage {
+  background-color: #ffebee; /* Light red */
+  color: #c62828; /* Dark red */
+  border: 1px solid #ef9a9a;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  margin-top: 1rem; /* Ensure it's not too close to elements above */
+}
+
+/* Category List Styling */
+.categoryListContainer {
+  background-color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  background-color: #f8f9fa; /* Very light gray */
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.listItem:last-child {
+  margin-bottom: 0;
+}
+
+.listItem:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.listItem.editingItem {
+  background-color: #e8eaf6; /* Light indigo when editing */
+}
+
+.categoryLink {
+  text-decoration: none;
+  color: #2c3e50; /* Dark slate gray */
+  flex-grow: 1;
+  margin-right: 1rem; /* Space before buttons */
+  display: flex;
+  flex-direction: column; /* Stack name and meta info */
+  gap: 0.25rem;
+}
+.categoryName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3949ab; /* Indigo */
+}
+.categoryMeta {
+  font-size: 0.85rem;
+  color: #546e7a; /* Blue Gray */
+}
+
+
+.categoryLink:hover .categoryName {
+  text-decoration: underline;
+  color: #1a237e; /* Darker Indigo */
+}
+
+.editInput {
+  composes: formInput; /* Inherit styles from formInput */
+  flex-grow: 1;
+  margin-right: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem; /* Space between action buttons */
+  flex-shrink: 0; /* Prevent buttons from shrinking too much */
+  margin-top: 0.5rem; /* Add margin if items wrap */
+}
+
+.actionButton {
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.actionButton:hover {
+    transform: translateY(-1px);
+}
+.actionButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+.editButton {
+  background-color: #1e88e5; /* Blue */
+  color: white;
+}
+.editButton:hover {
+  background-color: #1565c0; /* Darker Blue */
+}
+
+.deleteButton {
+  background-color: #e53935; /* Red */
+  color: white;
+}
+.deleteButton:hover {
+  background-color: #c62828; /* Darker Red */
+}
+
+.confirmButton {
+  background-color: #43a047; /* Green */
+  color: white;
+}
+.confirmButton:hover {
+  background-color: #2e7d32; /* Darker Green */
+}
+
+.noCategoriesMessage,
+.loadingContainer p {
+  text-align: center;
+  color: #757575; /* Medium gray */
+  padding: 2rem;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap:1rem;
+}
+
+/* Simple CSS Spinner */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.6); /* Light border for dark buttons */
+  border-top: 3px solid #fff; /* White for visibility on dark buttons */
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 1s linear infinite;
+}
+.loadingContainer .spinner { /* Spinner for page load - different color */
+  border: 4px solid #e0e0e0;
+  border-top: 4px solid #3949ab; /* Indigo */
+  width: 40px;
+  height: 40px;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  .subTitle {
+    font-size: 1.3rem;
+  }
+  .addCategorySection, .categoryListContainer {
+    padding: 1.5rem;
+  }
+  .categoryLink {
+    margin-bottom: 0.5rem; /* Add space when actions wrap below */
+  }
+  .actions {
+    width: 100%; /* Make action buttons take full width if they wrap */
+    justify-content: flex-end; /* Align to right if they wrap */
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContainer {
+    padding: 1rem 0.5rem;
+  }
+  .formGrid {
+    grid-template-columns: 1fr; /* Stack inputs on very small screens */
+  }
+  .addButton {
+    align-self: stretch; /* Full width button on small screens */
+    justify-content: center;
+  }
+   .listItem {
+    flex-direction: column;
+    align-items: stretch; /* Stretch items like link and actions div */
+  }
+  .categoryLink {
+    margin-right: 0; /* No right margin when vertical */
+    margin-bottom: 0.75rem; /* Space between link and actions */
+  }
+  .actions {
+    justify-content: space-evenly; /* Distribute buttons */
+  }
+}

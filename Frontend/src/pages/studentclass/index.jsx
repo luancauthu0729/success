@@ -9,9 +9,12 @@ import SchoolLeader from '../studentdashboardCate/schoolLeader';
 import DistrictLeader from '../studentdashboardCate/districtLeader';
 import ProvinceLeader from '../studentdashboardCate/provinceLeader';
 import { Accordion, ListGroup } from 'react-bootstrap';
-// Giả sử bạn có các icon, ví dụ từ react-icons
-// import { FaInfoCircle, FaUsers, FaUserTie, FaChalkboardTeacher, FaMale, FaFemale } from 'react-icons/fa';
-
+import {
+  FaUniversity, FaUserTie, FaChalkboardTeacher, FaUsers, FaMale, FaFemale,
+  FaBookOpen, FaGraduationCap, FaAddressCard, FaBell, FaTrophy,
+  FaHourglassHalf, FaClipboardList, FaCreativeCommonsZero, FaCheckCircle
+} from 'react-icons/fa';
+import { PiStudentBold } from "react-icons/pi";
 
 function MyVerticallyCenteredModal(props) {
   const navigate = useNavigate();
@@ -22,14 +25,14 @@ function MyVerticallyCenteredModal(props) {
       aria-labelledby="contained-modal-title-vcenter"
       centered
       fullscreen={true}
-      dialogClassName="modal-90w" // Giữ lại nếu có custom styling cho kích thước này
-      className={props.type === 1 ? 'modalExam' : ''} // Sử dụng className thay vì bsPrefix cho modalExam
+      dialogClassName="modal-90w"
+      className={props.type === 1 ? 'modalExam' : ''}
     >
       <Modal.Header closeButton>
         <Modal.Title id="contained-modal-title-vcenter">
           {props.title}
         </Modal.Title>
-        {props.type === 0 && ( // Chỉ hiển thị checkbox khi không phải là exam type 1 (Thi Thật)
+        {props.type === 0 && (
           <>
             <div className={`checkbox-container`}>
               <label>
@@ -46,17 +49,17 @@ function MyVerticallyCenteredModal(props) {
           </>
         )}
         <Button variant="primary" onClick={() => {
-          props.onHide(); // Nên gọi onHide ở đây để đóng modal trước khi điều hướng
+          props.onHide();
           if (props.type === 1) {
             navigate('/studentexam/' + props.categoryId + "/" + props.category);
           } else if (props.type === 0) {
             navigate('/studentquestion/' + props.categoryId + "/" + props.category + `/?shuffle=${props.checkbox}&feedback=${props.checkboxfeedBack}`);
-          } else {
+          } else { // Assuming type 2 or other is Flashcard
             navigate('/studentflashcard/' + props.categoryId);
           }
         }}>Làm bài</Button>
       </Modal.Header>
-      {props.type === 1 && ( // Chỉ hiển thị thời gian cho exam type 1
+      {props.type === 1 && (
         <Modal.Header>
           <Modal.Title id="contained-modal-title-vcenter-duration" style={{ textAlign: 'center', width: '100%' }}>
             Thời gian: {props.durationInSeconds}
@@ -72,19 +75,19 @@ function MyVerticallyCenteredModal(props) {
             Cá Nhân
           </p>
           <p
-            className={props.selectedLeader === 'biology' ? 'selected' : ''} // Giữ nguyên key 'biology' nếu backend/logic dùng nó
+            className={props.selectedLeader === 'biology' ? 'selected' : ''}
             onClick={() => props.setSelectedLeader('biology')}
           >
             Cấp Trường
           </p>
           <p
-            className={props.selectedLeader === 'mathematics' ? 'selected' : ''} // Giữ nguyên key 'mathematics'
+            className={props.selectedLeader === 'mathematics' ? 'selected' : ''}
             onClick={() => props.setSelectedLeader('mathematics')}
           >
             Cấp Huyện
           </p>
           <p
-            className={props.selectedLeader === 'physics' ? 'selected' : ''} // Giữ nguyên key 'physics'
+            className={props.selectedLeader === 'physics' ? 'selected' : ''}
             onClick={() => props.setSelectedLeader('physics')}
           >
             Cấp Tỉnh
@@ -107,7 +110,7 @@ function formatDuration(durationInSeconds) {
   const parts = [];
   if (mins > 0) parts.push(`${mins} phút`);
   if (secs > 0) parts.push(`${secs} giây`);
-  if (parts.length === 0 && durationInSeconds > 0) parts.push("Dưới 1 giây"); // Edge case
+  if (parts.length === 0 && durationInSeconds > 0) parts.push("Dưới 1 giây");
 
   return parts.join(' ');
 }
@@ -116,8 +119,6 @@ const sortDistrict = (data) => {
 
   data.forEach(school => {
     const district = school.district;
-    // const score = parseInt(school.score, 10); // Chuyển đổi score từ string sang số (đã có trong code gốc)
-
     if (!districtStats[district]) {
       districtStats[district] = {
         totalSchools: 0,
@@ -128,7 +129,6 @@ const sortDistrict = (data) => {
         province: school.province,
       };
     }
-
     districtStats[district].score = String(Number(districtStats[district].score) + Number(school.score));
     districtStats[district].totalQuest += school.totalQuest;
     districtStats[district].count += school.count;
@@ -158,14 +158,11 @@ const sortDistrict = (data) => {
 
 const sortProvince = (data) => {
   const provinceStats = {};
-
-  data.forEach(school => { // school ở đây thực chất là district sau khi đã sort
+  data.forEach(school => {
     const province = school.province;
-    // const score = parseInt(school.score, 10);
-
     if (!provinceStats[province]) {
       provinceStats[province] = {
-        totalSchools: 0, // Đây sẽ là tổng số huyện thực ra
+        totalSchools: 0,
         totalQuest: 0,
         score: '0',
         count: 0,
@@ -173,21 +170,20 @@ const sortProvince = (data) => {
         province: school.province,
       };
     }
-
     provinceStats[province].score = String(Number(provinceStats[province].score) + Number(school.score));
     provinceStats[province].totalQuest += school.totalQuest;
     provinceStats[province].count += school.count;
     provinceStats[province].correctanswer += school.correctanswer;
-    provinceStats[province].totalSchools += school.totalSchools; // Cộng dồn số trường từ các huyện
+    provinceStats[province].totalSchools += school.totalSchools;
   });
 
   const sortedProvinces = Object.keys(provinceStats).map(province => ({
-    district: province, // Giữ key 'district' để phù hợp với component ProvinceLeader nếu nó dùng chung cấu trúc
+    district: province,
     province: provinceStats[province].province,
     count: provinceStats[province].count,
     score: provinceStats[province].score,
     correctanswer: provinceStats[province].correctanswer,
-    totalSchools: provinceStats[province].totalSchools, // Tổng số trường của tỉnh
+    totalSchools: provinceStats[province].totalSchools,
     totalQuest: provinceStats[province].totalQuest,
   }));
 
@@ -197,9 +193,9 @@ const sortProvince = (data) => {
     }
     return a.count - b.count;
   });
-
   return sortedProvinces;
 }
+
 const StudentClass = () => {
   const { classId } = useParams();
   const [categories, setCategories] = useState([]);
@@ -217,6 +213,9 @@ const StudentClass = () => {
   const [evaData, setEvaData] = useState([]);
   const [evaModalData, setModalData] = useState('');
   const [showEvaModal, setShowEvaModal] = useState(false);
+  const [error, setError] = useState(null);
+
+  // const studentName = localStorage.getItem('studentName') || "Học sinh"; // Optional: if you have student's name
 
   const handleCloseEvaModal = () => setShowEvaModal(false);
   const handleShowEvaModal = (data) => {
@@ -224,15 +223,10 @@ const StudentClass = () => {
     setShowEvaModal(true);
   };
 
-  const [error, setError] = useState(null);
-  // const navigate = useNavigate(); // Đã có trong MyVerticallyCenteredModal
-
   const fetchCategories = async () => {
     try {
       const response = await axios.get(`/categories/${classId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setCategories(response.data);
     } catch (err) {
@@ -244,12 +238,10 @@ const StudentClass = () => {
   const fetchBundles = async () => {
     try {
       const response = await axios.get(`/bundles/${classId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setBundles(response.data);
-      fetchCategories(); // Fetch categories after bundles are fetched
+      fetchCategories();
     } catch (err) {
       setError('Failed to fetch bundles');
       console.error(err);
@@ -266,12 +258,11 @@ const StudentClass = () => {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         })
       ]);
-
       setLeaderCategories(leaderResponse.data.data);
       setLeaderSchoolCategories(schoolsResponse.data);
       const sortedDistricts = sortDistrict(schoolsResponse.data);
       setLeaderDistrictCategories(sortedDistricts);
-      const sortedProvinces = sortProvince(sortedDistricts); // Sắp xếp tỉnh dựa trên huyện đã sắp xếp
+      const sortedProvinces = sortProvince(sortedDistricts);
       setLeaderProvinceCategories(sortedProvinces);
       setModalShow(true);
     } catch (err) {
@@ -283,9 +274,7 @@ const StudentClass = () => {
   const fetchInfoClass = async () => {
     try {
       const response = await axios.get(`/class/info/${classId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setInfoClass(response.data);
     } catch (err) {
@@ -297,9 +286,7 @@ const StudentClass = () => {
   const fetchInfoEva = async () => {
     try {
       const response = await axios.get(`/class/eva/${classId}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setEvaData(response.data);
     } catch (err) {
@@ -308,66 +295,69 @@ const StudentClass = () => {
     }
   };
 
-  // const handleCopy = (text) => { // Không được sử dụng trong code hiện tại
-  //   navigator.clipboard.writeText(text).then(() => {
-  //     alert('Đã sao chép vào clipboard!');
-  //   }).catch(err => {
-  //     alert('Không thể sao chép: ', err);
-  //   });
-  // };
-
   useEffect(() => {
     fetchBundles();
     fetchInfoClass();
     fetchInfoEva();
-  }, [classId]); // Thêm classId vào dependency array
+  }, [classId]);
 
-  if (error) { // Hiển thị lỗi nếu có
+  if (error) {
     return <div className="error-message">{error}</div>;
   }
 
   return (
     <div className="dashboard-class-container">
       <div className="dashboard-main">
-        <h1 className="dashboard-title">📌 Lớp Học</h1>
+        <h1 className="dashboard-title">
+          <PiStudentBold style={{ marginRight: '12px', verticalAlign: 'bottom' }} /> Lớp Học
+        </h1>
+        {/* Optional Welcome Message
+        <p style={{fontSize: '1.2em', color: 'var(--text-color-light)', marginBottom: '30px', animation: 'fadeInUp 0.7s ease-out 0.2s forwards', opacity: 0}}>
+           Chào mừng trở lại, {studentName}! Chúc bạn một ngày học tập hiệu quả.
+        </p>
+        */}
 
         <div className="dashboard-flex">
-          <section className="dashboard-card notifications-card"> {/* Thêm class riêng */}
-            <h2>🔥 Thông Báo </h2>
+          <section className="dashboard-card notifications-card">
+            <h2><FaBell style={{ marginRight: '10px', color: 'var(--warning-color)' }} /> Thông Báo </h2>
             {evaData.length > 0 ? (
-              <ListGroup style={{ maxHeight: '200px', overflowY: 'auto' }}>
+              <ListGroup style={{ maxHeight: '280px', overflowY: 'auto' }}>
                 {evaData.map((item, i) => (
-                  <ListGroup.Item 
-                    key={i} 
-                    variant="success" // Hoặc các variant khác tùy theo loại thông báo
-                    action // Thêm action để có hiệu ứng hover
+                  <ListGroup.Item
+                    key={i}
+                    variant="success"
+                    action
                     onClick={() => handleShowEvaModal(item._doc.evaluation)}
+                    className="d-flex align-items-center"
                   >
-                    Đã có đánh giá của Giáo Viên | {item.time} trước
+                    <FaCheckCircle style={{ marginRight: '10px', color: 'var(--accent-color)', fontSize: '1.2em', flexShrink: 0 }} />
+                    <span>Đã có đánh giá của Giáo Viên | {item.time} trước</span>
                   </ListGroup.Item>
                 ))}
               </ListGroup>
             ) : (
-              <p>Không có thông báo mới.</p>
+              <div className="empty-state-message">
+                <FaCreativeCommonsZero />
+                <p>Không có thông báo mới.</p>
+              </div>
             )}
           </section>
 
-          <section className="dashboard-card leaderboard-link-card"> {/* Thêm class riêng */}
-            <h2>🏆 Bảng Xếp Hạng Lớp</h2>
+          <section className="dashboard-card leaderboard-link-card">
+            <h2><FaTrophy style={{ marginRight: '10px', color: 'var(--accent-color)' }} /> Bảng Xếp Hạng Lớp</h2>
             <p>Theo dõi thành tích của học sinh trong lớp và các cấp độ khác.</p>
             <Link to="/leaderboard" className="view-more">
               Xem Toàn Bộ BXH
             </Link>
           </section>
 
-          <section className="dashboard-card class-info-card"> {/* Thêm class riêng */}
-            <h2>🎓 Thông Tin Lớp Học</h2>
-            {/* Sử dụng icon nếu có */}
-            <h5> {`Giáo Viên: ${infoClass.teacherName || 'Đang tải...'}`}</h5>
-            <h5> {`Tên Lớp: ${infoClass.className || 'Đang tải...'}`}</h5>
-            <h5> {`Sĩ Số: ${(infoClass.maleCount || 0) + (infoClass.femaleCount || 0)}`}</h5>
-            <h5> {`Nam: ${infoClass.maleCount || 0}`}</h5>
-            <h5> {`Nữ: ${infoClass.femaleCount || 0}`}</h5>
+          <section className="dashboard-card class-info-card">
+            <h2><FaUniversity style={{ marginRight: '10px' }} /> Thông Tin Lớp Học</h2>
+            <h5><FaUserTie /> {`Giáo Viên: ${infoClass.teacherName || 'Đang tải...'}`}</h5>
+            <h5><FaChalkboardTeacher /> {`Tên Lớp: ${infoClass.className || 'Đang tải...'}`}</h5>
+            <h5><FaUsers /> {`Sĩ Số: ${(infoClass.maleCount || 0) + (infoClass.femaleCount || 0)}`}</h5>
+            <h5><FaMale /> {`Nam: ${infoClass.maleCount || 0}`}</h5>
+            <h5><FaFemale /> {`Nữ: ${infoClass.femaleCount || 0}`}</h5>
           </section>
         </div>
 
@@ -383,9 +373,11 @@ const StudentClass = () => {
                       <ul>
                         {categories.filter(i => i.bundleId === bundle._id).map(quiz => (
                           <React.Fragment key={quiz._id}>
-                            {/* Modal được gọi một lần bên ngoài map hoặc chỉ show khi selectedCategory khớp */}
                             <li
-                              className={`cannotclickbtn ${quiz.type === 1 ? 'cannotclickbtn-exam' : ''}`}
+                              className={`cannotclickbtn ${
+                                quiz.type === 1 ? 'cannotclickbtn-exam' : 
+                                (quiz.type === 2 ? 'cannotclickbtn-flashcard' : '') // Assuming type 2 for Flashcard for specific styling
+                              }`}
                               onClick={() => {
                                 setSelectedCategory(quiz);
                                 fetchLeaderCategories(quiz._id);
@@ -393,31 +385,46 @@ const StudentClass = () => {
                             >
                               <span className="quiz-name">{quiz.category}</span>
                               <span className="quiz-meta">
-                                <span className="quiz-type">{quiz.type === 1 ? 'Thi Thật' : (quiz.type === 0 ? 'Ôn Luyện' : 'Flashcard')}</span>
-                                {quiz.type === 1 && quiz.durationInSeconds > 0 && <span className="quiz-duration">{formatDuration(quiz.durationInSeconds)}</span>}
+                                <span className={`quiz-type`}>
+                                  {quiz.type === 1 ? <FaGraduationCap /> : (quiz.type === 0 ? <FaBookOpen /> : <FaAddressCard />)}
+                                  <span style={{ marginLeft: '5px' }}>
+                                    {quiz.type === 1 ? 'Thi Thật' : (quiz.type === 0 ? 'Ôn Luyện' : 'Flashcard')}
+                                  </span>
+                                </span>
+                                {quiz.type === 1 && quiz.durationInSeconds > 0 && (
+                                  <span className="quiz-duration">
+                                    <FaHourglassHalf style={{marginRight: '4px'}}/> {formatDuration(quiz.durationInSeconds)}
+                                  </span>
+                                )}
                               </span>
                             </li>
                           </React.Fragment>
                         ))}
                       </ul>
                     ) : (
-                      <p>Chưa có đề nào trong bộ đề này.</p>
+                      <div className="empty-state-message">
+                        <FaClipboardList />
+                        <p>Chưa có đề nào trong bộ đề này.</p>
+                      </div>
                     )}
                   </Accordion.Body>
                 </Accordion.Item>
               ))}
             </Accordion>
           ) : (
-            <p>Lớp học chưa có bộ đề nào.</p>
+            <div className="empty-state-message" style={{ marginTop: '20px', padding: '40px'}}>
+              <FaCreativeCommonsZero />
+              <p>Lớp học chưa có bộ đề nào.</p>
+            </div>
           )}
         </div>
         
-        {selectedCategory && ( // Chỉ render Modal khi selectedCategory có giá trị
+        {selectedCategory && (
              <MyVerticallyCenteredModal
                 show={modalShow && selectedCategory !== null}
                 onHide={() => {
                     setModalShow(false);
-                    setSelectedCategory(null); // Reset selectedCategory khi đóng modal
+                    setSelectedCategory(null);
                 }}
                 checkOnChange={(data) => setCheckBox(data)}
                 checkOnChangeFeedBack={(data) => setCheckBoxFeedBack(data)}
@@ -437,7 +444,6 @@ const StudentClass = () => {
             />
         )}
 
-
         <Modal show={showEvaModal} onHide={handleCloseEvaModal} centered fullscreen={true} dialogClassName="evaQuiz">
           <Modal.Header closeButton>
             <Modal.Title>Đánh Giá của Giáo Viên</Modal.Title>
@@ -447,7 +453,10 @@ const StudentClass = () => {
               {evaModalData ? (
                 <div dangerouslySetInnerHTML={{ __html: evaModalData }} />
               ) : (
-                <p>Không có nội dung đánh giá.</p>
+                <div className="empty-state-message">
+                    <FaCreativeCommonsZero />
+                    <p>Không có nội dung đánh giá.</p>
+                </div>
               )}
             </div>
           </Modal.Body>

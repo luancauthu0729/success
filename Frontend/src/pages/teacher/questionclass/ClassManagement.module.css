@@ -1,0 +1,211 @@
+/* Reset một vài thuộc tính cơ bản và font chữ chung */
+.container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7f9; /* Màu nền nhẹ nhàng, sáng sủa hơn */
+  min-height: 100vh;
+  padding: 40px 20px; /* Tăng padding tổng thể */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px; /* Khoảng cách giữa các section chính */
+}
+
+.title {
+  font-size: 2.8rem; /* Kích thước lớn hơn, nổi bật */
+  font-weight: 700; /* Đậm hơn */
+  color: #2c3e50; /* Màu tối, chuyên nghiệp */
+  margin-bottom: 20px; /* Giảm margin vì đã có gap ở container */
+  text-align: center;
+}
+
+/* Phần thêm lớp học */
+.addSection {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Đổ bóng mềm mại hơn */
+  width: 100%;
+  max-width: 650px; /* Giới hạn chiều rộng */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Khoảng cách giữa các element con */
+}
+
+.addSectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 10px; /* Tạo khoảng cách với input đầu tiên */
+  text-align: left;
+}
+
+.addInputsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.addInput {
+  padding: 14px 18px;
+  border: 1px solid #dfe6e9; /* Viền input tinh tế hơn */
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.addInput::placeholder {
+  color: #a0aec0; /* Màu placeholder nhẹ nhàng */
+}
+
+.addInput:focus {
+  border-color: #3498db; /* Màu viền khi focus */
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15); /* Hiệu ứng focus đẹp hơn */
+  outline: none;
+}
+
+.publishContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.checkboxInput {
+  width: 18px; /* Kích thước checkbox */
+  height: 18px;
+  accent-color: #3498db; /* Màu checkbox khi được chọn */
+  cursor: pointer;
+}
+
+.publishContainer label {
+  cursor: pointer;
+}
+
+.addButton {
+  background-color: #3498db; /* Màu xanh dương chủ đạo */
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  align-self: flex-start; /* Nút không kéo dài toàn bộ */
+}
+
+.addButton:hover {
+  background-color: #2980b9; /* Màu đậm hơn khi hover */
+  transform: translateY(-2px); /* Hiệu ứng nhấc lên nhẹ */
+}
+
+/* Thông báo lỗi */
+.errorMessage {
+  color: #e74c3c;
+  background-color: #fadbd8; /* Nền đỏ nhạt cho thông báo lỗi */
+  border: 1px solid #f1aeb5;
+  padding: 15px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(231, 76, 60, 0.1);
+}
+
+/* Danh sách lớp học */
+.listContainer {
+  width: 100%;
+  max-width: 750px;
+  background: #ffffff;
+  padding: 25px 30px; /* Tăng padding bên trong */
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  background: #fdfdfe; /* Nền item sáng hơn một chút */
+  padding: 18px 22px;
+  margin-bottom: 15px; /* Khoảng cách giữa các item */
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+  border: 1px solid #eef2f5; /* Viền nhẹ cho từng item */
+}
+.listItem:last-child {
+  margin-bottom: 0;
+}
+
+.listItem:hover {
+  transform: translateY(-4px) scale(1.01); /* Hiệu ứng nổi bật hơn khi hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  background-color: #fff; /* Có thể đổi màu nền nhẹ khi hover */
+}
+
+.itemLink {
+  text-decoration: none;
+  font-size: 1.2rem; /* Tăng kích thước font cho link */
+  font-weight: 600;
+  color: #2980b9; /* Màu link rõ ràng */
+  transition: color 0.3s ease;
+  flex-grow: 1; /* Cho phép link chiếm không gian còn lại */
+  margin-right: 15px; /* Khoảng cách với nút actions */
+}
+
+.itemLink:hover {
+  color: #1f618d; /* Màu link đậm hơn khi hover */
+}
+
+.itemActions {
+  display: flex;
+  gap: 12px; /* Khoảng cách giữa các nút action */
+}
+
+.actionButton {
+  color: white;
+  border: none;
+  padding: 10px 18px; /* Padding đồng đều hơn */
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem; /* Font chữ nhỏ hơn một chút cho nút action */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex; /* Để căn giữa icon và text nếu có */
+  align-items: center;
+  gap: 5px; /* Khoảng cách giữa icon và text */
+}
+
+.actionButton:hover {
+  transform: translateY(-2px) scale(1.03); /* Hiệu ứng nhấc và phóng to nhẹ */
+}
+
+.editButton {
+  background-color: #f39c12; /* Màu cam cho nút sửa */
+}
+.editButton:hover {
+  background-color: #e67e22; /* Cam đậm hơn */
+}
+
+.deleteButton {
+  background-color: #e74c3c; /* Màu đỏ cho nút xóa */
+}
+.deleteButton:hover {
+  background-color: #c0392b; /* Đỏ đậm hơn */
+}
+
+.noClasses {
+  text-align: center;
+  color: #7f8c8d; /* Màu xám cho thông báo không có lớp */
+  font-size: 1.1rem;
+  padding: 30px 0;
+}

@@ -293,7 +293,7 @@ const GroupManagement = () => {
                     </span>
                     {Array.isArray(group.categories) && group.categories.length === 0 && (
                        <div className="group-management-container__item-no-categories">
-                          - Chưa có chủ đề con
+                          - Chưa được dùng
                        </div>
                     )}
                   </div>

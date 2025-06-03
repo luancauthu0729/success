@@ -2,308 +2,399 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary-color: #007bff; /* Xanh dương làm màu chủ đạo */
-  --secondary-color: #6c757d; /* Xám cho văn bản phụ, viền */
-  --accent-color: #28a745; /* Xanh lá cho thành công, các yếu tố nhấn mạnh */
-  --danger-color: #dc3545; /* Đỏ cho cảnh báo, bài thi thật */
-  --light-bg: #f8f9fa; /* Nền sáng nhẹ */
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --accent-color: #28a745;
+  --danger-color: #dc3545;
+  --info-color: #17a2b8; /* Thêm màu thông tin */
+  --warning-color: #ffc107; /* Thêm màu cảnh báo */
+  --light-bg: #f4f7f9; /* Nền sáng hơn một chút */
   --white-bg: #ffffff;
-  --text-color: #333333;
-  --text-color-light: #555555;
-  --border-color: #dee2e6;
-  --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
-  --card-hover-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  --border-radius: 10px; /* Bo góc thống nhất */
+  --text-color: #343a40; /* Màu text đậm hơn */
+  --text-color-light: #5f676d; /* Màu text nhạt hơn */
+  --border-color: #e0e5e9; /* Màu border nhạt hơn */
+  --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Shadow mềm mại hơn */
+  --card-hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Shadow hover rõ hơn */
+  --border-radius: 12px; /* Bo góc thống nhất */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #1e7e34 100%);
+}
+
+/* Keyframes cho animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 body {
   font-family: 'Poppins', sans-serif;
   background-color: var(--light-bg);
+  /* background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%); */
   color: var(--text-color);
-  margin: 0; /* Reset margin mặc định của body */
+  margin: 0;
+  line-height: 1.65; /* Cải thiện khả năng đọc */
 }
 
 .dashboard-class-container {
   min-height: 100vh;
-  padding: 20px;
-  /* Cân nhắc sử dụng ảnh nền một cách tinh tế hơn nếu cần */
-  /* background-image: url('/studentclass.jpg'); */
-  /* background-size: cover; */
-  /* background-position: center; */
-  /* background-attachment: fixed; */
+  padding: 30px;
+  animation: fadeIn 0.5s ease-out;
 }
 
 .dashboard-main {
   width: 95%;
-  max-width: 1200px; /* Tăng max-width cho màn hình lớn */
-  margin: auto; /* Căn giữa */
+  max-width: 1300px;
+  margin: auto;
   text-align: center;
 }
 
 .dashboard-title {
-  font-size: 32px;
-  font-weight: 700; /* Tăng độ đậm */
+  font-size: 36px;
+  font-weight: 700;
   color: var(--primary-color);
-  padding-bottom: 15px;
-  margin-bottom: 30px; /* Tăng khoảng cách dưới */
-  border-bottom: 3px solid var(--primary-color);
-  display: inline-block; /* Để border-bottom vừa với chữ */
+  padding-bottom: 20px;
+  margin-bottom: 30px; /* Giảm nhẹ margin nếu có welcome message */
+  border-bottom: 4px solid;
+  border-image-slice: 1;
+  border-image-source: var(--gradient-primary);
+  display: inline-block;
+  animation: fadeInUp 0.6s ease-out 0.1s forwards; /* Delay nhẹ */
+  opacity: 0;
+}
+.dashboard-title svg {
+  animation: pulse 2.5s infinite ease-in-out;
+  animation-delay: 1s; /* Delay cho icon pulse */
 }
 
-.dashboard-header h2 { /* Không còn dùng .dashboard-header trong JSX mới */
-  font-size: 24px;
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-.dashboard-header h3 { /* Không còn dùng .dashboard-header trong JSX mới */
-  font-size: 18px;
-  color: var(--accent-color);
-  font-weight: 500;
-}
-
-.dashboard-header p { /* Không còn dùng .dashboard-header trong JSX mới */
-  font-size: 16px;
-  color: var(--text-color-light);
-}
 
 .dashboard-class-container .dashboard-flex {
   display: flex;
-  flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+  flex-wrap: wrap;
   justify-content: space-around;
-  gap: 25px; /* Tăng khoảng cách giữa các card */
+  gap: 30px;
   margin-top: 30px;
-  margin-bottom: 40px; /* Thêm khoảng cách dưới flex container */
+  margin-bottom: 50px;
 }
 
 .dashboard-card {
   background: var(--white-bg);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
-  flex: 1 1 320px; /* Cho phép card co giãn và có kích thước cơ bản */
-  min-width: 300px;
-  padding: 25px;
+  flex: 1 1 340px;
+  min-width: 320px;
+  padding: 30px;
   text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-left-color 0.35s ease;
   border: 1px solid var(--border-color);
+  border-left: 6px solid transparent; /* Dày hơn chút */
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
 }
+
+.dashboard-card:nth-child(1) { animation-delay: 0.2s; }
+.dashboard-card:nth-child(2) { animation-delay: 0.35s; }
+.dashboard-card:nth-child(3) { animation-delay: 0.5s; }
 
 .dashboard-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.02);
   box-shadow: var(--card-hover-shadow);
+  /* Màu border-left khi hover sẽ giữ nguyên theo màu đặc trưng của card nếu được set */
 }
+
+.notifications-card { border-left-color: var(--warning-color); }
+.notifications-card:hover { border-left-color: #e6a800; } /* Đậm hơn warning */
+
+.leaderboard-link-card { border-left-color: var(--accent-color); }
+.leaderboard-link-card:hover { border-left-color: #218838; } /* Đậm hơn accent */
+
+.class-info-card { border-left-color: var(--info-color); }
+.class-info-card:hover { border-left-color: #138496; } /* Đậm hơn info */
+
 
 .dashboard-card h2 {
-  font-size: 20px;
-  color: var(--primary-color);
-  margin-top: 0; /* Reset margin top cho h2 trong card */
-  margin-bottom: 15px;
+  font-size: 22px;
+  /* color: var(--primary-color);  Màu sẽ theo icon nếu icon có màu riêng */
+  margin-top: 0;
+  margin-bottom: 20px;
   font-weight: 600;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  color: var(--text-color); /* Màu chữ cho H2 */
 }
-.dashboard-card h5{
-  font-size: 15px;
+.dashboard-card h2 svg {
+    margin-right: 12px; /* Khoảng cách icon */
+    font-size: 1.3em; /* Kích thước icon */
+    /* Màu của icon sẽ được set trực tiếp trong JSX */
+}
+
+.dashboard-card h5 {
+  font-size: 16px;
   color: var(--text-color-light);
-  margin-bottom: 8px;
-  line-height: 1.6;
+  margin-bottom: 12px;
+  line-height: 1.7;
+  display: flex;
+  align-items: center;
 }
-.dashboard-card h5 > svg { /* Nếu dùng icon */
-  margin-right: 8px;
-  color: var(--primary-color);
+.dashboard-card h5 > svg {
+  margin-right: 10px;
+  color: var(--secondary-color); /* Màu icon mặc định cho h5 */
+  flex-shrink: 0;
+  font-size: 1.2em; /* Kích thước icon trong h5 */
+  transition: color 0.3s ease;
 }
+.class-info-card h5:nth-of-type(1) > svg { color: var(--primary-color); }
+.class-info-card h5:nth-of-type(2) > svg { color: var(--accent-color); }
+.class-info-card h5:nth-of-type(3) > svg { color: var(--info-color); } /* Users */
+.class-info-card h5:nth-of-type(4) > svg { color: #007bff; } /* Male - specific blue */
+.class-info-card h5:nth-of-type(5) > svg { color: #e83e8c; } /* Female - specific pink */
 
-
-.dashboard-card ul {
-  list-style: none;
-  padding: 0;
-}
-
-.dashboard-card li { /* Dùng cho ListGroup item nếu không có class riêng */
-  font-size: 15px;
-  margin: 10px 0;
-  color: var(--text-color-light);
-}
 
 .view-more {
   display: inline-block;
-  margin-top: 15px;
+  margin-top: 20px;
   color: var(--primary-color);
-  font-size: 14px;
-  font-weight: 600; /* Tăng độ đậm */
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
-  padding: 10px 18px; /* Tăng padding */
+  padding: 12px 25px;
   border: 2px solid var(--primary-color);
-  border-radius: 20px; /* Bo tròn hơn */
-  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 25px;
+  transition: all 0.3s ease;
   cursor: pointer;
+  background: transparent;
 }
 .view-more:hover {
-  background: var(--primary-color);
+  background: var(--gradient-primary);
   color: white;
   text-decoration: none;
+  transform: translateY(-3px) scale(1.03); /* Nhấc lên và phóng to nhẹ */
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
 }
 
 /* Accordion Styling */
-.accordion-button {
-  background-color: #e9ecef; /* Màu nền nhẹ nhàng hơn */
-  color: var(--primary-color);
-  font-weight: 600;
-  border-radius: var(--border-radius) !important; /* Ghi đè bootstrap nếu cần */
-}
-.accordion-button:not(.collapsed) {
-  background-color: var(--primary-color);
-  color: white;
-}
-.accordion-button:focus {
-  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); /* Focus ring màu chủ đạo */
-}
-.accordion-item {
-  border-radius: var(--border-radius);
-  margin-bottom: 10px; /* Khoảng cách giữa các item */
-  border: 1px solid var(--border-color);
-  overflow: hidden; /* Để bo góc hoạt động đúng với header/body */
-}
-.accordion-body {
-    padding: 15px 20px; /* Điều chỉnh padding cho body của accordion */
-}
-.accordion-body ul {
-    padding-left: 0; /* Reset padding cho ul bên trong accordion */
-    list-style: none;
-}
-
-
-/* My Quizzes Section */
 .my-quizzes {
   background-color: var(--white-bg);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
-  width: 100%; /* Chiếm toàn bộ chiều rộng trên màn hình nhỏ, hoặc điều chỉnh */
-  max-width: 800px; /* Giới hạn chiều rộng tối đa */
-  margin: 40px auto; /* Căn giữa */
-  padding: 25px 30px; /* Điều chỉnh padding */
+  width: 100%; 
+  max-width: 850px; /* Tăng nhẹ max-width */
+  margin: 50px auto; /* Tăng margin top/bottom */
+  padding: 30px 35px; 
+  animation: fadeInUp 0.6s ease-out 0.3s forwards;
+  opacity: 0;
 }
 
 .my-quizzes h2 {
   text-align: center;
-  font-size: 24px; /* Tăng kích thước */
+  font-size: 26px; 
   color: var(--primary-color);
   margin-top: 0;
-  margin-bottom: 25px; /* Tăng khoảng cách */
+  margin-bottom: 30px; 
   font-weight: 600;
 }
 
-.my-quizzes ul {
-  list-style: none;
-  padding: 0;
+.accordion-button {
+  background-color: #f8f9fa;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.1em;
+  border-radius: var(--border-radius) !important;
+  transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease; /* Thêm transition cho background-image */
+  padding: 18px 25px; /* Tăng padding */
 }
+.accordion-button:not(.collapsed) {
+  background-image: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+}
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.35);
+}
+.accordion-button::after {
+    transition: transform 0.3s ease-in-out;
+    font-size: 1.2em; /* Làm chevron to hơn chút */
+}
+.accordion-button:not(.collapsed)::after {
+    transform: rotate(-180deg);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-item {
+  border-radius: var(--border-radius);
+  margin-bottom: 18px; /* Tăng khoảng cách */
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+.accordion-item:hover {
+    box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+}
+.accordion-body {
+    padding: 20px 25px;
+    animation: fadeIn 0.45s ease;
+}
+.accordion-body ul {
+    padding-left: 0; 
+    list-style: none;
+}
+
 
 /* Styling cho các item trong danh sách quiz */
 .cannotclickbtn {
   background: var(--white-bg);
   color: var(--text-color);
   border: 1px solid var(--border-color);
-  border-left: 6px solid var(--secondary-color); /* Màu viền mặc định */
-  padding: 15px 20px;
+  border-left: 8px solid var(--secondary-color);
+  padding: 18px 25px;
   border-radius: var(--border-radius);
-  margin: 12px 0;
+  margin: 15px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
 }
 .cannotclickbtn:hover {
   border-left-color: var(--primary-color);
-  transform: translateX(3px) scale(1.01);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transform: translateX(5px) scale(1.015);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+  background-color: #fcfdff;
 }
 
-.cannotclickbtn-exam { /* Dành cho "Thi Thật" */
+.cannotclickbtn-exam {
   border-left-color: var(--danger-color);
-  background-color: #fff7f7; /* Nền hơi đỏ nhẹ */
+  background-color: #fff5f5;
 }
 .cannotclickbtn-exam:hover {
-  background-color: #ffeaea;
-  border-left-color: #c82333;
+  background-color: #ffeeee;
+  border-left-color: #b32531;
+}
+
+.cannotclickbtn-flashcard { /* Dành cho "Flashcard" - type 2 */
+    border-left-color: var(--info-color);
+    background-color: #f1faff;
+}
+.cannotclickbtn-flashcard:hover {
+    background-color: #e3f4ff;
+    border-left-color: #117a8b;
 }
 
 .quiz-name {
-  font-weight: 500;
+  font-weight: 600;
   flex-grow: 1;
-  margin-right: 15px; /* Khoảng cách với phần meta */
+  margin-right: 20px;
   color: var(--text-color);
+  font-size: 1.05em;
 }
 .quiz-meta {
   display: flex;
   align-items: center;
-  font-size: 0.85em; /* Kích thước nhỏ hơn cho meta */
+  font-size: 0.9em;
   color: var(--text-color-light);
-  white-space: nowrap; /* Ngăn không cho xuống dòng */
+  white-space: nowrap;
 }
 .quiz-type {
-  padding: 4px 10px;
-  border-radius: 15px;
+  padding: 6px 14px; /* Tăng padding */
+  border-radius: 18px;
   background-color: #e9ecef;
-  margin-right: 10px;
+  margin-right: 12px;
   font-weight: 500;
   color: var(--secondary-color);
+  display: inline-flex;
+  align-items: center;
 }
+.quiz-type svg {
+    margin-right: 7px; /* Khoảng cách icon trong quiz type */
+    font-size: 1.1em; /* Kích thước icon */
+}
+
 .cannotclickbtn-exam .quiz-type {
   background-color: var(--danger-color);
   color: white;
 }
+.cannotclickbtn-flashcard .quiz-type { /* Style cho type của flashcard */
+    background-color: var(--info-color);
+    color: white;
+}
+
 .quiz-duration {
   font-style: italic;
+  background-color: rgba(0,0,0,0.03);
+  padding: 4px 10px; /* Tăng padding */
+  border-radius: 12px; /* Bo tròn hơn */
+  display: inline-flex;
+  align-items: center;
+}
+.quiz-duration svg {
+    font-size: 0.9em; /* Điều chỉnh icon duration */
 }
 
 
 /* Modal Styling */
 .modal-content {
   border-radius: var(--border-radius);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  border: none; /* Bỏ border mặc định của modal */
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  border: none;
+  animation: fadeInUp 0.3s ease-out;
 }
 
-/* Áp dụng cho modal mặc định và modal fullscreen */
 .modal-header {
-  background-color: var(--primary-color);
+  background-image: var(--gradient-primary);
   color: white;
-  border-bottom: none; /* Bỏ đường viền dưới của header */
-  padding: 15px 25px;
+  border-bottom: none;
+  padding: 20px 30px;
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Để title và các nút cách xa nhau */
+  justify-content: space-between;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 .modal-header .btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%); /* Làm nút close màu trắng */
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .modal-header .btn-close:hover {
     opacity: 1;
+    transform: scale(1.1);
 }
 
 .modal-title {
-  font-size: 20px;
+  font-size: 22px; /* Tăng font */
   font-weight: 600;
-  margin-right: auto; /* Đẩy các nút và checkbox sang phải */
+  margin-right: auto;
 }
 
-.modal-header .btn { /* Nút "Làm bài" */
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
+.modal-header .btn {
+    background-color: var(--accent-color); /* Đổi thành gradient accent */
+    background-image: var(--gradient-accent);
+    border: none; /* Bỏ border khi dùng gradient */
     color: white;
     font-weight: 500;
-    padding: 8px 20px;
-    border-radius: 20px;
+    padding: 10px 22px; /* Tăng padding */
+    border-radius: 22px; /* Bo tròn hơn */
     margin-left: 15px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 .modal-header .btn:hover {
-    background-color: #218838; /* Đậm hơn của accent-color */
-    border-color: #1e7e34;
+    /* background-color: #218838; */
+    /* border-color: #1e7e34; */
+    transform: scale(1.05) translateY(-2px); /* Hiệu ứng khi hover */
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4); /* Shadow màu accent */
 }
 
 /* Checkbox in Modal Header */
@@ -311,26 +402,25 @@ body {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   color: white;
-  padding: 6px 12px; /* Tăng nhẹ padding */
-  background-color: rgba(255, 255, 255, 0.15); /* Tăng độ rõ của nền */
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 15px; /* Tăng padding */
+  background-color: rgba(255, 255, 255, 0.18); /* Tăng độ rõ */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Border rõ hơn */
   border-radius: 20px;
   display: inline-flex;
   align-items: center;
-  margin-left: 10px; /* Giảm khoảng cách với phần tử trước */
+  margin-left: 12px;
   transition: background-color 0.3s ease;
   user-select: none;
 }
 .checkbox-container:hover {
-    background-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.3);
 }
-
 .checkbox-container input[type="checkbox"] {
   margin-right: 8px;
   cursor: pointer;
   accent-color: var(--accent-color);
-  width: 15px; /* Kích thước checkbox */
-  height: 15px;
+  width: 16px; /* Tăng kích thước */
+  height: 16px;
   vertical-align: middle;
 }
 .checkbox-container label {
@@ -343,88 +433,96 @@ body {
 
 /* Modal Exam Specific Styling */
 .modalExam .modal-header {
-   background-color: var(--danger-color);
+   background-image: linear-gradient(135deg, var(--danger-color) 0%, #a71d2a 100%);
 }
-.modalExam .modal-header .btn { /* Nút "Làm bài" trong modal exam */
+.modalExam .modal-header .btn {
+    background-image: none; /* Bỏ gradient cho nút này */
     background-color: var(--white-bg);
     border-color: var(--white-bg);
     color: var(--danger-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 .modalExam .modal-header .btn:hover {
-    background-color: #f0f0f0; /* Nền hơi xám khi hover */
+    background-color: #f0f0f0;
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
-/* Thời gian trong modal exam */
 .modalExam #contained-modal-title-vcenter-duration {
-    color: var(--text-color); /* Màu chữ bình thường cho dễ đọc */
-    font-size: 16px;
-    font-weight: 500;
+    color: var(--text-color);
+    font-size: 18px;
+    font-weight: 600;
+    background-color: rgba(255,255,255,0.15);
+    padding: 8px 18px; /* Tăng padding */
+    border-radius: 18px; /* Bo tròn hơn */
 }
-/* Bỏ phần này nếu chỉ có 1 modal-header trong modalExam */
-/* .modalExam .modal-header:not(:first-child) {
-    background-color: var(--light-bg);
-    border-top: 1px solid var(--border-color);
-} */
 
 
 .modal-body {
-   padding: 20px 25px; /* Padding chung cho modal body */
+   padding: 25px 30px; /* Tăng padding */
 }
 
 /* Leaderboard Tabs in Modal */
 .lb-category {
   display: flex;
-  justify-content: center; /* Căn giữa các tab */
-  flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
-  margin-bottom: 25px; /* Tăng khoảng cách dưới */
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 15px;
 }
 .lb-category p {
-  padding: 10px 18px; /* Điều chỉnh padding */
+  padding: 12px 22px;
   cursor: pointer;
-  margin: 0 5px 5px 5px; /* Thêm margin bottom cho trường hợp xuống dòng */
-  border-bottom: 3px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  margin: 0 8px 8px 8px;
+  border-bottom: 4px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
   font-weight: 500;
   color: var(--text-color-light);
-  font-size: 15px;
+  font-size: 16px;
   text-align: center;
+  border-radius: 8px 8px 0 0;
 }
 .lb-category p.selected {
   color: var(--primary-color);
   border-bottom-color: var(--primary-color);
-  font-weight: 600;
+  font-weight: 700;
+  background-color: #eef6ff;
 }
-.lb-category p:hover:not(.selected) { /* Chỉ hover khi chưa selected */
+.lb-category p:hover:not(.selected) {
   color: var(--primary-color);
-  border-bottom-color: #cce5ff; /* Màu nhạt của primary */
+  border-bottom-color: #a8d8ff;
+  transform: translateY(-3px); /* Nhấc lên cao hơn */
+  background-color: #f8f9fa;
 }
 
 
 /* ListGroup for Notifications */
-.notifications-card .list-group { /* Thêm style cho list group trong card thông báo */
-    max-height: 250px; /* Tăng chiều cao tối đa */
+.notifications-card .list-group {
+    max-height: 280px;
     overflow-y: auto;
+    padding-right: 5px; /* Thêm padding để scrollbar không che nội dung */
 }
 .list-group-item {
-    border-radius: calc(var(--border-radius) - 4px) !important; /* Bo góc nhỏ hơn card */
-    margin-bottom: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    border: 1px solid var(--border-color); /* Thêm border cho từng item */
+    border-radius: calc(var(--border-radius) - 6px) !important;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid var(--border-color);
+    padding: 15px 18px; /* Tăng padding */
 }
 .list-group-item:last-child {
     margin-bottom: 0;
 }
 .list-group-item.list-group-item-action:hover {
-    transform: translateX(2px);
-    background-color: #f8f9fa; /* Màu nền khi hover */
+    transform: translateX(4px) scale(1.01);
+    background-color: #f8f9fa; /* Giữ màu này hoặc làm sáng hơn */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
-.list-group-item-success { /* Giữ lại hoặc tùy chỉnh màu */
-    border-left: 5px solid var(--accent-color);
+.list-group-item-success {
+    border-left: 6px solid var(--accent-color);
 }
 .list-group-item-success:hover {
-    background-color: #e6ffed; /* Màu nền khi hover cho item success */
+    background-color: #e6ffed;
 }
 
 /* Error message styling */
@@ -432,138 +530,173 @@ body {
     color: var(--danger-color);
     background-color: #f8d7da;
     border: 1px solid #f5c6cb;
-    padding: 15px;
+    padding: 18px 20px; /* Tăng padding */
     border-radius: var(--border-radius);
     text-align: center;
-    margin: 20px auto;
+    margin: 25px auto; /* Tăng margin */
     max-width: 600px;
+    font-size: 1.05em; /* Tăng nhẹ font */
+    box-shadow: 0 3px 10px rgba(220, 53, 69, 0.15);
+}
+
+/* Empty State Message */
+.empty-state-message {
+    text-align: center;
+    padding: 35px 25px; /* Tăng padding */
+    background-color: #f8f9fa80; /* Nền nhẹ hơn, có chút trong suốt */
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    color: var(--text-color-light);
+    border: 1px dashed var(--border-color);
+    transition: background-color 0.3s ease;
+}
+.empty-state-message:hover {
+    background-color: #f0f2f5; /* Đổi màu nền khi hover */
+}
+.empty-state-message svg {
+    font-size: 3em; /* Tăng kích thước icon */
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    opacity: 0.7; /* Giảm độ đục của icon */
+}
+.empty-state-message p {
+    font-size: 1.1em;
+    margin: 0;
+    font-weight: 500; /* Chữ đậm hơn chút */
 }
 
 
 /* Responsive adjustments */
-@media (max-width: 992px) { /* Màn hình nhỏ hơn large desktop */
+@media (max-width: 992px) { 
     .modal-header {
-        flex-wrap: wrap; /* Cho phép các item trong header xuống dòng */
+        flex-wrap: wrap;
     }
     .modal-title {
-        width: 100%; /* Tiêu đề chiếm 1 dòng */
-        margin-bottom: 10px; /* Khoảng cách nếu các item khác xuống dòng */
+        width: 100%; 
+        margin-bottom: 12px; 
     }
     .modal-header .checkbox-container,
     .modal-header .btn {
-        margin-top: 5px; /* Khoảng cách khi xuống dòng */
+        margin-top: 8px; 
     }
 }
 
-
-@media (max-width: 768px) { /* Tablet và nhỏ hơn */
+@media (max-width: 768px) {
   .dashboard-flex {
     flex-direction: column;
-    gap: 20px;
+    gap: 25px; /* Giảm gap khi xếp dọc */
   }
   .dashboard-card {
-    width: 100%; /* Card chiếm toàn bộ chiều rộng */
+    width: 100%;
     flex-basis: auto;
-    min-width: unset; /* Reset min-width */
+    min-width: unset;
+    padding: 25px; /* Điều chỉnh padding cho mobile */
   }
   .my-quizzes {
     width: 100%;
-    padding: 20px 15px; /* Giảm padding trên mobile */
+    padding: 25px 20px; /* Giảm padding trên mobile */
+    margin: 30px auto;
   }
 
   .modal-header {
-    padding: 15px;
+    padding: 18px 20px; /* Điều chỉnh padding header modal */
   }
   .modal-header .checkbox-container,
   .modal-header .btn {
-    font-size: 13px; /* Giảm font chữ cho control trong modal header */
-    padding: 6px 12px;
+    font-size: 13px;
+    padding: 7px 14px; /* Điều chỉnh padding control */
   }
    .lb-category p {
-    font-size: 14px; /* Giảm font chữ cho tab trên mobile */
-    padding: 8px 12px;
+    font-size: 15px; /* Giảm font tab */
+    padding: 10px 15px;
   }
+  .dashboard-title {
+   font-size: 30px;
+ }
 }
-
 
 @media (max-width: 600px) {
  .dashboard-title {
-   font-size: 26px;
+   font-size: 28px; /* Giảm nhẹ hơn */
  }
  .dashboard-card h2 {
-   font-size: 18px;
- }
- .my-quizzes h2 {
    font-size: 20px;
  }
+ .my-quizzes h2 {
+   font-size: 22px;
+ }
  .cannotclickbtn {
-   padding: 12px 15px;
+   padding: 15px 18px; /* Điều chỉnh padding quiz item */
    font-size: 14px;
+   flex-direction: column; /* Xếp chồng trên mobile nhỏ */
+   align-items: flex-start; /* Canh trái */
  }
  .quiz-name {
-    font-size: 1em; /* Reset font size cho quiz name */
+    font-size: 1em;
+    margin-bottom: 8px; /* Khoảng cách khi xếp chồng */
  }
  .quiz-meta {
-    font-size: 0.8em;
+    font-size: 0.85em; /* Nhỏ hơn chút */
+    width: 100%; /* Chiếm hết chiều rộng */
+    justify-content: space-between; /* Phân bố meta */
  }
  .quiz-type {
-    padding: 3px 8px;
+    padding: 4px 10px;
  }
 
- .modal-header .checkbox-container {
-    font-size: 12px; /* Nhỏ hơn nữa cho màn hình rất nhỏ */
-    padding: 5px 8px;
- }
  .modal-header .btn {
-    width: 100%; /* Nút chiếm toàn bộ chiều rộng */
+    width: 100%;
     margin-left: 0;
-    margin-top: 10px;
+    margin-top: 12px;
  }
  .modal-header .checkbox-container{
-    width: calc(50% - 5px); /* 2 checkbox trên 1 hàng */
+    width: calc(50% - 6px); /* 2 checkbox trên 1 hàng */
     margin-left: 0;
     justify-content: center;
+    font-size: 12px;
+    padding: 6px 10px;
  }
- .modal-header .checkbox-container:nth-of-type(odd){
-    margin-right: 5px;
+ .modal-header .checkbox-container:nth-of-type(odd){ /* Checkbox đầu tiên trong cặp */
+    margin-right: 10px; /* Khoảng cách giữa 2 checkbox */
  }
   .modal-title {
-    font-size: 18px; /* Giảm font chữ tiêu đề modal */
+    font-size: 20px; /* Giảm font tiêu đề modal */
   }
 }
 
 /* CSS cho modal đánh giá của giáo viên (evaQuiz) */
 .evaQuiz .modal-header {
-    background-color: var(--accent-color);
+    background-image: var(--gradient-accent); /* Gradient xanh lá */
 }
 .evaQuiz .modal-header .modal-title {
-    color: white; /* Chữ trắng trên nền accent */
+    color: white;
 }
-.evaQuiz .modal-body div[dangerouslySetInnerHTML] { /* Cần sửa lại selector cho đúng */
+.evaQuiz .modal-body div[dangerouslySetInnerHTML], /* Sửa lại selector nếu cần */
+.evaQuiz .modal-body .empty-state-message { /* Style cho empty state trong evaQuiz */
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.75; /* Tăng line-height */
     color: var(--text-color);
 }
 .evaQuiz .modal-body h1, 
 .evaQuiz .modal-body h2, 
 .evaQuiz .modal-body h3 {
     color: var(--primary-color);
-    margin-top: 20px;
-    margin-bottom: 10px;
+    margin-top: 25px; /* Tăng margin */
+    margin-bottom: 12px;
     font-weight: 600;
 }
 .evaQuiz .modal-body p {
-    margin-bottom: 15px;
+    margin-bottom: 18px; /* Tăng margin */
 }
 .evaQuiz .modal-body ul, 
 .evaQuiz .modal-body ol {
-    padding-left: 30px;
-    margin-bottom: 15px;
+    padding-left: 35px; /* Tăng padding */
+    margin-bottom: 18px;
 }
 .evaQuiz .modal-body blockquote {
-    border-left: 4px solid var(--secondary-color);
-    padding: 10px 15px;
-    margin: 15px 0;
+    border-left: 5px solid var(--secondary-color); /* Border dày hơn */
+    padding: 12px 20px; /* Tăng padding */
+    margin: 20px 0; /* Tăng margin */
     font-style: italic;
     color: var(--text-color-light);
     background-color: #f8f9fa;
@@ -573,12 +706,14 @@ body {
     max-width: 100%;
     height: auto;
     border-radius: var(--border-radius);
-    margin: 10px 0;
+    margin: 15px 0; /* Tăng margin */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Thêm shadow cho ảnh */
 }
 .evaQuiz .modal-body pre {
     background-color: #e9ecef;
-    padding: 15px;
+    padding: 18px; /* Tăng padding */
     border-radius: var(--border-radius);
     overflow-x: auto;
     font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95em; /* Điều chỉnh font pre */
 }

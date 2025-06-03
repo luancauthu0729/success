@@ -1,26 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
-import './questioncategory.css';
+import styles from './ClassManagement.module.css'; // ĐỔI TÊN VÀ CÁCH IMPORT
 import { Link } from 'react-router-dom';
-import EditClassModal from '../../../components/EditPopup';
+import EditClassModal from '../../../components/EditPopup'; // Giả sử modal này có style riêng hoặc bạn sẽ style nó sau
+
 const ClassManagement = () => {
-  const [Classs, setClasss] = useState([]);
+  const [classes, setClasses] = useState([]); // Đổi tên Classs thành classes cho đúng chuẩn JS
   const [showModal, setShowModal] = useState(false);
   const [newClassname, setNewClassname] = useState('');
   const [newClassprice, setNewClassprice] = useState(50000);
-  const [newClasspushlish, setNewClasspushlish] = useState(false);
+  const [newClasspublish, setNewClasspublish] = useState(false); // Đổi tên newClasspushlish
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
-    const [editPrice, setEditPrice] = useState('');
-      const [editPushlish, setEditPushlish] = useState('');
-
-        const [editSubject, setEditSubject] = useState('');
-        const [editNumberStudent, setEditNumberStudent] = useState(100);
-        const [editDescription, setEditDescription] = useState('');
-        const [editTimeframe, setEditTimeframe] = useState('');
-         const [editBenefits, setEditBenefits] = useState('');
-           const [editTitle, setEditTitle] = useState('');
-  // const [scoreCategory, setScoreCategory] = useState('');
+  const [editPrice, setEditPrice] = useState('');
+  const [editPublish, setEditPublish] = useState(''); // Đổi tên editPushlish
+  const [editSubject, setEditSubject] = useState('');
+  const [editNumberStudent, setEditNumberStudent] = useState(100);
+  const [editDescription, setEditDescription] = useState('');
+  const [editTimeframe, setEditTimeframe] = useState('');
+  const [editBenefits, setEditBenefits] = useState('');
+  const [editTitle, setEditTitle] = useState('');
   const [error, setError] = useState(null);
 
   const fetchClasses = async () => {
@@ -30,9 +29,9 @@ const ClassManagement = () => {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-      setClasss(response.data);
+      setClasses(response.data);
     } catch (err) {
-      setError('Failed to fetch categories');
+      setError('Không thể tải danh sách lớp học. Vui lòng thử lại.');
     }
   };
 
@@ -42,181 +41,152 @@ const ClassManagement = () => {
 
   const handleAddClass = async () => {
     if (!newClassname.trim()) {
-      setError('Category name cannot be empty');
+      setError('Tên lớp học không được để trống');
       return;
     }
-    // if (!scoreCategory.trim()) {
-    //   setError('Score cannot be empty');
-    //   return;
-    // }
     try {
-      const response = await axios.post(
+      await axios.post(
         '/class/add',
-        { className: newClassname,price:newClassprice,pushlish:newClasspushlish },
+        { className: newClassname, price: newClassprice, publish: newClasspublish }, // Sửa 'pushlish' thành 'publish' nếu backend cũng thay đổi
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         }
       );
-
       fetchClasses();
       setNewClassname('');
       setNewClassprice(50000);
-      setNewClasspushlish(false);
+      setNewClasspublish(false);
       setError(null);
     } catch (err) {
-      setError('Failed to add category');
+      setError('Thêm lớp học thất bại. Vui lòng thử lại.');
     }
   };
 
   const handleDeleteCategory = async category => {
     try {
+      // Thêm một bước xác nhận trước khi xóa (khuyến nghị)
+      // if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp "${category.className}"?`)) {
+      //   return;
+      // }
       await axios.delete(`/class/delete/${category._id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
-
       fetchClasses();
     } catch (err) {
-      setError('Failed to delete category');
+      setError('Xóa lớp học thất bại. Vui lòng thử lại.');
     }
   };
-  // const handleEdit = async category => {
-  //   try {
-  //     // await axios.delete(`/class/delete/${category._id}`, {
-  //     //   headers: {
-  //     //     Authorization: `Bearer ${localStorage.getItem('token')}`,
-  //     //   },
-  //     // });
-  //        if(edit){
-  //       console.log('data')
-  //        }else{
-  //         setEdit(true);
-  //        }
-  //     fetchClasses();
-  //   } catch (err) {
-  //     setError('Failed to delete category');
-  //   }
-  // };
-  return (
-    <div className="category-container">
-      <h1 className="category-title">📚  Quản Lý Lớp Học</h1>
 
-      <div className="add-category">
-        <div className='add-category-input'>
-        <input
-          type="text"
-          placeholder="Enter Class name"
-          value={newClassname}
-          onChange={e => setNewClassname(e.target.value)}
-        />
+  const openEditModal = (currentClass) => {
+    setEditingId(currentClass._id);
+    setEditValue(currentClass.className);
+    setEditPrice(currentClass.price);
+    setEditPublish(currentClass.publish); // Sửa 'pushlish' thành 'publish'
+    setEditSubject(currentClass.subject);
+    setEditNumberStudent(currentClass.numberStudent);
+    setEditDescription(currentClass.description);
+    setEditTimeframe(currentClass.timeframe);
+    setEditBenefits(currentClass.benefits);
+    setEditTitle(currentClass.title);
+    setShowModal(true);
+  };
+
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>📚 Quản Lý Lớp Học</h1>
+
+      <div className={styles.addSection}>
+        <h2 className={styles.addSectionTitle}>Thêm Lớp Học Mới</h2>
+        <div className={styles.addInputsContainer}>
           <input
-          type="number"
-          placeholder="Enter Class price"
-          value={newClassprice}
-          onChange={e => setNewClassprice(e.target.value)}
-        />
-        <div>
-             <label>Xuất Bản Ngay</label>
-         <input
-          type="checkbox"
-          checked={newClasspushlish}
-          onChange={e => setNewClasspushlish(e.target.checked)}
-        />
+            type="text"
+            placeholder="Nhập tên lớp học"
+            value={newClassname}
+            onChange={e => setNewClassname(e.target.value)}
+            className={styles.addInput}
+          />
+          <input
+            type="number"
+            placeholder="Nhập giá tiền"
+            value={newClassprice}
+            onChange={e => setNewClassprice(e.target.value)}
+            className={styles.addInput}
+          />
+          <div className={styles.publishContainer}>
+            <input
+              type="checkbox"
+              id="newClassPublishCheckbox"
+              checked={newClasspublish}
+              onChange={e => setNewClasspublish(e.target.checked)}
+              className={styles.checkboxInput}
+            />
+            <label htmlFor="newClassPublishCheckbox">Xuất bản ngay</label>
+          </div>
         </div>
-      
-          {/* <input
-          type="number"
-          placeholder="Enter total score"
-          value={scoreCategory}
-          onChange={e => setScoreCategory(e.target.value)}
-        /> */}
-        </div>
-      
-        <button onClick={handleAddClass}>Add Class</button>
+        <button onClick={handleAddClass} className={styles.addButton}>
+          Thêm Lớp
+        </button>
       </div>
 
-      {error && <p className="error-message">{error}</p>}
+      {error && <p className={styles.errorMessage}>{error}</p>}
 
-      <div className="category-list">
-        {Classs.length > 0 ? (
-  <ul>
-  {Classs.map(classs => (
-    <li key={classs._id}>
-      {/* {editingId === classs._id ? (
-        <div>
-          <input
-          value={editValue}
-          onChange={(e) => setEditValue(e.target.value)}
-        />
-          <input
-          type='number'
-          value={editPrice}
-          onChange={(e) => setEditPrice(e.target.value)}
-        />
-        <div>
-          <label>Xuất bản ngay</label>
-           <input
-           type='checkbox'
-           checked={editPushlish}
-          onChange={(e) => setEditPushlish(e.target.checked)}
-        />
-        </div>
-      
-        </div>
-      
-      ) : ( */}
-        <Link to={`/teacherbundle/${classs._id}`} className="category-link">
-          {classs.className}
-        </Link>
-      {/* )} */}
-
-      <button onClick={() =>{ 
-        
-           //     setEditingId(classs._id); // Bật chế độ chỉnh sửa
-        setEditValue(classs.className); // Khởi tạo giá trị input
-        setEditPrice(classs.price);
-        setEditPushlish(classs.pushlish);
-        setEditingId(classs._id); 
-        setEditSubject(classs.subject)
-        setEditNumberStudent(classs.numberStudent)
-        setEditDescription(classs.description)
-        setEditTimeframe(classs.timeframe)
-        setEditBenefits(classs.benefits)
-        setEditTitle(classs.title)
-        setShowModal(true);}}>
-        edit
-        {/* ✏️ {editingId === classs._id ? 'Confirm' : 'Edit'} */}
-      </button>
-       <EditClassModal
-        show={showModal}
-        onClose={() => setShowModal(false)}
-        currentData={{
-          id:editingId,
-          classname: editValue,
-          price: editPrice,
-          publish: editPushlish,
-          subject:editSubject,
-          numberStudent:editNumberStudent,
-          description:editDescription,
-          timeframe:editTimeframe,
-          benefits:editBenefits,
-          title:editTitle
-        }}
-      />
-
-      <button onClick={() => handleDeleteCategory(classs)}>
-        ❌ Delete
-      </button>
-    </li>
-  ))}
-</ul>
+      <div className={styles.listContainer}>
+        {classes.length > 0 ? (
+          <ul className={styles.list}>
+            {classes.map(cls => ( // Đổi tên biến classs thành cls để tránh trùng từ khóa
+              <li key={cls._id} className={styles.listItem}>
+                <Link to={`/teacherbundle/${cls._id}`} className={styles.itemLink}>
+                  {cls.className}
+                </Link>
+                <div className={styles.itemActions}>
+                  <button
+                    onClick={() => openEditModal(cls)}
+                    className={`${styles.actionButton} ${styles.editButton}`}
+                  >
+                    ✏️ Sửa
+                  </button>
+                  <button
+                    onClick={() => handleDeleteCategory(cls)}
+                    className={`${styles.actionButton} ${styles.deleteButton}`}
+                  >
+                    ❌ Xóa
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <p>No Class available.</p>
+          <p className={styles.noClasses}>Hiện chưa có lớp học nào.</p>
         )}
       </div>
+
+      {showModal && ( // Chỉ render modal khi showModal là true
+         <EditClassModal
+            show={showModal}
+            onClose={() => {
+                setShowModal(false);
+                setEditingId(null); // Reset editingId khi đóng modal
+            }}
+            currentData={{ // Đảm bảo truyền đúng dữ liệu hiện tại
+              id: editingId,
+              classname: editValue,
+              price: editPrice,
+              publish: editPublish,
+              subject: editSubject,
+              numberStudent: editNumberStudent,
+              description: editDescription,
+              timeframe: editTimeframe,
+              benefits: editBenefits,
+              title: editTitle
+            }}
+            // Thêm hàm callback để fetch lại dữ liệu sau khi chỉnh sửa thành công
+            onSuccess={fetchClasses}
+          />
+      )}
     </div>
   );
 };
