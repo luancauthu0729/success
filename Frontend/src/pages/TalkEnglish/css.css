@@ -27,7 +27,7 @@ body {
   /* background-color: var(--voice-bg); */
   line-height: 1.5;
   font-size: 16px;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .app-container.voice-ai-mode {
