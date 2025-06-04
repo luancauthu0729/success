@@ -16,6 +16,8 @@ const signUpSchema = Schema({
   createdAt: { type: Date, default: Date.now } ,
   province: { type: String, required: true,default:"Tỉnh Cơn Mê" },
   district: { type: String, required: true ,default:"Quận Chúa"},
+   resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date },
 });
 const UserSignUp = model('StudentSignUp', signUpSchema);
 

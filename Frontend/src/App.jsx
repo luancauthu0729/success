@@ -36,6 +36,9 @@ import BundleManagement from './pages/teacher/questionbundle';
 import StudentExam from './pages/student/studentquestionexam';
 import useTrackOnlineTime from './components/useTrackOnlineTime';
 import StudentFlashCard from './pages/studentflashcard/studentflashcard';
+import ForgotPasswordPage from './pages/ForgotPassword/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPassword/ResetPasswordPage';
+import TalkEnglish from './pages/TalkEnglish';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -157,13 +160,15 @@ const App = () => {
         <Route path="/login" element={<Login logged={loginhandle} />} />
         <Route path="/teacher-signup" element={<TeacherSignup />} />
         <Route path="/teacherlogin" element={<TeacherLogin logged={loginhandle} />} />
-
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
         <Route path="/" element={<PrivateRoute />}>
           <Route path="/category" element={<Category />} />
           <Route path="/quiz/:id" element={<Quiz />} />
           <Route path="/results" element={<Result />} />
           <Route path="/studentdashboard" element={<StudentDashboard />} />
           <Route path="/studentclass/:classId" element={< StudentClass/>} />
+        <Route path="/talkenglish" element={< TalkEnglish/>} />
            <Route path="/studentflashcard/:categoryId" element={<StudentFlashCard />} />
           <Route path="/teacherdashboard" element={<TeacherDashboard />} />
           <Route path="/teacherparticipant" element={<ParticipantPage />} />

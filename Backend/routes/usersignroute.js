@@ -6,7 +6,9 @@ const {
   teacherLogin,
   studentLogin,
   studentGetInfo,
-  studentUpdateInfo
+  studentUpdateInfo,
+      forgotPassword, // Import
+    resetPassword,  // Import
 } = require('../controllers/user-controller');
 const UserOnlineTime = require('../Db/models/UserOnlineTime');
 const router = express.Router();
@@ -36,5 +38,7 @@ router.post('/signup-student', signupstudent);
 router.post('/signup-teacher', signupteacher);
 router.post('/login-student', studentLogin);
 router.post('/login-teacher', teacherLogin);
+router.post('/forgot-password', forgotPassword);
+router.post('/reset-password/:token', resetPassword);
 
 module.exports = router;

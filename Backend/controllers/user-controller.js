@@ -2,7 +2,9 @@ const studentSignUp = require('../Db/models/StudentSignUpSchema');
 const teacherSignUp = require('../Db/models/TeacherSignUpSchema');
 const institute = require('../Db/models/InstituteSchema');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto'); 
 const jwt = require('jsonwebtoken');
+const { sendPasswordResetEmail } = require('../helpers/email');
 require('dotenv').config();
 const generateUniqueReferralCode = async () => {
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -22,7 +24,109 @@ const generateUniqueReferralCode = async () => {
 
   return referralCode;
 };
+module.exports.forgotPassword = async (req, res) => {
+    const { email } = req.body;
+    try {
+        let user = await studentSignUp.findOne({ email });
+        let userType = 'Student';
+        if (!user) {
+            user = await teacherSignUp.findOne({ email });
+            userType = 'Teacher';
+        }
 
+        if (!user) {
+            return res.status(404).json({ message: 'Không tìm thấy người dùng với email này.' });
+        }
+
+        const resetToken = crypto.randomBytes(32).toString('hex');
+
+        if(userType==='Student'){
+          await studentSignUp.findByIdAndUpdate(user._id.toString(),{
+resetPasswordToken:resetToken,
+resetPasswordExpires:Date.now() + 3600000
+          })
+        }else{
+                  await teacherSignUp.findByIdAndUpdate(user._id.toString(),{
+                resetPasswordToken:resetToken,
+                resetPasswordExpires:Date.now() + 3600000
+          })
+        }
+
+        try {
+            await sendPasswordResetEmail(user.email, resetToken);
+            res.status(200).json({ message: 'Email hướng dẫn reset mật khẩu đã được gửi.' });
+        } catch (emailError) {
+            console.error('Failed to send email:', emailError);
+            // Rollback token changes if email fails (optional, or handle differently)
+               if(userType==='Student'){
+          await studentSignUp.findByIdAndUpdate(user._id.toString(),{
+resetPasswordToken:undefined,
+resetPasswordExpires:undefined
+          })
+        }else{
+                  await teacherSignUp.findByIdAndUpdate(user._id.toString(),{
+                resetPasswordToken:undefined,
+                resetPasswordExpires:undefined
+          })
+        }
+           
+            await user.save();
+            return res.status(500).json({ message: 'Lỗi khi gửi email. Vui lòng thử lại.' });
+        }
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Lỗi máy chủ nội bộ.' });
+    }
+};
+
+module.exports.resetPassword = async (req, res) => {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    try {
+        let user = await studentSignUp.findOne({
+            resetPasswordToken: token,
+            resetPasswordExpires: { $gt: Date.now() },
+        });
+        let userType = 'Student';
+
+        if (!user) {
+            user = await teacherSignUp.findOne({
+                resetPasswordToken: token,
+                resetPasswordExpires: { $gt: Date.now() },
+            });
+            userType = 'Teacher';
+        }
+
+        if (!user) {
+            return res.status(400).json({ message: 'Token reset mật khẩu không hợp lệ hoặc đã hết hạn.' });
+        }
+
+        const salt = await bcrypt.genSalt(10);
+const  password = await bcrypt.hash(password, salt);
+             if(userType==='Student'){
+          await studentSignUp.findByIdAndUpdate(user._id.toString(),{
+            password,
+resetPasswordToken:undefined,
+resetPasswordExpires:undefined
+          })
+        }else{
+                  await teacherSignUp.findByIdAndUpdate(user._id.toString(),{
+                     password,
+resetPasswordToken:undefined,
+resetPasswordExpires:undefined
+          })
+        }
+
+
+        res.status(200).json({ message: 'Mật khẩu đã được cập nhật thành công.' });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Lỗi máy chủ nội bộ.' });
+    }
+};
 module.exports.signupstudent = async (req, res) => {
   try {
     const { fname, lname, email, password, confirmpassword, school, isGuest,referralCode,district,province,phonenumber } = req.body;

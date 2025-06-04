@@ -10,7 +10,9 @@ const signUpSchema = Schema({
   myReferralCode:{type: String, require:true, default:""} ,
   referralCode:{type: String, require:true, default:""} ,
   createdAt: { type: Date, default: Date.now } ,
-  username:{type:String, require:true, default:''}
+  username:{type:String, require:true, default:''},
+      resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date },
 });
 const UserSignUp = model('TeacherSignUp', signUpSchema);
 
