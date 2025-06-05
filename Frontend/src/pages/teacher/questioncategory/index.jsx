@@ -6,12 +6,26 @@ import { Link, useParams } from 'react-router-dom';
 // Simple Spinner component (can be a separate file or enhanced)
 const Spinner = () => <div className={styles.spinner}></div>;
 
+// Helper function to extract YouTube Video ID
+const getYoutubeVideoId = (url) => {
+  if (!url) return null;
+  let videoId = null;
+  // Regex to cover various YouTube URL formats
+  const youtubeRegex = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const match = url.match(youtubeRegex);
+  if (match && match[1]) {
+    videoId = match[1];
+  }
+  return videoId;
+};
+
 const CategoryManagement = () => {
   const { classId } = useParams();
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState('');
   const [scoreCategory, setScoreCategory] = useState('');
   const [duraCategory, setDuraCategory] = useState('');
+  const [youtubeLink, setYoutubeLink] = useState(''); // New state for YouTube link
   const [classes, setClasses] = useState([]);
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedType, setSelectedType] = useState(''); // 0: Ôn Luyện, 1: Thi Thật, 2: Flash Card
@@ -124,6 +138,12 @@ const CategoryManagement = () => {
         setError('Duration cannot be empty for "Thi Thật".');
         return;
     }
+    // Basic validation for YouTube link (optional)
+    if (youtubeLink.trim() && !getYoutubeVideoId(youtubeLink.trim())) {
+        setError('Invalid YouTube link format.');
+        return;
+    }
+
 
     setIsLoading(true);
     setError(null);
@@ -134,8 +154,9 @@ const CategoryManagement = () => {
           category: newCategory,
           score: scoreCategory,
           bundleId: selectedClass,
-          durationInSeconds: selectedType === '1' ? duraCategory : null, // Only send duration for "Thi Thật"
+          durationInSeconds: selectedType === '1' ? duraCategory : null,
           type: selectedType,
+          youtubeLink: youtubeLink.trim() || null, // Add YouTube link to payload
         },
         {
           headers: {
@@ -147,6 +168,7 @@ const CategoryManagement = () => {
       setNewCategory('');
       setScoreCategory('');
       setDuraCategory('');
+      setYoutubeLink(''); // Clear YouTube link input
       // Don't reset selectedClass or selectedType, user might want to add multiple to same class/type
       setError(null); // Clear previous errors
     } catch (err) {
@@ -166,7 +188,12 @@ const CategoryManagement = () => {
       setIsLoading(true);
       setError(null);
       try {
-        await axios.put(`/categories/${category._id}`, { category: editValue }, {
+        // Assuming your edit endpoint can handle youtubeLink, if not, this needs adjustment
+        await axios.put(`/categories/${category._id}`, {
+             category: editValue
+            // If you want to edit youtubeLink here, you'd need another state for editYoutubeLink
+            // and include it in this payload. For now, focusing on add.
+            }, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -183,6 +210,8 @@ const CategoryManagement = () => {
     } else {
       setEditingId(category._id);
       setEditValue(category.category);
+      // If you want to load existing youtubeLink into an edit field, set it here:
+      // setEditYoutubeLink(category.youtubeLink || '');
       setError(null); // Clear error when starting edit
     }
   };
@@ -213,6 +242,8 @@ const CategoryManagement = () => {
     if (type === 2 || type === "2") return "Flash Card";
     return "Unknown Type";
   };
+
+  const currentYoutubeVideoId = getYoutubeVideoId(youtubeLink);
 
 
   return (
@@ -275,7 +306,35 @@ const CategoryManagement = () => {
                 </option>
               ))}
             </select>
+            {/* YouTube Link Input - Spanning across available columns or as a new row item */}
+            <div className={styles.youtubeInputContainer}> {/* Optional: for specific styling if needed */}
+                 <input
+                  type="text"
+                  placeholder="YouTube Link (optional, e.g., https://www.youtube.com/watch?v=...)"
+                  value={youtubeLink}
+                  onChange={e => setYoutubeLink(e.target.value)}
+                  className={`${styles.formInput} ${styles.youtubeLinkInput}`} /* you can add specific style if needed */
+                  aria-label="YouTube Link"
+                />
+            </div>
           </div>
+
+          {/* YouTube Preview Section */}
+          {currentYoutubeVideoId && (
+            <div className={styles.youtubePreview}>
+              <h4 className={styles.previewTitle}>Video Preview:</h4>
+              <iframe
+                width="100%" // Responsive width
+                height="315" // Standard 16:9 aspect ratio height for this width
+                src={`https://www.youtube.com/embed/${currentYoutubeVideoId}`}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              ></iframe>
+            </div>
+          )}
+
           <button type="submit" className={styles.addButton} disabled={isLoading}>
             {isLoading && !editingId ? <Spinner/> : '➕ Thêm Đề Mục'}
           </button>
@@ -317,6 +376,12 @@ const CategoryManagement = () => {
                       {category.type === 1 && category.durationInSeconds && (
                         <span className={styles.categoryMeta}>
                           Thời gian: {category.durationInSeconds} giây
+                        </span>
+                      )}
+                      {/* Display YouTube link if available - assuming backend returns it */}
+                      {category.youtubeLink && (
+                        <span className={styles.categoryMeta}>
+                          Video: <a href={category.youtubeLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Xem Video</a>
                         </span>
                       )}
                     </Link>

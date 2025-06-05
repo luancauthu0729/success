@@ -323,3 +323,61 @@
     justify-content: space-evenly; /* Distribute buttons */
   }
 }
+
+/* ... (your existing styles) ... */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive grid */
+  gap: 1rem; /* Space between inputs */
+}
+
+/* If you want the YouTube input to span full width in the grid */
+.youtubeInputContainer {
+  grid-column: 1 / -1; /* Span all columns */
+}
+/* Or, if you want a specific class for the youtube input itself for more control */
+.youtubeLinkInput {
+  /* any specific styles for the youtube link input if different from formInput */
+  /* e.g., width: 100%; if not already handled by formInput within the container */
+}
+
+
+/* YouTube Preview Styling */
+.youtubePreview {
+  margin-top: 1.5rem; /* Space above the preview */
+  margin-bottom: 1rem; /* Space below the preview, before the add button */
+  padding: 1rem;
+  border: 1px solid #e0e0e0; /* Subtle border */
+  border-radius: 8px; /* Consistent with other elements */
+  background-color: #f9f9f9; /* Light background for the preview box */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.previewTitle { /* Style for "Video Preview:" text */
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #424242; /* Darker gray for the title */
+}
+
+.youtubePreview iframe {
+  display: block; /* Remove extra space below iframe */
+  max-width: 100%; /* Ensure it's responsive */
+  border-radius: 6px; /* Slightly rounded corners for the iframe */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Subtle shadow for the iframe itself */
+}
+
+/* ... (rest of your existing styles) ... */
+
+/* Ensure the .addCategorySection can accommodate the preview */
+.addCategorySection {
+  background-color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* This gap will apply between formGrid, preview (if visible), and button */
+}

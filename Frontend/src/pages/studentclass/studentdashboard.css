@@ -1,23 +1,35 @@
 /* studentdashboard.css */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+
 
 :root {
-  --primary-color: #007bff;
-  --secondary-color: #6c757d;
-  --accent-color: #28a745;
-  --danger-color: #dc3545;
-  --info-color: #17a2b8; /* Thêm màu thông tin */
-  --warning-color: #ffc107; /* Thêm màu cảnh báo */
-  --light-bg: #f4f7f9; /* Nền sáng hơn một chút */
+  --primary-color: #007bff; /* Xanh dương chính */
+  --secondary-color: #6c757d; /* Xám phụ */
+  --accent-color: #28a745; /* Xanh lá nhấn */
+  --danger-color: #dc3545; /* Đỏ nguy hiểm */
+  --info-color: #17a2b8; /* Xanh lam thông tin */
+  --warning-color: #ffc107; /* Vàng cảnh báo */
+  
+  --light-bg: #f8f9fa; /* Nền sáng hơn, hiện đại */
   --white-bg: #ffffff;
-  --text-color: #343a40; /* Màu text đậm hơn */
-  --text-color-light: #5f676d; /* Màu text nhạt hơn */
-  --border-color: #e0e5e9; /* Màu border nhạt hơn */
-  --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Shadow mềm mại hơn */
-  --card-hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Shadow hover rõ hơn */
-  --border-radius: 12px; /* Bo góc thống nhất */
+  --text-color: #212529; /* Màu text đậm, dễ đọc */
+  --text-color-light: #495057; /* Màu text nhạt hơn */
+  --border-color: #dee2e6; /* Màu border tinh tế */
+  
+  --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  --card-hover-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --border-radius: 15px; /* Bo góc lớn hơn, mềm mại */
+  
+  --font-primary: 'Poppins', sans-serif;
+  --font-secondary: 'Nunito', sans-serif; /* Font phụ cho tiêu đề, v.v. */
+
   --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
   --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #1e7e34 100%);
+  --gradient-danger: linear-gradient(135deg, var(--danger-color) 0%, #b02a37 100%);
+  --gradient-info: linear-gradient(135deg, var(--info-color) 0%, #0f707e 100%);
+
+  --transition-smooth: all 0.3s ease-in-out;
 }
 
 /* Keyframes cho animations */
@@ -27,693 +39,840 @@
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(25px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulse {
+@keyframes pulseIcon {
   0% { transform: scale(1); }
-  50% { transform: scale(1.03); }
+  50% { transform: scale(1.1); }
   100% { transform: scale(1); }
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-primary);
   background-color: var(--light-bg);
-  /* background-image: linear-gradient(to top, #e6e9f0 0%, #eef1f5 100%); */
   color: var(--text-color);
   margin: 0;
-  line-height: 1.65; /* Cải thiện khả năng đọc */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased; /* Cải thiện hiển thị font */
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .dashboard-class-container {
   min-height: 100vh;
-  padding: 30px;
-  animation: fadeIn 0.5s ease-out;
+  padding: 35px;
+  animation: fadeIn 0.6s ease-out;
 }
 
 .dashboard-main {
-  width: 95%;
-  max-width: 1300px;
+  width: 100%;
+  max-width: 1400px; /* Tăng max-width cho màn hình lớn */
   margin: auto;
   text-align: center;
 }
 
 .dashboard-title {
-  font-size: 36px;
+  font-family: var(--font-secondary);
+  font-size: 2.5rem; /* Responsive font size */
   font-weight: 700;
   color: var(--primary-color);
   padding-bottom: 20px;
-  margin-bottom: 30px; /* Giảm nhẹ margin nếu có welcome message */
-  border-bottom: 4px solid;
+  margin-bottom: 40px;
+  border-bottom: 3px solid;
   border-image-slice: 1;
   border-image-source: var(--gradient-primary);
   display: inline-block;
-  animation: fadeInUp 0.6s ease-out 0.1s forwards; /* Delay nhẹ */
+  animation: fadeInUp 0.7s ease-out 0.1s forwards;
   opacity: 0;
 }
 .dashboard-title svg {
-  animation: pulse 2.5s infinite ease-in-out;
-  animation-delay: 1s; /* Delay cho icon pulse */
+  animation: pulseIcon 2.8s infinite ease-in-out;
+  animation-delay: 1.2s;
+  vertical-align: -4px; /* Canh chỉnh icon tốt hơn */
 }
 
-
-.dashboard-class-container .dashboard-flex {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 30px;
-  margin-top: 30px;
-  margin-bottom: 50px;
+/* Grid layout for top cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Responsive grid */
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
 }
 
 .dashboard-card {
   background: var(--white-bg);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
-  flex: 1 1 340px;
-  min-width: 320px;
-  padding: 30px;
+  padding: 30px 35px; /* Tăng padding */
   text-align: left;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-left-color 0.35s ease;
+  transition: var(--transition-smooth);
   border: 1px solid var(--border-color);
-  border-left: 6px solid transparent; /* Dày hơn chút */
-  animation: fadeInUp 0.5s ease-out forwards;
-  opacity: 0;
+  border-left: 8px solid transparent; 
+  position: relative; /* Cho hiệu ứng hover */
+  overflow: hidden; /* Cho hiệu ứng hover */
 }
 
-.dashboard-card:nth-child(1) { animation-delay: 0.2s; }
-.dashboard-card:nth-child(2) { animation-delay: 0.35s; }
-.dashboard-card:nth-child(3) { animation-delay: 0.5s; }
+.animated-card { /* Lớp cho animation của card */
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+}
+.dashboard-card:nth-child(1).animated-card { animation-delay: 0.2s; }
+.dashboard-card:nth-child(2).animated-card { animation-delay: 0.35s; }
+.dashboard-card:nth-child(3).animated-card { animation-delay: 0.5s; }
+
 
 .dashboard-card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-10px); /* Nhấc card lên cao hơn */
   box-shadow: var(--card-hover-shadow);
-  /* Màu border-left khi hover sẽ giữ nguyên theo màu đặc trưng của card nếu được set */
+}
+.dashboard-card::before { /* Hiệu ứng viền trên khi hover */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary); /* Màu mặc định, sẽ được ghi đè */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease-in-out;
+}
+.dashboard-card:hover::before {
+    transform: scaleX(1);
 }
 
 .notifications-card { border-left-color: var(--warning-color); }
-.notifications-card:hover { border-left-color: #e6a800; } /* Đậm hơn warning */
+.notifications-card:hover { border-left-color: #e6a800; }
+.notifications-card:hover::before { background: var(--warning-color); }
+
 
 .leaderboard-link-card { border-left-color: var(--accent-color); }
-.leaderboard-link-card:hover { border-left-color: #218838; } /* Đậm hơn accent */
+.leaderboard-link-card:hover { border-left-color: #218838; }
+.leaderboard-link-card:hover::before { background: var(--gradient-accent); }
+
 
 .class-info-card { border-left-color: var(--info-color); }
-.class-info-card:hover { border-left-color: #138496; } /* Đậm hơn info */
+.class-info-card:hover { border-left-color: #138496; }
+.class-info-card:hover::before { background: var(--gradient-info); }
 
 
 .dashboard-card h2 {
-  font-size: 22px;
-  /* color: var(--primary-color);  Màu sẽ theo icon nếu icon có màu riêng */
+  font-family: var(--font-secondary);
+  font-size: 1.6rem; /* Kích thước tiêu đề card */
   margin-top: 0;
-  margin-bottom: 20px;
-  font-weight: 600;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 25px;
+  font-weight: 700; /* Đậm hơn */
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee; /* Đường kẻ mảnh hơn */
   display: flex;
   align-items: center;
-  color: var(--text-color); /* Màu chữ cho H2 */
+  color: var(--text-color); 
 }
 .dashboard-card h2 svg {
-    margin-right: 12px; /* Khoảng cách icon */
-    font-size: 1.3em; /* Kích thước icon */
-    /* Màu của icon sẽ được set trực tiếp trong JSX */
+    margin-right: 15px; 
+    font-size: 1.4em; 
 }
 
 .dashboard-card h5 {
-  font-size: 16px;
+  font-size: 1rem; /* Kích thước font cho thông tin chi tiết */
   color: var(--text-color-light);
-  margin-bottom: 12px;
-  line-height: 1.7;
+  margin-bottom: 15px;
+  line-height: 1.8;
   display: flex;
   align-items: center;
 }
 .dashboard-card h5 > svg {
-  margin-right: 10px;
-  color: var(--secondary-color); /* Màu icon mặc định cho h5 */
+  margin-right: 12px;
+  color: var(--secondary-color); 
   flex-shrink: 0;
-  font-size: 1.2em; /* Kích thước icon trong h5 */
+  font-size: 1.25em; 
   transition: color 0.3s ease;
 }
-.class-info-card h5:nth-of-type(1) > svg { color: var(--primary-color); }
-.class-info-card h5:nth-of-type(2) > svg { color: var(--accent-color); }
+.class-info-card .gender-counts {
+    display: flex;
+    gap: 20px; /* Khoảng cách giữa Nam và Nữ */
+    margin-top: 10px;
+}
+.class-info-card h5:nth-of-type(1) > svg { color: var(--primary-color); } /* UserTie */
+.class-info-card h5:nth-of-type(2) > svg { color: var(--accent-color); } /* ChalkboardTeacher */
 .class-info-card h5:nth-of-type(3) > svg { color: var(--info-color); } /* Users */
-.class-info-card h5:nth-of-type(4) > svg { color: #007bff; } /* Male - specific blue */
-.class-info-card h5:nth-of-type(5) > svg { color: #e83e8c; } /* Female - specific pink */
+.class-info-card .gender-counts h5:nth-of-type(1) > svg { color: #0d6efd; } /* Male - specific blue */
+.class-info-card .gender-counts h5:nth-of-type(2) > svg { color: #d63384; } /* Female - specific pink */
 
 
-.view-more {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--primary-color);
-  font-size: 15px;
+.view-more-button { /* Đổi tên từ .view-more */
+  display: inline-flex; /* Dùng flex để canh icon */
+  align-items: center;
+  margin-top: 25px;
+  color: var(--white-bg);
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  padding: 12px 25px;
-  border: 2px solid var(--primary-color);
-  border-radius: 25px;
-  transition: all 0.3s ease;
+  padding: 14px 30px;
+  border: none; /* Bỏ border khi dùng gradient */
+  border-radius: 50px; /* Bo tròn hoàn toàn */
+  transition: var(--transition-smooth);
   cursor: pointer;
-  background: transparent;
-}
-.view-more:hover {
   background: var(--gradient-primary);
-  color: white;
-  text-decoration: none;
-  transform: translateY(-3px) scale(1.03); /* Nhấc lên và phóng to nhẹ */
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+.view-more-button:hover {
+  background: var(--gradient-primary); /* Giữ gradient */
+  filter: brightness(1.1); /* Làm sáng hơn chút khi hover */
+  transform: translateY(-4px) scale(1.03); 
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+.view-more-button svg {
+    transition: transform 0.3s ease;
+}
+.view-more-button:hover svg {
+    transform: translateX(3px);
 }
 
-/* Accordion Styling */
-.my-quizzes {
+/* Accordion Styling - Hiện đại hóa */
+.my-quizzes-section { /* Đổi tên class cho rõ ràng */
   background-color: var(--white-bg);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
   width: 100%; 
-  max-width: 850px; /* Tăng nhẹ max-width */
-  margin: 50px auto; /* Tăng margin top/bottom */
-  padding: 30px 35px; 
+  max-width: 900px; 
+  margin: 60px auto; 
+  padding: 35px 40px; 
   animation: fadeInUp 0.6s ease-out 0.3s forwards;
   opacity: 0;
 }
 
-.my-quizzes h2 {
+.my-quizzes-section h2 {
+  font-family: var(--font-secondary);
   text-align: center;
-  font-size: 26px; 
+  font-size: 2rem; 
   color: var(--primary-color);
   margin-top: 0;
-  margin-bottom: 30px; 
-  font-weight: 600;
+  margin-bottom: 35px; 
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.my-quizzes-section h2 svg {
+    margin-right: 12px;
+    font-size: 1.2em;
 }
 
-.accordion-button {
-  background-color: #f8f9fa;
-  color: var(--primary-color);
-  font-weight: 600;
-  font-size: 1.1em;
-  border-radius: var(--border-radius) !important;
-  transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease; /* Thêm transition cho background-image */
-  padding: 18px 25px; /* Tăng padding */
+.custom-accordion .accordion-item { /* Thêm class custom-accordion */
+  border-radius: var(--border-radius);
+  margin-bottom: 20px; 
+  border: 1px solid var(--border-color);
+  overflow: hidden; /* Quan trọng cho bo góc */
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-.accordion-button:not(.collapsed) {
+.custom-accordion .accordion-item:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.custom-accordion .accordion-header .accordion-button { /* Target nút accordion */
+  background-color: #f8f9fa;
+  color: var(--text-color); /* Đổi màu chữ */
+  font-weight: 600;
+  font-size: 1.15rem; /* Tăng nhẹ font */
+  border-radius: 0 !important; /* Bỏ bo góc của nút mặc định */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 20px 30px; 
+  border: none; /* Bỏ border của nút */
+  box-shadow: none !important; /* Bỏ shadow khi focus */
+}
+.custom-accordion .accordion-header .accordion-button:not(.collapsed) {
   background-image: var(--gradient-primary);
   color: white;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
 }
-.accordion-button:focus {
-  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.35);
+.custom-accordion .accordion-header .accordion-button:focus {
+  box-shadow: none; /* Bỏ shadow mặc định khi focus */
+  outline: none;
 }
-.accordion-button::after {
+.custom-accordion .accordion-header .accordion-button::after { /* Tùy chỉnh icon chevron */
     transition: transform 0.3s ease-in-out;
-    font-size: 1.2em; /* Làm chevron to hơn chút */
+    font-size: 1.3em; 
+    filter: grayscale(1) brightness(1.5); /* Làm icon xám và sáng hơn */
 }
-.accordion-button:not(.collapsed)::after {
+.custom-accordion .accordion-header .accordion-button:not(.collapsed)::after {
     transform: rotate(-180deg);
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    filter: invert(1) grayscale(100%) brightness(200%); /* Icon trắng khi mở */
 }
 
-.accordion-item {
-  border-radius: var(--border-radius);
-  margin-bottom: 18px; /* Tăng khoảng cách */
-  border: 1px solid var(--border-color);
-  overflow: hidden;
-  transition: box-shadow 0.3s ease;
+.custom-accordion .accordion-body {
+    padding: 25px 30px;
+    animation: fadeIn 0.5s ease;
+    background-color: #fff; /* Đảm bảo nền trắng cho body */
 }
-.accordion-item:hover {
-    box-shadow: 0 5px 18px rgba(0,0,0,0.09);
-}
-.accordion-body {
-    padding: 20px 25px;
-    animation: fadeIn 0.45s ease;
-}
-.accordion-body ul {
+.custom-accordion .accordion-body ul.quiz-list { /* Thêm class quiz-list */
     padding-left: 0; 
     list-style: none;
+    margin: 0;
 }
 
 
 /* Styling cho các item trong danh sách quiz */
-.cannotclickbtn {
+.quiz-list-item { /* Đổi tên từ .cannotclickbtn */
   background: var(--white-bg);
   color: var(--text-color);
   border: 1px solid var(--border-color);
-  border-left: 8px solid var(--secondary-color);
-  padding: 18px 25px;
-  border-radius: var(--border-radius);
+  /* border-left: 8px solid var(--secondary-color); */
+  padding: 20px 25px;
+  border-radius: calc(var(--border-radius) - 5px); /* Bo góc nhỏ hơn chút */
   margin: 15px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  transition: all 0.25s ease-in-out;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  position: relative; /* Cho icon play */
 }
-.cannotclickbtn:hover {
-  border-left-color: var(--primary-color);
-  transform: translateX(5px) scale(1.015);
-  box-shadow: 0 5px 12px rgba(0,0,0,0.1);
-  background-color: #fcfdff;
-}
-
-.cannotclickbtn-exam {
-  border-left-color: var(--danger-color);
-  background-color: #fff5f5;
-}
-.cannotclickbtn-exam:hover {
-  background-color: #ffeeee;
-  border-left-color: #b32531;
+.quiz-list-item:hover {
+  /* border-left-color: var(--primary-color); */
+  transform: translateX(8px) scale(1.02); /* Tăng hiệu ứng hover */
+  box-shadow: 0 7px 18px rgba(0,0,0,0.08);
+  background-color: #fdfdff; /* Sáng hơn chút */
 }
 
-.cannotclickbtn-flashcard { /* Dành cho "Flashcard" - type 2 */
-    border-left-color: var(--info-color);
-    background-color: #f1faff;
+/* Thêm dải màu bên trái dựa trên loại quiz */
+.quiz-list-item-practice { border-left: 8px solid var(--secondary-color); }
+.quiz-list-item-practice:hover { border-left-color: var(--primary-color); }
+
+.quiz-list-item-exam {
+  border-left: 8px solid var(--danger-color);
+  /* background-color: #fff6f6; Nhẹ nhàng hơn */
 }
-.cannotclickbtn-flashcard:hover {
-    background-color: #e3f4ff;
-    border-left-color: #117a8b;
+.quiz-list-item-exam:hover {
+  /* background-color: #ffebeb; */
+  border-left-color: #c21a28;
 }
 
+.quiz-list-item-flashcard { 
+    border-left: 8px solid var(--info-color);
+    /* background-color: #f0fbff; */
+}
+.quiz-list-item-flashcard:hover {
+    /* background-color: #e2f5ff; */
+    border-left-color: #0e6b78;
+}
+
+.quiz-info {
+    flex-grow: 1;
+    margin-right: 15px;
+}
 .quiz-name {
   font-weight: 600;
-  flex-grow: 1;
-  margin-right: 20px;
   color: var(--text-color);
-  font-size: 1.05em;
+  font-size: 1.1rem;
+  display: flex; /* Để icon YouTube canh hàng */
+  align-items: center;
+  margin-bottom: 5px; /* Khoảng cách với meta */
 }
+.youtube-icon {
+    color: #FF0000; /* Màu đỏ YouTube */
+    margin-right: 8px;
+    font-size: 1.3em; /* Kích thước icon YouTube */
+    transition: transform 0.2s ease;
+}
+.quiz-list-item:hover .youtube-icon {
+    transform: scale(1.1);
+}
+
+
 .quiz-meta {
   display: flex;
   align-items: center;
-  font-size: 0.9em;
+  font-size: 0.9rem;
   color: var(--text-color-light);
   white-space: nowrap;
+  gap: 15px; /* Khoảng cách giữa các meta item */
 }
-.quiz-type {
-  padding: 6px 14px; /* Tăng padding */
-  border-radius: 18px;
-  background-color: #e9ecef;
-  margin-right: 12px;
+.quiz-type-badge { /* Đổi tên từ .quiz-type */
+  padding: 7px 15px; 
+  border-radius: 20px; /* Bo tròn hơn */
   font-weight: 500;
-  color: var(--secondary-color);
   display: inline-flex;
   align-items: center;
+  font-size: 0.85rem; /* Nhỏ hơn chút */
 }
-.quiz-type svg {
-    margin-right: 7px; /* Khoảng cách icon trong quiz type */
-    font-size: 1.1em; /* Kích thước icon */
-}
+.quiz-type-badge.type-0 { background-color: #e9ecef; color: var(--secondary-color); } /* Ôn luyện */
+.quiz-type-badge.type-1 { background-color: var(--danger-color); color: white; } /* Thi thật */
+.quiz-type-badge.type-2 { background-color: var(--info-color); color: white; } /* Flashcard */
 
-.cannotclickbtn-exam .quiz-type {
-  background-color: var(--danger-color);
-  color: white;
-}
-.cannotclickbtn-flashcard .quiz-type { /* Style cho type của flashcard */
-    background-color: var(--info-color);
-    color: white;
+.quiz-type-badge svg {
+    margin-right: 8px; 
+    font-size: 1.15em; 
 }
 
 .quiz-duration {
-  font-style: italic;
-  background-color: rgba(0,0,0,0.03);
-  padding: 4px 10px; /* Tăng padding */
-  border-radius: 12px; /* Bo tròn hơn */
+  font-style: normal; /* Bỏ italic */
+  background-color: rgba(0,0,0,0.035);
+  padding: 5px 12px; 
+  border-radius: 15px; 
   display: inline-flex;
   align-items: center;
+  color: var(--text-color-light);
 }
 .quiz-duration svg {
-    font-size: 0.9em; /* Điều chỉnh icon duration */
+    font-size: 1em; 
+    margin-right: 5px;
 }
-
-
-/* Modal Styling */
-.modal-content {
-  border-radius: var(--border-radius);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  border: none;
-  animation: fadeInUp 0.3s ease-out;
+.quiz-play-icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
-
-.modal-header {
-  background-image: var(--gradient-primary);
-  color: white;
-  border-bottom: none;
-  padding: 20px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-}
-.modal-header .btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%);
-  opacity: 0.9;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.modal-header .btn-close:hover {
+.quiz-list-item:hover .quiz-play-icon {
     opacity: 1;
     transform: scale(1.1);
 }
 
-.modal-title {
-  font-size: 22px; /* Tăng font */
+
+/* Modal Styling - Hiện đại hóa */
+.custom-modal-fullscreen .modal-content { /* Áp dụng cho modal fullscreen */
+  border-radius: var(--border-radius);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+  border: none;
+  animation: fadeInUp 0.35s ease-out;
+}
+
+.custom-modal-header { /* Áp dụng cho header của các modal */
+  background-image: var(--gradient-primary);
+  color: white;
+  border-bottom: none;
+  padding: 22px 35px; /* Tăng padding */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+.custom-modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  font-size: 0.8rem; /* Làm nút close nhỏ lại */
+}
+.custom-modal-header .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.custom-modal-title { /* Áp dụng cho title của các modal */
+  font-family: var(--font-secondary);
+  font-size: 1.5rem; 
   font-weight: 600;
   margin-right: auto;
 }
+.custom-modal-header .modal-actions { /* Container cho nút và checkbox */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-.modal-header .btn {
-    background-color: var(--accent-color); /* Đổi thành gradient accent */
+.modal-action-button { /* Nút "Làm bài", "Bắt đầu làm bài" */
     background-image: var(--gradient-accent);
-    border: none; /* Bỏ border khi dùng gradient */
+    border: none; 
     color: white;
-    font-weight: 500;
-    padding: 10px 22px; /* Tăng padding */
-    border-radius: 22px; /* Bo tròn hơn */
-    margin-left: 15px;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-weight: 600; /* Đậm hơn */
+    padding: 12px 25px; 
+    border-radius: 25px; 
+    transition: var(--transition-smooth);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: inline-flex;
+    align-items: center;
 }
-.modal-header .btn:hover {
-    /* background-color: #218838; */
-    /* border-color: #1e7e34; */
-    transform: scale(1.05) translateY(-2px); /* Hiệu ứng khi hover */
-    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4); /* Shadow màu accent */
+.modal-action-button:hover {
+    filter: brightness(1.1);
+    transform: scale(1.05) translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.35); 
 }
 
-/* Checkbox in Modal Header */
-.checkbox-container {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+/* Modern Checkbox in Modal Header */
+.modern-checkbox label {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
   color: white;
-  padding: 8px 15px; /* Tăng padding */
-  background-color: rgba(255, 255, 255, 0.18); /* Tăng độ rõ */
-  border: 1px solid rgba(255, 255, 255, 0.3); /* Border rõ hơn */
+  padding: 8px 15px; 
+  background-color: rgba(255, 255, 255, 0.2); 
+  border: 1px solid rgba(255, 255, 255, 0.35); 
   border-radius: 20px;
   display: inline-flex;
   align-items: center;
-  margin-left: 12px;
   transition: background-color 0.3s ease;
   user-select: none;
-}
-.checkbox-container:hover {
-    background-color: rgba(255, 255, 255, 0.3);
-}
-.checkbox-container input[type="checkbox"] {
-  margin-right: 8px;
   cursor: pointer;
-  accent-color: var(--accent-color);
-  width: 16px; /* Tăng kích thước */
-  height: 16px;
+}
+.modern-checkbox label:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+.modern-checkbox input[type="checkbox"] {
+  appearance: none; /* Bỏ style mặc định */
+  -webkit-appearance: none;
+  width: 18px; 
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 5px;
+  margin-right: 10px;
+  cursor: pointer;
   vertical-align: middle;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.checkbox-container label {
-  margin-bottom: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
+.modern-checkbox input[type="checkbox"]:checked {
+  background-color: var(--accent-color); 
+  border-color: var(--accent-color);
+}
+.modern-checkbox input[type="checkbox"]:checked::before { /* Dấu tick */
+  content: '✔';
+  font-size: 12px;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.modern-checkbox span {
+    line-height: 1; /* Canh chữ cho span */
 }
 
 
 /* Modal Exam Specific Styling */
-.modalExam .modal-header {
-   background-image: linear-gradient(135deg, var(--danger-color) 0%, #a71d2a 100%);
+.modalExam .custom-modal-header { /* Áp dụng class mới */
+   background-image: var(--gradient-danger); /* Gradient đỏ */
 }
-.modalExam .modal-header .btn {
-    background-image: none; /* Bỏ gradient cho nút này */
+.modalExam .modal-action-button { /* Nút trong modal Exam */
+    background-image: none; 
     background-color: var(--white-bg);
-    border-color: var(--white-bg);
     color: var(--danger-color);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
-.modalExam .modal-header .btn:hover {
+.modalExam .modal-action-button:hover {
     background-color: #f0f0f0;
-    transform: scale(1.05) translateY(-2px);
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
-.modalExam #contained-modal-title-vcenter-duration {
-    color: var(--text-color);
-    font-size: 18px;
+.modal-subheader-exam { /* Subheader cho thời gian thi */
+    background-color: #fff3f3; /* Nền hồng nhạt */
+    padding: 12px 35px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+.modal-subheader-exam #contained-modal-title-vcenter-duration {
+    color: var(--danger-color);
+    font-size: 1.1rem; /* Tăng nhẹ font */
     font-weight: 600;
-    background-color: rgba(255,255,255,0.15);
-    padding: 8px 18px; /* Tăng padding */
-    border-radius: 18px; /* Bo tròn hơn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
-.modal-body {
-   padding: 25px 30px; /* Tăng padding */
+.custom-modal-body { /* Áp dụng cho body của các modal */
+   padding: 30px 35px; 
 }
+
+/* YouTube Video Container */
+.youtube-video-container {
+    background-color: #f9f9f9; /* Nền xám nhẹ cho video section */
+    padding: 25px;
+    border-radius: calc(var(--border-radius) - 5px);
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+    /* hoặc */
+    max-width: 800px;
+    margin: auto;
+}
+.youtube-video-container h4 {
+    font-family: var(--font-secondary);
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+.video-responsive {
+    overflow: hidden;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    position: relative;
+    height: 0;
+    border-radius: 10px; /* Bo góc cho video iframe */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.video-responsive iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: none; /* Bỏ border iframe */
+}
+.video-note {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    background-color: #eef6ff; /* Nền xanh nhạt */
+    padding: 10px 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--info-color);
+    display: flex;
+    align-items: center;
+}
+.video-note svg {
+    margin-right: 8px;
+    color: var(--info-color);
+    font-size: 1.1em;
+}
+
 
 /* Leaderboard Tabs in Modal */
 .lb-category {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 30px;
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 15px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--border-color); /* Đường kẻ mảnh hơn */
+  padding-bottom: 18px;
 }
 .lb-category p {
-  padding: 12px 22px;
+  padding: 14px 25px;
   cursor: pointer;
-  margin: 0 8px 8px 8px;
-  border-bottom: 4px solid transparent;
+  margin: 0 10px 10px 10px;
+  border-bottom: 3px solid transparent; /* Dày hơn chút */
   transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
-  font-weight: 500;
+  font-weight: 600; /* Đậm hơn */
   color: var(--text-color-light);
-  font-size: 16px;
+  font-size: 1rem; /* Tăng nhẹ font */
   text-align: center;
-  border-radius: 8px 8px 0 0;
+  border-radius: 10px 10px 0 0; /* Bo góc trên */
 }
 .lb-category p.selected {
   color: var(--primary-color);
   border-bottom-color: var(--primary-color);
   font-weight: 700;
-  background-color: #eef6ff;
+  /* background-color: #eef6ff; Bỏ background khi selected, chỉ dùng border */
 }
 .lb-category p:hover:not(.selected) {
   color: var(--primary-color);
-  border-bottom-color: #a8d8ff;
-  transform: translateY(-3px); /* Nhấc lên cao hơn */
-  background-color: #f8f9fa;
+  /* border-bottom-color: #a8d8ff; */
+  transform: translateY(-3px); 
+  background-color: #f0f8ff; /* Nền nhẹ khi hover */
 }
 
 
 /* ListGroup for Notifications */
-.notifications-card .list-group {
-    max-height: 280px;
+.custom-list-group { /* Thêm class custom-list-group */
+    max-height: 300px; /* Tăng chiều cao tối đa */
     overflow-y: auto;
-    padding-right: 5px; /* Thêm padding để scrollbar không che nội dung */
+    padding-right: 8px; 
 }
-.list-group-item {
-    border-radius: calc(var(--border-radius) - 6px) !important;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+.custom-list-group .list-group-item { /* Target item trong custom list group */
+    border-radius: calc(var(--border-radius) - 8px) !important;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
     transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     border: 1px solid var(--border-color);
-    padding: 15px 18px; /* Tăng padding */
+    padding: 18px 20px; 
 }
-.list-group-item:last-child {
+.custom-list-group .list-group-item:last-child {
     margin-bottom: 0;
 }
-.list-group-item.list-group-item-action:hover {
-    transform: translateX(4px) scale(1.01);
-    background-color: #f8f9fa; /* Giữ màu này hoặc làm sáng hơn */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+.custom-list-group .list-group-item.list-group-item-action:hover {
+    transform: translateX(5px) scale(1.015);
+    background-color: #f8f9fc; 
+    box-shadow: 0 5px 12px rgba(0,0,0,0.07);
 }
-.list-group-item-success {
-    border-left: 6px solid var(--accent-color);
+.custom-list-group .list-group-item strong {
+    font-weight: 600;
+    color: var(--text-color);
 }
-.list-group-item-success:hover {
-    background-color: #e6ffed;
+.custom-list-group .list-group-item small {
+    font-size: 0.85rem;
+    color: var(--text-color-light);
 }
 
 /* Error message styling */
 .error-message {
     color: var(--danger-color);
-    background-color: #f8d7da;
-    border: 1px solid #f5c6cb;
-    padding: 18px 20px; /* Tăng padding */
+    background-color: #fdeeee; /* Nền hồng nhạt hơn */
+    border: 1px solid #f7cccc;
+    padding: 20px 25px; 
     border-radius: var(--border-radius);
     text-align: center;
-    margin: 25px auto; /* Tăng margin */
-    max-width: 600px;
-    font-size: 1.05em; /* Tăng nhẹ font */
-    box-shadow: 0 3px 10px rgba(220, 53, 69, 0.15);
+    margin: 30px auto; 
+    max-width: 650px;
+    font-size: 1.1em; 
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.1);
+    font-weight: 500;
 }
 
 /* Empty State Message */
 .empty-state-message {
     text-align: center;
-    padding: 35px 25px; /* Tăng padding */
-    background-color: #f8f9fa80; /* Nền nhẹ hơn, có chút trong suốt */
+    padding: 40px 30px; 
+    background-color: #f9fafb; 
     border-radius: var(--border-radius);
-    margin-top: 20px;
+    margin-top: 25px;
     color: var(--text-color-light);
-    border: 1px dashed var(--border-color);
+    border: 2px dashed #e7eaed; /* Border đứt nét rõ hơn */
     transition: background-color 0.3s ease;
 }
 .empty-state-message:hover {
-    background-color: #f0f2f5; /* Đổi màu nền khi hover */
+    background-color: #f1f3f5; 
 }
 .empty-state-message svg {
-    font-size: 3em; /* Tăng kích thước icon */
-    margin-bottom: 12px;
+    font-size: 3.5em; 
+    margin-bottom: 15px;
     color: var(--secondary-color);
-    opacity: 0.7; /* Giảm độ đục của icon */
+    opacity: 0.6; 
 }
 .empty-state-message p {
-    font-size: 1.1em;
+    font-size: 1.15em;
     margin: 0;
-    font-weight: 500; /* Chữ đậm hơn chút */
+    font-weight: 500; 
 }
-
-
-/* Responsive adjustments */
-@media (max-width: 992px) { 
-    .modal-header {
-        flex-wrap: wrap;
-    }
-    .modal-title {
-        width: 100%; 
-        margin-bottom: 12px; 
-    }
-    .modal-header .checkbox-container,
-    .modal-header .btn {
-        margin-top: 8px; 
-    }
-}
-
-@media (max-width: 768px) {
-  .dashboard-flex {
-    flex-direction: column;
-    gap: 25px; /* Giảm gap khi xếp dọc */
-  }
-  .dashboard-card {
-    width: 100%;
-    flex-basis: auto;
-    min-width: unset;
-    padding: 25px; /* Điều chỉnh padding cho mobile */
-  }
-  .my-quizzes {
-    width: 100%;
-    padding: 25px 20px; /* Giảm padding trên mobile */
-    margin: 30px auto;
-  }
-
-  .modal-header {
-    padding: 18px 20px; /* Điều chỉnh padding header modal */
-  }
-  .modal-header .checkbox-container,
-  .modal-header .btn {
-    font-size: 13px;
-    padding: 7px 14px; /* Điều chỉnh padding control */
-  }
-   .lb-category p {
-    font-size: 15px; /* Giảm font tab */
-    padding: 10px 15px;
-  }
-  .dashboard-title {
-   font-size: 30px;
- }
-}
-
-@media (max-width: 600px) {
- .dashboard-title {
-   font-size: 28px; /* Giảm nhẹ hơn */
- }
- .dashboard-card h2 {
-   font-size: 20px;
- }
- .my-quizzes h2 {
-   font-size: 22px;
- }
- .cannotclickbtn {
-   padding: 15px 18px; /* Điều chỉnh padding quiz item */
-   font-size: 14px;
-   flex-direction: column; /* Xếp chồng trên mobile nhỏ */
-   align-items: flex-start; /* Canh trái */
- }
- .quiz-name {
-    font-size: 1em;
-    margin-bottom: 8px; /* Khoảng cách khi xếp chồng */
- }
- .quiz-meta {
-    font-size: 0.85em; /* Nhỏ hơn chút */
-    width: 100%; /* Chiếm hết chiều rộng */
-    justify-content: space-between; /* Phân bố meta */
- }
- .quiz-type {
-    padding: 4px 10px;
- }
-
- .modal-header .btn {
-    width: 100%;
+.full-width-empty { /* Cho empty state chiếm toàn bộ chiều rộng nếu cần */
+    max-width: 100%;
     margin-left: 0;
-    margin-top: 12px;
- }
- .modal-header .checkbox-container{
-    width: calc(50% - 6px); /* 2 checkbox trên 1 hàng */
-    margin-left: 0;
-    justify-content: center;
-    font-size: 12px;
-    padding: 6px 10px;
- }
- .modal-header .checkbox-container:nth-of-type(odd){ /* Checkbox đầu tiên trong cặp */
-    margin-right: 10px; /* Khoảng cách giữa 2 checkbox */
- }
-  .modal-title {
-    font-size: 20px; /* Giảm font tiêu đề modal */
-  }
+    margin-right: 0;
 }
+
 
 /* CSS cho modal đánh giá của giáo viên (evaQuiz) */
-.evaQuiz .modal-header {
-    background-image: var(--gradient-accent); /* Gradient xanh lá */
+.evaQuiz.custom-modal-fullscreen .custom-modal-header { /* Áp dụng class mới */
+    background-image: var(--gradient-accent); 
 }
-.evaQuiz .modal-header .modal-title {
+.evaQuiz.custom-modal-fullscreen .custom-modal-header .custom-modal-title {
     color: white;
 }
-.evaQuiz .modal-body div[dangerouslySetInnerHTML], /* Sửa lại selector nếu cần */
-.evaQuiz .modal-body .empty-state-message { /* Style cho empty state trong evaQuiz */
-    font-size: 16px;
-    line-height: 1.75; /* Tăng line-height */
+.evaluation-content-wrapper { /* Class bọc nội dung đánh giá */
+    white-space: pre-line; 
+    margin: auto; 
+    width: 90%; /* Tăng chiều rộng */
+    max-width: 900px; /* Giới hạn max width */
+    padding: 20px 0; /* Padding trên dưới */
+}
+.evaluation-content-wrapper div[dangerouslySetInnerHTML],
+.evaluation-content-wrapper .empty-state-message {
+    font-size: 1.05rem; /* Tăng nhẹ font */
+    line-height: 1.8; 
     color: var(--text-color);
 }
-.evaQuiz .modal-body h1, 
-.evaQuiz .modal-body h2, 
-.evaQuiz .modal-body h3 {
+.evaluation-content-wrapper h1, 
+.evaluation-content-wrapper h2, 
+.evaluation-content-wrapper h3 {
+    font-family: var(--font-secondary);
     color: var(--primary-color);
-    margin-top: 25px; /* Tăng margin */
-    margin-bottom: 12px;
-    font-weight: 600;
+    margin-top: 30px; 
+    margin-bottom: 15px;
+    font-weight: 700; /* Đậm hơn */
 }
-.evaQuiz .modal-body p {
-    margin-bottom: 18px; /* Tăng margin */
+.evaluation-content-wrapper p {
+    margin-bottom: 20px; 
 }
-.evaQuiz .modal-body ul, 
-.evaQuiz .modal-body ol {
-    padding-left: 35px; /* Tăng padding */
-    margin-bottom: 18px;
+.evaluation-content-wrapper ul, 
+.evaluation-content-wrapper ol {
+    padding-left: 40px; 
+    margin-bottom: 20px;
 }
-.evaQuiz .modal-body blockquote {
-    border-left: 5px solid var(--secondary-color); /* Border dày hơn */
-    padding: 12px 20px; /* Tăng padding */
-    margin: 20px 0; /* Tăng margin */
+.evaluation-content-wrapper ul li,
+.evaluation-content-wrapper ol li {
+    margin-bottom: 8px; /* Khoảng cách giữa các list item */
+}
+.evaluation-content-wrapper blockquote {
+    border-left: 5px solid var(--info-color); /* Đổi màu border */
+    padding: 15px 25px; 
+    margin: 25px 0; 
     font-style: italic;
     color: var(--text-color-light);
-    background-color: #f8f9fa;
+    background-color: #f3f9fc; /* Nền xanh nhạt hơn */
     border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
-.evaQuiz .modal-body img {
+.evaluation-content-wrapper img {
     max-width: 100%;
     height: auto;
     border-radius: var(--border-radius);
-    margin: 15px 0; /* Tăng margin */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Thêm shadow cho ảnh */
+    margin: 20px 0; 
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12); 
 }
-.evaQuiz .modal-body pre {
-    background-color: #e9ecef;
-    padding: 18px; /* Tăng padding */
-    border-radius: var(--border-radius);
+.evaluation-content-wrapper pre {
+    background-color: #2d333b; /* Nền tối cho code block */
+    color: #c9d1d9; /* Màu chữ sáng cho code */
+    padding: 20px; 
+    border-radius: 10px; /* Bo góc nhỏ hơn cho code */
     overflow-x: auto;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.95em; /* Điều chỉnh font pre */
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-size: 0.9rem; 
+    line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .dashboard-main { max-width: 1140px; }
+}
+
+@media (max-width: 992px) { 
+    .dashboard-main { max-width: 960px; }
+    .dashboard-title { font-size: 2.2rem; }
+    .dashboard-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .my-quizzes-section { padding: 30px; margin: 50px auto; }
+    .custom-modal-header { padding: 20px 25px; }
+    .custom-modal-title { font-size: 1.3rem; }
+    .modal-action-button, .modern-checkbox label { padding: 10px 20px; font-size: 0.85rem; }
+    .youtube-video-container { padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-class-container { padding: 25px; }
+  .dashboard-main { max-width: 720px; }
+  .dashboard-title { font-size: 2rem; margin-bottom: 30px; }
+  .dashboard-grid { grid-template-columns: 1fr; /* Xếp 1 cột */ gap: 20px; }
+  .dashboard-card { padding: 25px; }
+  .my-quizzes-section { padding: 25px 20px; margin: 40px auto; }
+  .my-quizzes-section h2 { font-size: 1.8rem; }
+  .custom-accordion .accordion-header .accordion-button { font-size: 1.05rem; padding: 18px 20px; }
+  .quiz-list-item { padding: 18px 20px; }
+  .quiz-name { font-size: 1rem; }
+  .custom-modal-header .modal-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .modal-action-button, .modern-checkbox label { width: 100%; text-align: center; justify-content: center; }
+  .lb-category p { font-size: 0.9rem; padding: 12px 18px; margin: 0 5px 8px 5px; }
+  .youtube-video-container h4 { font-size: 1.15rem; }
+  .evaluation-content-wrapper { width: 95%; }
+}
+
+@media (max-width: 576px) {
+ .dashboard-class-container { padding: 15px; }
+ .dashboard-main { max-width: 100%; }
+ .dashboard-title { font-size: 1.7rem; }
+ .dashboard-card h2 { font-size: 1.3rem; }
+ .dashboard-card h5 { font-size: 0.9rem; }
+ .view-more-button { padding: 12px 25px; font-size: 0.9rem; }
+ .my-quizzes-section h2 { font-size: 1.6rem; }
+ .custom-accordion .accordion-header .accordion-button { font-size: 1rem; padding: 15px; }
+ .custom-accordion .accordion-body { padding: 20px 15px; }
+ .quiz-list-item { flex-direction: column; align-items: flex-start; padding: 15px; }
+ .quiz-info { margin-bottom: 10px; width: 100%; }
+ .quiz-name { margin-bottom: 8px; }
+ .quiz-meta { width: 100%; justify-content: space-between; font-size: 0.8rem; }
+ .quiz-type-badge { padding: 6px 12px; font-size: 0.75rem; }
+ .quiz-duration { padding: 4px 10px; }
+ .quiz-play-icon { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; }
+
+ .custom-modal-header { padding: 15px 20px; }
+ .custom-modal-title { font-size: 1.2rem; }
+ .modal-action-button, .modern-checkbox label { padding: 10px 15px; font-size: 0.8rem; }
+ .modern-checkbox input[type="checkbox"] { width: 16px; height: 16px; }
+ .modern-checkbox input[type="checkbox"]:checked::before { font-size: 10px; }
+
+ .youtube-video-container { padding: 15px; }
+ .youtube-video-container h4 { font-size: 1.1rem; }
+ .video-note { font-size: 0.85rem; padding: 8px 12px; }
+ .lb-category p { font-size: 0.85rem; padding: 10px 12px; }
+ .evaluation-content-wrapper { font-size: 0.95rem; }
+ .evaluation-content-wrapper h1, 
+ .evaluation-content-wrapper h2, 
+ .evaluation-content-wrapper h3 { font-size: 1.2em; }
 }
