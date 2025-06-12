@@ -175,12 +175,12 @@ const handleImageUpload = async (e) => {
       return;
     }
     }else{
-          if (
-      !newQuestion.trim() ||
-      (typeQuest==0?options.some(opt => opt.trim() === ''):false) ||
-      !correctOption.trim() ||
-      !explanation.trim() // Kiểm tra lời giải thích
-    ) 
+        if (
+  !newQuestion.trim() ||
+  (typeQuest == 0 ? options.every(opt => opt.trim() === '') : false) ||
+  !correctOption.trim()
+  //  || !explanation.trim()
+)
     
     {
       setError('All fields are required.');

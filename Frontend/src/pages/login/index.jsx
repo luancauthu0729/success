@@ -77,6 +77,9 @@ const Login = ({ logged }) => {
         <Link to="/signup" className="accountnot">
           Don't have an account? Create one
         </Link>
+        <div className="forgot-password-link-container" style={{ textAlign: 'center', marginTop: '10px' }}>
+    <Link  to="/forgot-password">Forgot password?</Link>
+</div>
         <Link to="/teacherlogin" className="accountnot">
           Teacher Login
         </Link>

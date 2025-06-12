@@ -57,12 +57,13 @@ const App = () => {
   // Kiểm tra nếu route hiện tại là `/studentanswer`
   const hideNav = location.pathname.includes('/studentanswer')||location.pathname.includes('/studentquestion')||location.pathname.includes('/studentexam')||location.pathname.includes('/studentscore')||location.pathname.includes('/studentflashcard')
    useTrackOnlineTime(localStorage.getItem('id'));
+     const truehome = location.pathname=='/'
   return (
     <MathJaxContext>
       {!hideNav && (
-        <nav>
+        <nav className={`${truehome?'truehome':''}`}>
           <div className="nav-box">
-            <img src="/logoname.png" alt="Quizly Logo" />
+            <img src="/logo.png" alt="Quizly Logo" className='nav-logo' />
             <div className="nav-items">
               <Link className="nav-link" to={'/'}>
                 Giới Thiệu
@@ -70,11 +71,7 @@ const App = () => {
               <Link className="nav-link" to={'/leaderboard'}>
                 Bảng Vàng
               </Link>
-              {checkToken() && (
-                <Link className="nav-link" to={'/listcourse'}>
-                  Ghi danh
-                </Link>
-              )}
+           
               {checkToken() ? (
                 localStorage.getItem('role') === 'teacher' ? (
                   <Link className="nav-link" to={'/teacherdashboard'}>
@@ -86,6 +83,11 @@ const App = () => {
                   </Link>
                 )
               ) : null}
+                 {checkToken() && (
+                <Link className="nav-link nav-link-course" to={'/listcourse'}>
+                  Ghi danh
+                </Link>
+              )}
               {checkToken() ? (
                 <Link className="nav-link-btn" onClick={onclick} to={'/'}>
                   Đăng xuất
@@ -149,6 +151,9 @@ const App = () => {
             )}
        
       </NavDropdown>
+              <div className='nav-avatar'>
+                <img src='./image 1.png'></img>
+              </div>
         </div>
           
           

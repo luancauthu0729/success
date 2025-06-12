@@ -297,6 +297,7 @@ const StudentQuestion = () => {
               const isDimmed =
                 selectedOptions[currentQuestion] && !isSelected; // Điều kiện để mờ các option chưa được chọn
               return (
+                option?
                 <button
                 onMouseEnter={()=>{
                   soundHover.play()
@@ -312,7 +313,7 @@ const StudentQuestion = () => {
                     __html:option,
                   }}
                 />
-                </button>
+                </button>:''
               );
             })}
           </div>):(<div className="options-section options-section-inputvalue">
