@@ -151,6 +151,7 @@ nav img {
   font-size: 16px;
   font-weight: 500;
 }
+
 @media (max-width: 600px) {
   .nav-avatar{
  display: block;
@@ -161,7 +162,7 @@ nav img {
 
   .nav-mobile{
     display: block;
-        background-color: #007bff;
+      
         padding: 10px 10px;
         border-radius: 10px;
         font-weight: 650;
@@ -172,11 +173,45 @@ nav img {
     text-decoration: none;
   }
   .nav-box {
-    padding: 0 30px;
+    padding-left: 10px;
+      padding-right: 20px;
     height:100%;
     width: 100%;
   }
   .nav-items{
     display: none;
   }
+}
+
+@media (max-height: 360px) {
+  
+}
+.dropdown-menu{
+   background: #FFFFFF; box-shadow: 14px 17px 40px 4px rgba(112, 144, 176, 0.08);
+}
+.dropdown-menu .dropdown-item{
+   border-bottom: 1px solid #E9E9E9; 
+   padding: 10px;
+
+}
+.dropdown-header{
+  color: black !important;
+}
+.dropdown-menu .dropdown-item:hover{
+
+    background: #EAEEFD; 
+}
+.dropdown-toggle::after{
+  display: none !important;
+}
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -10px; /* đưa mũi nhọn lên phía trên */
+  left: 30%;
+  transform: translateX(-50%);
+  border-width: 0 10px 10px 10px;
+  border-style: solid;
+  border-color: transparent transparent white transparent; /* màu trắng để khớp với dropdown */
+  z-index: 1;
 }

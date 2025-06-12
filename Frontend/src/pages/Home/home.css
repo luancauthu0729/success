@@ -1324,3 +1324,33 @@ color: #000000;
         font-size: 16px;
     }
 }
+
+@media (max-width: 360px) {
+       .home-body .label{
+          font-size: 15px;
+       }
+       .course .box{
+        width: 300px;
+        left: 50px;
+       }
+       .course .label{
+        font-size:30px
+       }
+       .course .button{
+        padding: 78.43px 78.44px 32.47px;
+        margin-top: 30px;
+    }
+       
+       .course .pointing{
+            height: 48px;
+           left: 334px;
+            top: 90px;
+            width: 53px;
+       }
+       .course .vector{
+        top:50px
+       }
+       .course .vector-2{
+        top:70px
+       }
+}

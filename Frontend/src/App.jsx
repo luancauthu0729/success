@@ -98,7 +98,15 @@ const App = () => {
                 </Link>
               )}
             </div>
-            <NavDropdown title="Menu" id="nav-dropdown"className='nav-mobile'>
+            <NavDropdown   title={
+    <span>
+      <img src="nav-menu.png" alt="icon" style={{ width: '70px' }} />
+     
+    </span>
+  }  id="nav-dropdown"className='nav-mobile'>
+    <NavDropdown.Header>
+      Menu
+    </NavDropdown.Header>
         <NavDropdown.Item eventKey="4.1">  <Link className="nav-link" to={'/'}>
               Giới Thiệu
             </Link></NavDropdown.Item>
@@ -165,8 +173,8 @@ const App = () => {
         <Route path="/login" element={<Login logged={loginhandle} />} />
         <Route path="/teacher-signup" element={<TeacherSignup />} />
         <Route path="/teacherlogin" element={<TeacherLogin logged={loginhandle} />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+           <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
         <Route path="/" element={<PrivateRoute />}>
           <Route path="/category" element={<Category />} />
           <Route path="/quiz/:id" element={<Quiz />} />
