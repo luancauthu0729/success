@@ -1,7 +1,8 @@
 const sgMail = require('@sendgrid/mail');
 require('dotenv').config(); // Ensure .env variables are loaded
 
-console.log(process.env.SENDGRID_API_KEY)
+console.log(process.env.SENDGRID_API_KEY);
+console.log(process.env.EMAIL_FROM)
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 const sendPasswordResetEmail = async (to, token) => {

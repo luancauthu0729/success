@@ -103,17 +103,17 @@ module.exports.resetPassword = async (req, res) => {
             return res.status(400).json({ message: 'Token reset mật khẩu không hợp lệ hoặc đã hết hạn.' });
         }
 
-        const salt = await bcrypt.genSalt(10);
-const  password = await bcrypt.hash(password, salt);
+        // const salt = await bcrypt.genSalt(10);
+const  Password = await bcrypt.hash(password, 2);
              if(userType==='Student'){
           await studentSignUp.findByIdAndUpdate(user._id.toString(),{
-            password,
+            password:Password,
 resetPasswordToken:undefined,
 resetPasswordExpires:undefined
           })
         }else{
                   await teacherSignUp.findByIdAndUpdate(user._id.toString(),{
-                     password,
+                      password:Password,
 resetPasswordToken:undefined,
 resetPasswordExpires:undefined
           })
