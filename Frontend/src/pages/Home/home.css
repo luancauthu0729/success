@@ -1254,6 +1254,9 @@ color: #000000;
 
 
 @media (max-width: 600px) {
+    .home-body{
+        background: linear-gradient(15.26deg, #FFFFFF 41.36%, #CFF7FF 86.62%) !important; 
+    }
     .course .button{
         left: 20px;
     }
