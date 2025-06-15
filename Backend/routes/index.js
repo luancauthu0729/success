@@ -15,6 +15,8 @@ const schoolRoute =require('./schoolroute')
 const groupQuestion = require('./groupquestionroute')
 const bundleroute = require('./bundleroute')
 const devRoute = require('./devroute')
+const zaloRoute = require("./zaloRoute");
+
 router.use('/questions', questionroute);
 router.use('/leaderboard', leaderboardroute);
 router.use('/user', usersignroute);
@@ -29,4 +31,5 @@ router.use('/list', listRoute);
 router.use('/score', scoreRoute);
 router.use('/school',schoolRoute)
 router.use('/prod',devRoute)
+router.use("/zalo", zaloRoute);
 module.exports = router;
