@@ -2,7 +2,7 @@ const axios = require('axios');
 const ZaloToken = require('../Db/models/ZaloTokenSchema');
 require('dotenv').config();
 
-const ZALO_API_ENDPOINT = 'https://openapi.zalo.me/v2.0';
+const ZALO_API_ENDPOINT = 'https://oauth.zaloapp.com/v4';
 const ZALO_APP_ID = process.env.ZALO_APP_ID;
 const ZALO_SECRET_KEY = process.env.ZALO_APP_SECRET_KEY;
 
