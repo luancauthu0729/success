@@ -45,7 +45,7 @@ exports.sendTextMessage = async (userId, textMessage) => {
     try {
         const accessToken = await getValidAccessToken();
         const payload = { recipient: { user_id: userId }, message: { text: textMessage } };
-         const data = await axios.post(`https://oauth.zaloapp.com/v3.0/oa/message`, payload, {
+         const data = await axios.post(`https://openapi.zalo.me/v2.0/oa/message`, payload, {
             headers: { 'access_token': accessToken, 'Content-Type': 'application/json' },
         });
         console.log(data);
