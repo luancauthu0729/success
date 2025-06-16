@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from '../../utils/axios'; // Assuming this path is correct
 import { Link, useNavigate } from 'react-router-dom';
 import './studentdashboard.css';
+import JoinClassWithCode from "../../components/JoinClassWithCode/JoinClassWithCode";
 
 const StudentDashboard = () => {
   const [classes, setClasses] = useState([]);
@@ -144,6 +145,14 @@ const StudentDashboard = () => {
     });
   };
 
+  // Function to handle successful class join and refresh the class list
+  const handleClassJoined = (newClass) => {
+    console.log("Đã tham gia thành công lớp:", newClass);
+    alert(`Chúc mừng! Bạn đã tham gia lớp "${newClass.name}".`);
+    fetchClass(); // Refresh the class list without reloading the page
+  };
+
+
   useEffect(() => {
     fetchStudent();
     fetchClass();
@@ -169,7 +178,7 @@ const StudentDashboard = () => {
     <div className="student-dashboard-container">
       <div className="student-dashboard-main">
         <h1 className="student-dashboard-title">📌 Student Dashboard</h1>
-         
+        
         <div className="student-dashboard-header">
           <h2>Chào Mừng, {name}</h2>
           <p>Kiểm tra tiến độ, làm bài và bứt phá bảng xếp hạng!</p>
@@ -282,8 +291,13 @@ const StudentDashboard = () => {
           </section>
         </div>
 
-        <div className="student-my-classes"> {/* Renamed for clarity */}
+        {/* --- SECTION FOR MY CLASSES & JOIN CLASS --- */}
+        <div className="student-my-classes">
           <h2>📚 Lớp Của Tôi</h2>
+          
+          {/* Join class component is placed here, before the list of classes */}
+          <JoinClassWithCode onClassJoined={handleClassJoined} />
+
           {classes.length > 0 ? (
             <ul>
               {classes.map(classs => (
