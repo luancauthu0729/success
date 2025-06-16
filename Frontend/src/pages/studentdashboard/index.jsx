@@ -147,8 +147,7 @@ const StudentDashboard = () => {
 
   // Function to handle successful class join and refresh the class list
   const handleClassJoined = (newClass) => {
-    console.log("Đã tham gia thành công lớp:", newClass);
-    alert(`Chúc mừng! Bạn đã tham gia lớp "${newClass.name}".`);
+    alert(`Chúc mừng! Bạn đã tham gia lớp "${newClass.className}".`);
     fetchClass(); // Refresh the class list without reloading the page
   };
 

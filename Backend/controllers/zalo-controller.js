@@ -93,6 +93,9 @@ exports.redeemCodeToJoinClass = async (req, res) => {
              await invitationCode.save();
             res.status(200).json({ 
             message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${updatedStudentClass.className}".`,
+            class:{
+                className:updatedStudentClass.className
+            }
         });
             }
             const updatedStudentClass = await classes.findByIdAndUpdate(
@@ -118,6 +121,9 @@ exports.redeemCodeToJoinClass = async (req, res) => {
 
         res.status(200).json({ 
             message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${updatedStudentClass.className}".`,
+                 class:{
+                className:updatedStudentClass.className
+            }
         });
     } catch (error) {
         console.error('Lỗi khi sử dụng mã mời:', error);
