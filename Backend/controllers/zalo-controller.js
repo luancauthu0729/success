@@ -1,6 +1,7 @@
 const ZaloCode = require('../Db/models/ZaloCodeSchema');
-const Class = require('../Db/models/ClassSchema');
 const { sendTextMessage } = require('../helpers/zaloApi');
+const UserSignUp = require('../Db/models/StudentSignUpSchema');
+const classes = require('../Db/models/ClassSchema');
 
 exports.verifyZaloWebhook = (req, res) => {
     const hubChallenge = req.query['hub.challenge'];
@@ -50,7 +51,7 @@ exports.handleZaloEventWebhook = async (req, res) => {
 exports.redeemCodeToJoinClass = async (req, res) => {
     try {
         const { code } = req.body;
-        const studentId = req.user.studentId;
+        const studentId = req.user.userId;
 
         if (!studentId) {
             return res.status(403).json({ message: 'Truy cập bị từ chối. Chỉ học viên mới có thể tham gia lớp.' });
@@ -64,25 +65,54 @@ exports.redeemCodeToJoinClass = async (req, res) => {
         if (!invitationCode || invitationCode.isUsed) {
             return res.status(400).json({ message: 'Mã mời không hợp lệ hoặc đã được sử dụng.' });
         }
+    const student = await UserSignUp.findById(studentId);
+ const dataClass  = await classes.findById(invitationCode.classId.toString())
+            // Kiểm tra nếu sinh viên không tồn tại
+            if (!student) {
+              return res.status(404).json({ message: 'Sinh viên không tồn tại' });
+            }
         
-        const targetClass = await Class.findById(invitationCode.classId);
-        if (!targetClass) {
-            return res.status(404).json({ message: 'Lớp học không còn tồn tại.' });
-        }
+            // Kiểm tra xem `req.user.code` đã tồn tại trong `instituteCode` của sinh viên chưa
+            if ( !student.instituteCode.includes(dataClass.instituteCode)) {
+              const updatedStudent = await UserSignUp.findByIdAndUpdate(
+                studentId, // Tìm sinh viên theo ID
+                { $push: { instituteCode: code } }, // Thêm code vào mảng instituteCode
+                { new: true } // Trả về tài liệu đã được cập nhật
+              );
+              const updatedStudentClass = await classes.findByIdAndUpdate(
+                invitationCode.classId.toString(), // Tìm sinh viên theo ID
+                { $push: { studentIds: studentId } }, // Thêm code vào mảng instituteCode
+                { new: true } // Trả về tài liệu đã được cập nhật
+              );
+              // Trả về kết quả sau khi cập nhật\
+         invitationCode.isUsed = true;
+        invitationCode.usedBy = studentId;
+             await invitationCode.save();
+           return   res.status(201).json(updatedStudent);
+            }
+            const updatedStudentClass = await classes.findByIdAndUpdate(
+              invitationCode.classId.toString(), // Tìm sinh viên theo ID
+              { $push: { studentIds: studentId } }, // Thêm code vào mảng instituteCode
+              { new: true } // Trả về tài liệu đã được cập nhật
+            );
+        // const targetClass = await Class.findById(invitationCode.classId);
+        // if (!targetClass) {
+        //     return res.status(404).json({ message: 'Lớp học không còn tồn tại.' });
+        // }
 
-        if (targetClass.students.includes(studentId)) {
-            return res.status(409).json({ message: 'Bạn đã ở trong lớp học này rồi.' });
-        }
+        // if (targetClass.studentIds.includes(studentId)) {
+        //     return res.status(409).json({ message: 'Bạn đã ở trong lớp học này rồi.' });
+        // }
 
-        targetClass.students.push(studentId);
-        await targetClass.save();
+        // targetClass.studentIds.push(studentId);
+        // await targetClass.save();
 
         invitationCode.isUsed = true;
         invitationCode.usedBy = studentId;
         await invitationCode.save();
 
         res.status(200).json({ 
-            message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${targetClass.name}".`,
+            message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${updatedStudentClass.className}".`,
             class: targetClass
         });
     } catch (error) {
