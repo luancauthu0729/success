@@ -13,7 +13,7 @@ const refreshAccessToken = async (refreshToken) => {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'secret_key': ZALO_SECRET_KEY },
             params: { refresh_token: refreshToken, app_id: ZALO_APP_ID, grant_type: 'refresh_token' },
         });
-
+         console.log(response.data);
         const { access_token, refresh_token: newRefreshToken, expires_in } = response.data;
         const newExpiresAt = Date.now() + (expires_in * 1000);
 
