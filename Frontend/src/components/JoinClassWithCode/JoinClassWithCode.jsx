@@ -16,7 +16,11 @@ const JoinClassWithCode = ({ onClassJoined }) => {
         setFeedback({ type: '', message: '' });
 
         try {
-            const response = await axios.post('/zalo/redeem-code', { code: code.trim() });
+            const response = await axios.post('/zalo/redeem-code', { code: code.trim() },{
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
             setFeedback({ type: 'success', message: response.data.message });
             setCode('');
             if (onClassJoined) {
