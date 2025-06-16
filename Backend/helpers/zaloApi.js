@@ -45,9 +45,10 @@ exports.sendTextMessage = async (userId, textMessage) => {
     try {
         const accessToken = await getValidAccessToken();
         const payload = { recipient: { user_id: userId }, message: { text: textMessage } };
-        await axios.post(`${ZALO_API_ENDPOINT}/oa/message`, payload, {
+         const data = await axios.post(`${ZALO_API_ENDPOINT}/oa/message`, payload, {
             headers: { 'access_token': accessToken, 'Content-Type': 'application/json' },
         });
+        console.log(data);
         console.log('Successfully sent message to Zalo user:', userId);
     } catch (error) {
         console.error('Error in sendTextMessage chain:', error.message);
