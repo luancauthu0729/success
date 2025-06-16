@@ -67,6 +67,9 @@ exports.redeemCodeToJoinClass = async (req, res) => {
         }
     const student = await UserSignUp.findById(studentId);
  const dataClass  = await classes.findById(invitationCode.classId.toString())
+        if(dataClass.studentIds.includes(studentId)){
+            return res.status(409).json({ message: 'Sinh viên đã vào lớp' });
+        }
             // Kiểm tra nếu sinh viên không tồn tại
             if (!student) {
               return res.status(404).json({ message: 'Sinh viên không tồn tại' });
@@ -88,7 +91,9 @@ exports.redeemCodeToJoinClass = async (req, res) => {
          invitationCode.isUsed = true;
         invitationCode.usedBy = studentId;
              await invitationCode.save();
-           return   res.status(201).json(updatedStudent);
+            res.status(200).json({ 
+            message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${updatedStudentClass.className}".`,
+        });
             }
             const updatedStudentClass = await classes.findByIdAndUpdate(
               invitationCode.classId.toString(), // Tìm sinh viên theo ID
@@ -106,14 +111,13 @@ exports.redeemCodeToJoinClass = async (req, res) => {
 
         // targetClass.studentIds.push(studentId);
         // await targetClass.save();
-
+        
         invitationCode.isUsed = true;
         invitationCode.usedBy = studentId;
         await invitationCode.save();
 
         res.status(200).json({ 
             message: `Chúc mừng! Bạn đã tham gia thành công lớp học "${updatedStudentClass.className}".`,
-            class: targetClass
         });
     } catch (error) {
         console.error('Lỗi khi sử dụng mã mời:', error);
