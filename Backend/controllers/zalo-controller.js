@@ -39,7 +39,14 @@ exports.handleZaloEventWebhook = async (req, res) => {
             const newCode = new ZaloCode({ code: generateUniqueCode(), classId: targetClassId, zaloFollowerId: followerId });
             await newCode.save();
 
-            const welcomeMessage = `Chào mừng bạn đã quan tâm! Mã mời tham gia lớp học của bạn là: ${newCode.code}. Mỗi tài khoản Zalo chỉ nhận được một mã duy nhất. Hãy nhập mã này trên ứng dụng để bắt đầu.`;
+            const welcomeMessage = `Cảm ơn bạn đã quan tâm đến Success Link ! 🎉 Mã mời tham gia của bạn là: ${newCode.code}.
+
+Để bắt đầu, bạn hãy nhập mã này trên ứng dụng theo các bước sau:
+1. Mở trang web https://successlink.net .
+2. Tìm mục "Nhập mã mời" hoặc "Tham gia lớp học".
+3. Nhập mã: ${newCode.code} vào ô trống.
+
+Lưu ý: Mỗi tài khoản Zalo chỉ nhận được một mã duy nhất. Chúc bạn có trải nghiệm học tập thật tốt!`;
             await sendTextMessage(followerId, welcomeMessage);
         }
     } catch (error) {
