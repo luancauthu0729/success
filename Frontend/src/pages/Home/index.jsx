@@ -191,9 +191,9 @@ transition={Bounce}
             </div>
             <div className="content">
                 <div className="paragraph">
-                    <p className="text-wrapper">Xin chào bạn đến Success Quiz</p>
+                    <p className="text-wrapper">Xin chào bạn đến Success Link</p>
                     <p className="kh-m-ph-quizly-n-i-b">
-                        <span className="span">Khám phá Quizly</span>
+                        <span className="span">Khám phá Success Link</span>
                         <span className="text-wrapper-2">
                             {" "}
                             – nơi bạn thử thách kiến thức, vui học nhiều chủ đề thú vị và so
@@ -499,7 +499,7 @@ transition={Bounce}
                                         </div>
                                         <div className="card-meta-item">
                                             <span className="meta-icon">💬</span>
-                                            <span className="meta-text">Cộng đồng Quizly</span>
+                                            <span className="meta-text">Cộng đồng Success Link</span>
                                         </div>
                                     </div>
                                 </div>
@@ -517,7 +517,7 @@ transition={Bounce}
                                         </div>
                                         <div className="card-meta-item">
                                             <span className="meta-icon">💬</span>
-                                            <span className="meta-text">Cộng đồng Quizly</span>
+                                            <span className="meta-text">Cộng đồng Success Link</span>
                                         </div>
                                     </div>
                                 </div>
@@ -536,12 +536,12 @@ transition={Bounce}
         <div className="about">
             <div className="container">
                 <div className="paragraph">
-                    <div className="text-wrapper">Success Quiz?</div>
+                    <div className="text-wrapper">Success Link?</div>
                     <p className="quizly-cam-k-t-mang">
-                        Quizly cam kết mang đến một nền tảng học tập vui nhộn và hấp dẫn, 
+                        Success Link cam kết mang đến một nền tảng học tập vui nhộn và hấp dẫn, 
                         giúp&nbsp;&nbsp;người dùng nâng cao kiến thức trong nhiều lĩnh vực 
                         khác nhau. Dù bạn là&nbsp;&nbsp;học sinh, giáo viên, hay đơn giản là 
-                        người yêu thích thử thách, Quizly&nbsp;&nbsp;cung cấp các bài kiểm 
+                        người yêu thích thử thách, Success Link&nbsp;&nbsp;cung cấp các bài kiểm 
                         tra và câu đố thuộc nhiều chủ đề, phù hợp với mọi&nbsp;&nbsp;đối 
                         tượng.
                     </p>
@@ -599,7 +599,7 @@ transition={Bounce}
             <div className="cards-container">
               <div className="card-testimonial">
                 <p className="p">
-                  Quizly giúp mình học thêm nhiều kiến thức mà vẫn rất vui và thú vị!
+                  Success Link giúp mình học thêm nhiều kiến thức mà vẫn rất vui và thú vị!
                 </p>
                 <div className="frame-2">
                   <img
@@ -693,7 +693,7 @@ transition={Bounce}
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2025 Quizly. All rights reserved.</p>
+          <p>© 2025 Success Link. All rights reserved.</p>
         </div>
       </footer>
     </div>

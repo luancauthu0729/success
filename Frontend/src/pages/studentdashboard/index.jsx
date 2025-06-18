@@ -275,19 +275,24 @@ const StudentDashboard = () => {
             </div>
           </section>
 
-          <section className="student-dashboard-card student-referral-card">
-            <h2>🎁 Mã Học Sinh</h2>
-            <h4 className="referral-code">{localStorage.getItem('id')}</h4>
-            <p>Để được thêm vào lớp, sao chép Mã này gửi qua ZALO cho thầy cô:</p>
-            <ul className="teacher-contacts">
-              <li>👨‍🏫 <strong>Thầy Thành Công:</strong> <span className="phone-number">0961.882.886</span></li>
-              <li>👨‍🏫 <strong>Thầy Phan Hải:</strong> <span className="phone-number">0334.673.134</span></li>
-              <li>👩‍🏫 <strong>Cô Hà Hương:</strong> <span className="phone-number">0865.069.119</span></li>
-            </ul>
-            <button className="student-dashboard-view-more-btn" onClick={()=>{handleCopy(localStorage.getItem('id'))}}>
-              Nhấn để Copy Mã
-            </button> 
-          </section>
+     <section className="student-dashboard-card student-referral-card">
+    <h2>🎁 Mã Học Sinh</h2>
+    <h4 className="referral-code">{localStorage.getItem('id')}</h4>
+     <button className="student-dashboard-view-more-btn" onClick={()=>{handleCopy(localStorage.getItem('id'))}}>
+      Nhấn để Copy Mã
+    </button>
+    {/* <p>Để được thêm vào lớp, sao chép Mã này gửi qua ZALO OA của chúng tôi:</p> */}
+    <ul className="teacher-contacts">
+      <li>🌟 **Tham gia Zalo OA Để Nhận nhiều 🎁!** 🌟</li>
+      <li><a href="https://zalo.me/4446547837954722247" target="_blank" rel="noopener noreferrer">👉 Nhấn vào đây để liên hệ Zalo OA ngay! 👈</a></li>
+      <li>
+        <p>Hoặc quét mã QR Zalo OA:</p>
+        {/* Thêm ảnh mã QR Zalo OA tại đây. Bạn cần tạo mã QR Zalo OA của mình và tải lên. */}
+        <img src="qr_zalo.png" alt="Mã QR Zalo OA" style={{ maxWidth: '150px', height: 'auto', display: 'block', margin: '10px auto' }} />
+      </li>
+    </ul>
+   
+</section>
         </div>
 
         {/* --- SECTION FOR MY CLASSES & JOIN CLASS --- */}
