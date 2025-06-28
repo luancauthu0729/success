@@ -33,7 +33,7 @@ router.post('/createpaymentcource',checktoken, async (req, res) => {
 const {classId,instituteCode} = req.body;
 const classs = await classes.findById(classId);
 
-       const  amount=classs.price;
+       const  amount= (((parseFloat(classs.price) || 0) * 1.25) * 1.10)  ;
         const  description=`${req.user.userId}-${classId}-${instituteCode}`;  
 //          if (!amount || !description) {
 //     return res.status(400).json({ error: "Amount and description are required" });
