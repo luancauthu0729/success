@@ -55,7 +55,7 @@ const BankPaymentHistory = () => {
               </tr>
             </thead>
             <tbody>
-              {payments.map((p) => (
+              {/* {payments.map((p) => (
                 <tr key={p.id}>
                   <td>{p.id}</td>
                   <td>{p.bank}</td>
@@ -63,7 +63,7 @@ const BankPaymentHistory = () => {
                   <td><span className={getStatusClass(p.status)}>{p.status}</span></td>
                   <td>{p.date}</td>
                 </tr>
-              ))}
+              ))} */}
             </tbody>
           </table>
         </div>

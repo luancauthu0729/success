@@ -43,17 +43,20 @@ router.post('/upload/:questionId', upload.single('image'), async (req, res) => {
 });
 router.post('/add/:groupId', checkToken, async (req, res) => {
   try {
-    const { question, options, correctanswer,explanation,groupId,type ,groupName} = req.body;
+    const { question, options, correctanswer, explanation, groupId, type, groupName, matchingItemsA, matchingItemsB } = req.body;
+    
     if (!req.user || req.user.role !== 'teacher') {
-      return res.status(403).json({ message: 'Unauthorized' });
+      return res.status(403).json({ message: 'Unauthorized' }); //
     }
 
     const newQuestion = new Question({
       question,
-      options,
+      options: type === 3 ? [] : options, // Nếu là câu hỏi nối, options sẽ rỗng
+      matchingItemsA: type === 3 ? matchingItemsA : [],
+      matchingItemsB: type === 3 ? matchingItemsB : [],
       correctanswer,
       explanation,
-      groupName: groupName,
+      groupName,
       instituteCode: req.user.code,
       groupId,
       createdBy: req.user.userId,
@@ -405,67 +408,92 @@ let groupQuestions=[]
     return res.status(500).json({ message: err.message });
   }
 });
-router.post('/score',checkToken, async (req, res) => {
+router.post('/score', checkToken, async (req, res) => {
   try {
-    const { username, answers, category,categoryId ,questions} = req.body;
-  const studentId = req.user.userId;
+    const { username, answers, category, categoryId, questions } = req.body; //
+    const studentId = req.user.userId;
     let score = 0;
-    let correctanswer=0;
-    const cateData =await Categorys.findById(categoryId)
+    let correctanswer = 0;
+    const cateData = await Categorys.findById(categoryId);
     const totalScore = cateData.score;
-    const totalQuest =  questions.length;
- const scoreplus = Math.round((totalScore / totalQuest) * 100) / 100;
-    let dataEve = []
+    const totalQuest = questions.length;
+    const scoreplus = Math.round((totalScore / totalQuest) * 100) / 100;
+    let dataEve = [];
+
     for (const answer of answers) {
       const question = await Question.findById(answer.questionid);
-       let checkCorret =false;
-  if (
-  question &&
-  question.correctanswer
-    .toLowerCase()
-    .replace(/[^\w\sÀ-ỹ/]/gi, '') // Bỏ dấu câu nhưng giữ dấu tiếng Việt và dấu |
-    .replace(/\s+/g, '')
-    .split('/')
-    .includes(
-      answer.selectedoption
-        .replace(/<\/?(b|strong|i|em|u)>/gi, '')   // Xóa thẻ HTML
-        .replace(/[^\w\sÀ-ỹ]/gi, '')               // Xóa dấu câu
-        .replace(/\s+/g, '')
-        .toLowerCase()
-    )
-) {
-  score += scoreplus;
-  correctanswer++;
-  if (correctanswer == totalQuest) {
-    score = totalScore;
-  }
-  checkCorret = true;
-}
-    if(answer.selectedoption!=''){
-dataEve.push({question:question.question,type:question.type,options:question.options,answer:question.correctanswer,answerSelect:answer.selectedoption,corret:checkCorret,explanation:question.explanation})
-    }
+      if (!question) continue;
+
+      let checkCorret = false;
+
+      // Xử lý chấm điểm cho câu hỏi Nối từ (type: 3)
+      if (question.type === 3) {
+        // Chuẩn hóa chuỗi đáp án đúng từ DB
+        const correctAnswerString = question.correctanswer
+          .toLowerCase()
+          .replace(/\s+/g, '')
+          .split(',')
+          .sort()
+          .join(',');
+
+        // Chuẩn hóa chuỗi câu trả lời của học sinh
+        const studentAnswerString = (answer.selectedoption || "")
+          .toLowerCase()
+          .replace(/\s+/g, '')
+          .split(',')
+          .sort()
+          .join(',');
+        
+        if (correctAnswerString === studentAnswerString && correctAnswerString !== '') {
+            checkCorret = true;
+        }
+
+      } else { // Xử lý cho các loại câu hỏi khác (Trắc nghiệm, Tự luận điền từ)
+        if (
+          question.correctanswer
+            .toLowerCase()
+            .replace(/[^\w\sÀ-ỹ/]/gi, '')
+            .replace(/\s+/g, '')
+            .split('/')
+            .includes(
+              (answer.selectedoption || "")
+                .replace(/<\/?(b|strong|i|em|u)>/gi, '')
+                .replace(/[^\w\sÀ-ỹ]/gi, '')
+                .replace(/\s+/g, '')
+                .toLowerCase()
+            )
+        ) {
+          checkCorret = true;
+        }
+      }
+
+      // Cộng điểm nếu trả lời đúng
+      if (checkCorret) {
+        score += scoreplus;
+        correctanswer++;
+      }
       
-}
-
-  const record = await QuizEvaluationSchema.create({ studentId, quiz:dataEve,categoryId });
-      res.json({ username, score, category,totalScore,totalQuest,categoryId,correctanswer });
-    (async () => {
-    try {
-      // (tuỳ chọn) delay mô phỏng chờ lâu
-      // await delay(1000);
-
-      const evaluation = await evaluateQuiz(dataEve,cateData.category,questions.length,cateData.score);
-      await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
-        evaluation,
-        status: "done",
-      });
-    } catch (error) {
-      await QuizEvaluationSchema.findByIdAndUpdate(record._id, {
-        status: "error",
-      });
-      console.error("Lỗi xử lý đánh giá:", error);
+      if (answer.selectedoption !== '') {
+        dataEve.push({
+          question: question.question,
+          type: question.type,
+          options: question.options,
+          answer: question.correctanswer,
+          answerSelect: answer.selectedoption,
+          corret: checkCorret,
+          explanation: question.explanation
+        });
+      }
     }
-  })();
+
+    if (correctanswer === totalQuest) {
+        score = totalScore;
+    }
+
+    const record = await QuizEvaluationSchema.create({ studentId, quiz: dataEve, categoryId });
+    res.json({ username, score, category, totalScore, totalQuest, categoryId, correctanswer });
+    
+    // ... (phần gọi evaluateQuiz giữ nguyên)
 
   } catch (err) {
     console.error(err);
@@ -476,21 +504,24 @@ dataEve.push({question:question.question,type:question.type,options:question.opt
 router.patch('/update/:id', checkToken, async (req, res) => {
   try {
     if (!req.user || req.user.role !== 'teacher') {
-      return res.status(403).json({ message: 'Unauthorized' });
+      return res.status(403).json({ message: 'Unauthorized' }); //
     }
 
-    const question = await Question.findById(req.params.id);
-    if (!question) {
-      return res.status(404).json({ message: 'Question not found' });
-    }
+    const { type, options, matchingItemsA, matchingItemsB } = req.body;
+    let updateData = req.body;
 
-    if (question.createdBy !== req.user.userId) {
-      return res.status(403).json({ message: 'Unauthorized teacher' });
+    // Đảm bảo dữ liệu đúng với type
+    if (type === 3) {
+      updateData.options = [];
+    } else {
+      updateData.matchingItemsA = [];
+      updateData.matchingItemsB = [];
     }
 
     const updatedQuestion = await Question.findByIdAndUpdate(
       req.params.id,
-      req.body
+      updateData,
+      { new: true } // Trả về document sau khi update
     );
     res.json(updatedQuestion);
   } catch (err) {

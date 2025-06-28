@@ -227,7 +227,7 @@
   
 } 
 .Explanation-content img{
-  width: 15% !important;
+  width: 30% !important;
 }
 .answer-section-question{
   user-select: none !important; /* Ngăn cấm người dùng chọn văn bản */
@@ -339,7 +339,7 @@
    max-height: 300px;
   }
   .Explanation-content img{
-  width:30% !important;
+  width:50% !important;
 }
   .student-answer-container{
     display: flex;  

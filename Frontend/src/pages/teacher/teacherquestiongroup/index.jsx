@@ -22,7 +22,11 @@ const QuestionGroup = () => {
   const [error, setError] = useState(null);
   const [editMode, setEditMode] = useState(false);
   const [editingQuestionId, setEditingQuestionId] = useState(null);
-  const optionRefs = useRef([]); 
+  const optionRefs = useRef([]);
+  
+  
+    const [matchingPairs, setMatchingPairs] = useState([{ a: '', b: '' }]);
+
   const handleTextStyle = (style) => {
     // Apply text style for the question
     let textarea = questionInputRef.current;
@@ -129,17 +133,55 @@ const QuestionGroup = () => {
     fetchComprehension();
   }, [groupId]);
 
-  const handleEditQuestion = question => {
+  const resetForm = () => {
+    setEditMode(false);
+    setEditingQuestionId(null);
+    setNewQuestion('');
+    setOptions(['', '', '', '']);
+    setCorrectOption('');
+    setExplanation('');
+    setTypeQuest(type == 4 ? 2 : 0);
+    setMatchingPairs([{ a: '', b: '' }]);
+    setError(null);
+  }
+
+ 
+  const handleEditQuestion = (question) => {
     setEditMode(true);
     setEditingQuestionId(question._id);
     setNewQuestion(question.question);
-    setOptions([...question.options]);
     setCorrectOption(question.correctanswer);
     setExplanation(question.explanation || '');
-    setTypeQuest(question.type) // Lấy lời giải thích từ câu hỏi nếu có
-    setTimeout(() => {
-      questionInputRef.current?.focus();
-    }, 100);
+    setTypeQuest(question.type);
+
+    if (question.type === 3) {
+      const pairs = question.matchingItemsA.map((itemA, index) => ({
+        a: itemA,
+        b: question.matchingItemsB[index] || ''
+      }));
+      setMatchingPairs(pairs.length > 0 ? pairs : [{ a: '', b: '' }]);
+      setOptions(['', '', '', '']);
+    } else {
+      setOptions(question.options && question.options.length > 0 ? [...question.options] : ['', '', '', '']);
+      setMatchingPairs([{ a: '', b: '' }]);
+    }
+    
+    questionInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const handleMatchingPairChange = (index, column, value) => {
+    const newPairs = [...matchingPairs];
+    newPairs[index][column] = value;
+    setMatchingPairs(newPairs);
+  };
+
+  const addMatchingPair = () => {
+    setMatchingPairs([...matchingPairs, { a: '', b: '' }]);
+  };
+
+  const removeMatchingPair = (index) => {
+    if (matchingPairs.length <= 1) return; // Không cho xóa nếu chỉ còn 1 cặp
+    const newPairs = matchingPairs.filter((_, i) => i !== index);
+    setMatchingPairs(newPairs);
   };
 const handleImageUpload = async (e) => {
   const file = e.target.files[0];
@@ -164,103 +206,47 @@ const handleImageUpload = async (e) => {
 };
 
   const handleSaveQuestion = async () => {
-    if(type==4){
-    if (
-      !newQuestion.trim() ||
-      !explanation.trim() // Kiểm tra lời giải thích
-    ) 
-    
-    {
-      setError('All fields are required.');
-      return;
+    if (!newQuestion.trim() || (typeQuest != 2 && !correctOption.trim())) {
+        setError('Tiêu đề câu hỏi và đáp án đúng không được để trống.');
+        return;
     }
-    }else{
-        if (
-  !newQuestion.trim() ||
-  (typeQuest == 0 ? options.every(opt => opt.trim() === '') : false) ||
-  !correctOption.trim()
-  //  || !explanation.trim()
-)
-    
-    {
-      setError('All fields are required.');
-      return;
+
+    let payload = {
+      groupId,
+      groupName,
+      question: newQuestion,
+      correctanswer: correctOption,
+      explanation,
+      type: Number(typeQuest),
+    };
+
+    if (Number(typeQuest) === 3) {
+      payload.matchingItemsA = matchingPairs.map(p => p.a);
+      payload.matchingItemsB = matchingPairs.map(p => p.b);
+      payload.options = [];
+    } else {
+      payload.options = options;
+      payload.matchingItemsA = [];
+      payload.matchingItemsB = [];
     }
-    }
-    
 
     try {
       if (editMode) {
-        await axios.patch(
-          `/teacherquestions/update/${editingQuestionId}`,
-          { question: newQuestion, options, correctanswer: correctOption, explanation,typeQuest },
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-          }
-        );
-
-        setQuestions(
-          questions.map(q =>
-            q._id === editingQuestionId
-              ? {
-                  ...q,
-                  question: newQuestion,
-                  options,
-                  correctanswer: correctOption,
-                  explanation,
-                  type:typeQuest // Lưu lời giải thích
-                }
-              : q
-          )
-        );
-
-        setEditMode(false);
-        setEditingQuestionId(null);
-
-        // Cuộn đến câu hỏi vừa chỉnh sửa và làm nền nổi bật trong 1 giây
-        questionRefs.current[editingQuestionId]?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
+        await axios.patch(`/teacherquestions/update/${editingQuestionId}`, payload, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         });
-
-        // Thêm lớp 'highlight' vào câu hỏi và sau đó xóa nó sau 1 giây
-        const questionElement = questionRefs.current[editingQuestionId];
-        if (questionElement) {
-          questionElement.classList.add('highlight');
-          setTimeout(() => {
-            questionElement.classList.remove('highlight');
-          }, 1000); // Sau 1 giây, xóa lớp 'highlight'
-        }
       } else {
-        const response = await axios.post(
-          '/teacherquestions/add/' + groupId,
-          {
-            groupId,
-            groupName,
-            question: newQuestion,
-            options,
-            correctanswer: correctOption,
-            explanation,
-            type:typeQuest // Gửi lời giải thích
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-          }
-        );
-        fetchQuestions();
+        await axios.post('/teacherquestions/add/' + groupId, payload, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+        });
       }
+      
+      await fetchQuestions();
+      resetForm();
 
-      setNewQuestion('');
-      setOptions(['', '', '', '']);
-      setCorrectOption('');
-      setExplanation(''); // Reset lời giải thích
-      setError(null);
     } catch (err) {
-      setError('Failed to save question');
+      setError('Lưu câu hỏi thất bại. Vui lòng thử lại.');
+      console.error(err);
     }
   };
   const handleSaveComprehension = async () => {
@@ -457,33 +443,65 @@ const handleImageUpload = async (e) => {
     onChange={handleImageUpload}
   />
 </div>:''} 
-        <select value={typeQuest} onChange={(e)=>setTypeQuest(e.target.value)}>
+          <select id="question-type-select" value={typeQuest} onChange={(e) => setTypeQuest(e.target.value)}>
           <option value={0}>Trắc Nghiệm</option>
-          <option  value={1}>Tự Luận</option>
-           <option  value={2}>Flash Card</option>
+          <option value={1}>Tự Luận</option>
+          <option value={2}>Flash Card</option>
+          <option value={3}>Nối Từ (Matching)</option>
         </select>
-       {typeQuest==0?( <div className="options-input">
-          {options.map((option, index) => (
-            <input
-              key={index}
-              ref={(el) => optionRefs.current[index] = el}
-              type="text"
-              placeholder={`Option ${index + 1}`}
-              value={option}
-              onChange={e => {
-                const newOptions = [...options];
-                newOptions[index] = e.target.value;
-                setOptions(newOptions);
-              }}
-            />
-          ))}
-        </div>):''}
-        {typeQuest!=2?<input
-          type="text"
-          placeholder="Enter correct option"
-          value={correctOption}
-          onChange={e => setCorrectOption(e.target.value)}
-        />:''}
+ {Number(typeQuest) === 0 && (
+          <div className="options-input">
+            {options.map((option, index) => (
+              <input
+                key={index}
+                ref={(el) => optionRefs.current[index] = el}
+                type="text"
+                placeholder={`Lựa chọn ${index + 1}`}
+                value={option}
+                onChange={e => {
+                  const newOptions = [...options];
+                  newOptions[index] = e.target.value;
+                  setOptions(newOptions);
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {Number(typeQuest) === 3 && (
+          <div className="matching-input-container">
+            <h4>Nhập các cặp Nối từ:</h4>
+            {matchingPairs.map((pair, index) => (
+              <div key={index} className="matching-pair">
+                <span>{index + 1}.</span>
+                <input
+                  type="text"
+                  placeholder={`Cột A - Mục ${index + 1}`}
+                  value={pair.a}
+                  onChange={e => handleMatchingPairChange(index, 'a', e.target.value)}
+                />
+                <span>{String.fromCharCode(97 + index)}.</span>
+                <input
+                  type="text"
+                  placeholder={`Cột B - Mục ${index + 1}`}
+                  value={pair.b}
+                  onChange={e => handleMatchingPairChange(index, 'b', e.target.value)}
+                />
+                <button type="button" onClick={() => removeMatchingPair(index)} className="remove-pair-btn" disabled={matchingPairs.length <= 1}>X</button>
+              </div>
+            ))}
+            <button type="button" onClick={addMatchingPair} className="add-pair-btn">Thêm cặp</button>
+          </div>
+        )}
+
+        {Number(typeQuest) !== 2 && (
+          <input
+            type="text"
+            placeholder={Number(typeQuest) === 3 ? "Đáp án đúng (vd: 1-b,2-a)" : "Đáp án đúng"}
+            value={correctOption}
+            onChange={e => setCorrectOption(e.target.value)}
+          />
+        )}
         {/* Textarea cho lời giải thích */}
         <textarea
           placeholder="Enter explanation"
@@ -500,57 +518,47 @@ const handleImageUpload = async (e) => {
 
       {error && <p className="error-message">{error}</p>}
 
-      <div className="question-list">
+       <div className="question-list">
         {questions.length > 0 ? (
           <ul>
             {questions.map(question => (
-              <li
-                key={question._id}
-                className="question-item"
-                ref={el => (questionRefs.current[question._id] = el)} // Thêm ref cho mỗi câu hỏi
-              >
-                <p>
-                  <strong>Q:</strong> <div dangerouslySetInnerHTML={{ __html: question.question }}/>
-                </p>  
-                {question.image?      <img src={`${import.meta.env.VITE_API_BASE_URL+question.image}`} style={{width:"30%"}} alt="uploaded image" />:''}
-          
-                <p>
-                  <strong>type:</strong> {question.type==0?'Trắc Nghiệm':question.type==1?"Tự luận":'Flash Card'}
-                </p>
-                <ul>
-                  {question.options ? (
-                    question.options.map((opt, i) => <li key={i}>{ <div dangerouslySetInnerHTML={{ __html: opt }}/>}</li>)
-                  ) : (
-                    <></>
-                  )}
-                </ul>
-                <p>
-                  <strong>Correct:</strong> { <div dangerouslySetInnerHTML={{ __html: question.correctanswer }}/>}
-                </p>
+              <li key={question._id} className="question-item" ref={el => (questionRefs.current[question._id] = el)}>
+                <p><strong>Q:</strong> <div dangerouslySetInnerHTML={{ __html: question.question }}/></p>
+                {question.image && <img src={`${import.meta.env.VITE_API_BASE_URL}${question.image}`} style={{width:"30%", borderRadius: '8px'}} alt="question illustration" />}
+                <p><strong>Loại:</strong> { 
+                    question.type === 0 ? 'Trắc Nghiệm' : 
+                    question.type === 1 ? "Tự luận" : 
+                    question.type === 3 ? "Nối từ" : 'Flash Card' 
+                }</p>
 
-                <p>
-                  <strong>Explanation:</strong> 
-                  <MathJax>
-                  <div dangerouslySetInnerHTML={{ __html: question.explanation.replace(/\n/g, '<br/>') }} />
-                  </MathJax>
-                </p>
-                <button
-                  className="editbutton"
-                  onClick={() => handleEditQuestion(question)}
-                >
-                  ✏️ Edit
-                </button>
-                <button
-                  className="deletebutton"
-                  onClick={() => handleDeleteQuestion(question._id)}
-                >
-                  ❌ Delete
-                </button>
+                {question.type === 3 && question.matchingItemsA?.length > 0 && (
+                  <div className="matching-display">
+                    <ul className="matching-column">
+                      <strong>Cột A</strong>
+                      {question.matchingItemsA.map((item, i) => <li key={`a-${i}`}>{`${i + 1}. `}<div dangerouslySetInnerHTML={{ __html: item }} /></li>)}
+                    </ul>
+                    <ul className="matching-column">
+                      <strong>Cột B</strong>
+                      {question.matchingItemsB.map((item, i) => <li key={`b-${i}`}>{`${String.fromCharCode(97 + i)}. `}<div dangerouslySetInnerHTML={{ __html: item }} /></li>)}
+                    </ul>
+                  </div>
+                )}
+
+                {question.type === 0 && question.options?.length > 0 && (
+                  <ul>{question.options.map((opt, i) => <li key={i}><div dangerouslySetInnerHTML={{ __html: opt }}/></li>)}</ul>
+                )}
+                
+                <p><strong>Đáp án:</strong> <div dangerouslySetInnerHTML={{ __html: question.correctanswer }}/></p>
+                <p><strong>Lời giải:</strong><MathJax><div dangerouslySetInnerHTML={{ __html: question.explanation?.replace(/\n/g, '<br/>') }} /></MathJax></p>
+                <div className="action-buttons">
+                    <button className="editbutton" onClick={() => handleEditQuestion(question)}>✏️ Edit</button>
+                    <button className="deletebutton" onClick={() => handleDeleteQuestion(question._id)}>❌ Delete</button>
+                </div>
               </li>
             ))}
           </ul>
         ) : (
-          <p>No questions added yet.</p>
+          <p>Chưa có câu hỏi nào trong nhóm này.</p>
         )}
       </div>
     </div>

@@ -70,7 +70,7 @@ const CourseDetail = () => {
 
     let amount = 0;
     if (course.price) {
-        const priceString = String(course.price).replace(/[^0-9]/g, '');
+        const priceString = String((((parseFloat(course.price) || 0) * 1.25) * 1.10)).replace(/[^0-9]/g, '');
         amount = parseInt(priceString, 10);
         if (isNaN(amount)) amount = 0;
     }
@@ -180,7 +180,7 @@ const CourseDetail = () => {
             <div className="course-enroll-box">
               <h3 className="enroll-box-title">Đăng ký ngay!</h3>
               <p className="enroll-box-price">
-                Học phí: <strong>{course.price ? (typeof course.price === 'number' ? course.price.toLocaleString('vi-VN') + ' VNĐ' : course.price) : "Đang cập nhật"}</strong>
+                Học phí: <strong>{course.price ? (typeof course.price === 'number' ? `${(((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN')} VND` + ' VNĐ' : course.price) : "Đang cập nhật"}</strong>
               </p>
               {/* <p className="enroll-box-offer">Ưu đãi đặc biệt chỉ còn hôm nay!</p> */}
               <button className="cta-button enroll-now-button" onClick={handleEnroll} disabled={isEnrolling}>

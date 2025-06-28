@@ -218,7 +218,7 @@ const CourseListPage = () => {
                   <p className={`course-price ${course.price === 0 ? 'free' : ''}`}>
                     {/* <FontAwesomeIcon icon={course.price === 0 ? faGift : faDollarSign} className="icon" /> */} {/* Icon thật */}
                     <span className="icon">{course.price === 0 ? '🎁' : '💰'}</span>
-                    {course.price === 0 ? 'Miễn phí' : `${course.price.toLocaleString('vi-VN')} VND`}
+                    {course.price === 0 ? 'Miễn phí' : `${(((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN')} VND`}
                   </p>
                 </div>
               </div>
