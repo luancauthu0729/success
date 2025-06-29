@@ -209,3 +209,18 @@
   font-size: 1.1rem;
   padding: 30px 0;
 }
+
+.buttonContainer {
+  display: flex;
+  gap: 15px; /* Khoảng cách giữa hai nút */
+  align-items: center;
+}
+
+/* Tùy chọn: Thêm một style riêng cho nút thêm chi tiết nếu muốn */
+.addDetailButton {
+  background-color: #16a085; /* Màu xanh lá cây */
+}
+
+.addDetailButton:hover {
+  background-color: #117a65; /* Màu xanh lá cây đậm hơn khi hover */
+}

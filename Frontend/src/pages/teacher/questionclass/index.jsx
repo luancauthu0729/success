@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../../../utils/axios';
-import styles from './ClassManagement.module.css'; // ĐỔI TÊN VÀ CÁCH IMPORT
+import styles from './ClassManagement.module.css';
 import { Link } from 'react-router-dom';
-import EditClassModal from '../../../components/EditPopup'; // Giả sử modal này có style riêng hoặc bạn sẽ style nó sau
+import EditClassModal from '../../../components/EditPopup';
 
 const ClassManagement = () => {
-  const [classes, setClasses] = useState([]); // Đổi tên Classs thành classes cho đúng chuẩn JS
+  const [classes, setClasses] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [newClassname, setNewClassname] = useState('');
   const [newClassprice, setNewClassprice] = useState(50000);
-  const [newClasspublish, setNewClasspublish] = useState(false); // Đổi tên newClasspushlish
+  const [newClasspublish, setNewClasspublish] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
   const [editPrice, setEditPrice] = useState('');
-  const [editPublish, setEditPublish] = useState(''); // Đổi tên editPushlish
+  const [editPublish, setEditPublish] = useState(false);
   const [editSubject, setEditSubject] = useState('');
   const [editNumberStudent, setEditNumberStudent] = useState(100);
   const [editDescription, setEditDescription] = useState('');
@@ -21,6 +21,9 @@ const ClassManagement = () => {
   const [editBenefits, setEditBenefits] = useState('');
   const [editTitle, setEditTitle] = useState('');
   const [error, setError] = useState(null);
+  
+  // State mới để xác định modal đang ở chế độ 'thêm' hay 'sửa'
+  const [isEditMode, setIsEditMode] = useState(false);
 
   const fetchClasses = async () => {
     try {
@@ -32,6 +35,7 @@ const ClassManagement = () => {
       setClasses(response.data);
     } catch (err) {
       setError('Không thể tải danh sách lớp học. Vui lòng thử lại.');
+      console.error(err);
     }
   };
 
@@ -47,7 +51,7 @@ const ClassManagement = () => {
     try {
       await axios.post(
         '/class/add',
-        { className: newClassname, price: newClassprice, publish: newClasspublish }, // Sửa 'pushlish' thành 'publish' nếu backend cũng thay đổi
+        { className: newClassname, price: newClassprice, publish: newClasspublish },
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -61,15 +65,15 @@ const ClassManagement = () => {
       setError(null);
     } catch (err) {
       setError('Thêm lớp học thất bại. Vui lòng thử lại.');
+      console.error(err);
     }
   };
 
   const handleDeleteCategory = async category => {
+    // if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp "${category.className}"?`)) {
+    //   return;
+    // }
     try {
-      // Thêm một bước xác nhận trước khi xóa (khuyến nghị)
-      // if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp "${category.className}"?`)) {
-      //   return;
-      // }
       await axios.delete(`/class/delete/${category._id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -78,14 +82,16 @@ const ClassManagement = () => {
       fetchClasses();
     } catch (err) {
       setError('Xóa lớp học thất bại. Vui lòng thử lại.');
+      console.error(err);
     }
   };
 
   const openEditModal = (currentClass) => {
+    setIsEditMode(true); // Chuyển sang chế độ sửa
     setEditingId(currentClass._id);
     setEditValue(currentClass.className);
     setEditPrice(currentClass.price);
-    setEditPublish(currentClass.publish); // Sửa 'pushlish' thành 'publish'
+    setEditPublish(currentClass.publish);
     setEditSubject(currentClass.subject);
     setEditNumberStudent(currentClass.numberStudent);
     setEditDescription(currentClass.description);
@@ -93,6 +99,28 @@ const ClassManagement = () => {
     setEditBenefits(currentClass.benefits);
     setEditTitle(currentClass.title);
     setShowModal(true);
+  };
+
+  // Hàm mới: Mở modal để thêm lớp chi tiết
+  const openAddDetailModal = () => {
+    setIsEditMode(false); // Chuyển sang chế độ thêm
+    setEditingId(null);   // Không có ID khi thêm mới
+    // Reset các trường về giá trị mặc định
+    setEditValue('');
+    setEditPrice(50000);
+    setEditPublish(false);
+    setEditSubject('');
+    setEditNumberStudent(100);
+    setEditDescription('');
+    setEditTimeframe('');
+    setEditBenefits('');
+    setEditTitle('');
+    setShowModal(true); // Mở modal
+  };
+
+  const handleModalSuccess = () => {
+    fetchClasses(); // Tải lại danh sách lớp
+    setShowModal(false); // Đóng modal
   };
 
   return (
@@ -104,7 +132,7 @@ const ClassManagement = () => {
         <div className={styles.addInputsContainer}>
           <input
             type="text"
-            placeholder="Nhập tên lớp học"
+            placeholder="Nhập tên lớp học (cơ bản)"
             value={newClassname}
             onChange={e => setNewClassname(e.target.value)}
             className={styles.addInput}
@@ -113,7 +141,7 @@ const ClassManagement = () => {
             type="number"
             placeholder="Nhập giá tiền"
             value={newClassprice}
-            onChange={e => setNewClassprice(e.target.value)}
+            onChange={e => setNewClassprice(Number(e.target.value))}
             className={styles.addInput}
           />
           <div className={styles.publishContainer}>
@@ -127,9 +155,17 @@ const ClassManagement = () => {
             <label htmlFor="newClassPublishCheckbox">Xuất bản ngay</label>
           </div>
         </div>
-        <button onClick={handleAddClass} className={styles.addButton}>
-          Thêm Lớp
-        </button>
+        
+        {/* Container mới cho các nút hành động */}
+        <div className={styles.buttonContainer}>
+          <button onClick={handleAddClass} className={styles.addButton}>
+            Thêm Lớp
+          </button>
+          {/* Nút mới để thêm chi tiết */}
+          <button onClick={openAddDetailModal} className={`${styles.addButton} ${styles.addDetailButton}`}>
+            Thêm Lớp Chi Tiết
+          </button>
+        </div>
       </div>
 
       {error && <p className={styles.errorMessage}>{error}</p>}
@@ -137,7 +173,7 @@ const ClassManagement = () => {
       <div className={styles.listContainer}>
         {classes.length > 0 ? (
           <ul className={styles.list}>
-            {classes.map(cls => ( // Đổi tên biến classs thành cls để tránh trùng từ khóa
+            {classes.map(cls => (
               <li key={cls._id} className={styles.listItem}>
                 <Link to={`/teacherbundle/${cls._id}`} className={styles.itemLink}>
                   {cls.className}
@@ -164,14 +200,15 @@ const ClassManagement = () => {
         )}
       </div>
 
-      {showModal && ( // Chỉ render modal khi showModal là true
+      {showModal && (
          <EditClassModal
             show={showModal}
+            isEditMode={isEditMode} // Truyền prop để modal biết đang sửa hay thêm
             onClose={() => {
                 setShowModal(false);
-                setEditingId(null); // Reset editingId khi đóng modal
+                setEditingId(null);
             }}
-            currentData={{ // Đảm bảo truyền đúng dữ liệu hiện tại
+            currentData={{
               id: editingId,
               classname: editValue,
               price: editPrice,
@@ -183,8 +220,7 @@ const ClassManagement = () => {
               benefits: editBenefits,
               title: editTitle
             }}
-            // Thêm hàm callback để fetch lại dữ liệu sau khi chỉnh sửa thành công
-            onSuccess={fetchClasses}
+            onSuccess={handleModalSuccess} // Callback khi thao tác thành công
           />
       )}
     </div>
