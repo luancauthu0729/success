@@ -1,13 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react'; // Bỏ useMemo vì không cần thiết nữa
 import axios from '../../utils/axios';
 import { Link, useNavigate } from 'react-router-dom';
-import './teacherDashboard.css'; // CSS đã được cập nhật
+import './teacherDashboard.css'; 
 import BankPaymentHistory from '../../components/bankHistory/BankPaymentHistory';
 import { Button, Modal } from 'react-bootstrap';
 
-// Import icons (ví dụ với Font Awesome từ react-icons)
 import { FaUserGraduate, FaUsers, FaPlusCircle, FaChalkboardTeacher, FaBook, FaLayerGroup, FaQuestionCircle, FaUniversity, FaIdCard, FaClipboardList, FaLandmark } from 'react-icons/fa';
-import { FiCopy } from 'react-icons/fi'; // Icon cho copy
+import { FiCopy } from 'react-icons/fi'; 
 
 const TeacherDashboard = () => {
   const [students, setStudents] = useState([]);
@@ -23,6 +22,8 @@ const TeacherDashboard = () => {
     fetchClasses();
   }, []);
 
+  // Không cần tính toán studentCountByClass nữa
+
   const fetchStudents = async () => {
     try {
       const response = await axios.get('/list/students', {
@@ -33,7 +34,6 @@ const TeacherDashboard = () => {
       setStudents(response.data);
     } catch (err) {
       setError('Failed to fetch student data. Please try again later.');
-      // Cân nhắc hiển thị lỗi này một cách thân thiện hơn trên UI
       console.error(err);
     }
   };
@@ -48,7 +48,7 @@ const TeacherDashboard = () => {
 
   const fetchClasses = async () => {
     try {
-      const response = await axios.get('/class/all', {
+      const response = await axios.get('/class/all', { // API này đã có studentIds
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
@@ -70,7 +70,7 @@ const TeacherDashboard = () => {
       return;
     }
     try {
-      await axios.post( // Không cần gán response nếu không dùng
+      await axios.post(
         '/list/students',
         { studentId, classId: selectedClass },
         {
@@ -80,9 +80,10 @@ const TeacherDashboard = () => {
         }
       );
       alert('Thêm học sinh thành công!');
-      setStudentId(''); // Xóa input sau khi thêm
-      setSelectedClass(''); // Reset lựa chọn lớp
-      fetchStudents(); // Cập nhật lại danh sách học sinh nếu cần hiển thị ngay
+      setStudentId(''); 
+      setSelectedClass(''); 
+      fetchStudents(); 
+      fetchClasses(); // Cập nhật lại danh sách lớp để có số lượng mới
     } catch (error) {
       console.error('Lỗi khi thêm học sinh:', error);
       alert(error.response?.data?.message || 'Có lỗi xảy ra khi thêm học sinh');
@@ -97,7 +98,7 @@ const TeacherDashboard = () => {
         onHide={() => setShowModal(false)} 
         centered 
         backdrop="static" 
-        size="xl" /* Hoặc lg, thay vì fullscreen nếu không cần thiết */
+        size="xl"
       >
         <Modal.Header closeButton>
           <Modal.Title>
@@ -121,14 +122,9 @@ const TeacherDashboard = () => {
 
         <header className="teacher-dashboard-header">
           <h2>Chào Mừng, {localStorage.getItem('teacherName') || 'Giáo viên'}!</h2>
-          {/* <h3>
-            <FaUniversity style={{ marginRight: '8px', color: '#5e35b1' }} />
-            {localStorage.getItem('institute') || 'Tên Trường'} - Mã: {localStorage.getItem('code') || 'N/A'}
-          </h3> */}
           <p>Nền tảng quản lý lớp học và học sinh của bạn.</p>
         </header>
-
-        {/* Nút xem lịch sử thanh toán - có thể đặt ở đây hoặc vị trí khác phù hợp */}
+        
         <div style={{ marginBottom: '30px', textAlign: 'right' }}>
             <Button variant="outline-primary" onClick={() => setShowModal(true)} className="action-link" style={{width: 'auto'}}>
                 <FaLandmark style={{ marginRight: '8px' }} /> Xem Lịch Sử Thanh Toán
@@ -147,8 +143,8 @@ const TeacherDashboard = () => {
               <>
                 <p 
                   onClick={() => navigate('/studentlist')} 
-                  className="action-link" // Sử dụng class mới cho các nút/link hành động
-                  style={{marginBottom: '25px'}} // Thêm khoảng cách dưới
+                  className="action-link"
+                  style={{marginBottom: '25px'}}
                 >
                   <FaClipboardList style={{ marginRight: '8px' }} /> Xem Tất Cả Học Sinh ({students.length})
                 </p>
@@ -184,9 +180,10 @@ const TeacherDashboard = () => {
                   className="input-field"
                 >
                   <option value="">-- Chọn lớp học --</option>
+                  {/* Cập nhật logic hiển thị tại đây */}
                   {classes.map((cls) => (
                     <option key={cls._id} value={cls._id}>
-                      {cls.className}
+                      {cls.className} (Số học sinh: {cls.studentIds ? cls.studentIds.length : 0})
                     </option>
                   ))}
                 </select>
