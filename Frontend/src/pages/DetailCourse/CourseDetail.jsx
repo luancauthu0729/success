@@ -136,7 +136,7 @@ const CourseDetail = () => {
             onError={(e) => { e.target.onerror = null; e.target.src="https://via.placeholder.com/600x400.png?text=Hinh+Anh+Khoa+Hoc"; }}
           />
            <div className="course-price-badge">
-                {course.price ? (typeof course.price === 'number' ? course.price.toLocaleString('vi-VN') + ' VNĐ' : course.price) : "Liên hệ"}
+                {course.price ? (typeof course.price === 'number' ? (((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.price) : "Liên hệ"}
             </div>
         </div>
       </div>
