@@ -7,23 +7,16 @@ import EditClassModal from '../../../components/EditPopup';
 const ClassManagement = () => {
   const [classes, setClasses] = useState([]);
   const [showModal, setShowModal] = useState(false);
+  const [error, setError] = useState(null);
+
+  // --- State cho form thêm lớp nhanh (Logic từ file của bạn) ---
   const [newClassname, setNewClassname] = useState('');
   const [newClassprice, setNewClassprice] = useState(50000);
   const [newClasspublish, setNewClasspublish] = useState(false);
-  const [editingId, setEditingId] = useState(null);
-  const [editValue, setEditValue] = useState('');
-  const [editPrice, setEditPrice] = useState('');
-  const [editPublish, setEditPublish] = useState(false);
-  const [editSubject, setEditSubject] = useState('');
-  const [editNumberStudent, setEditNumberStudent] = useState(100);
-  const [editDescription, setEditDescription] = useState('');
-  const [editTimeframe, setEditTimeframe] = useState('');
-  const [editBenefits, setEditBenefits] = useState('');
-  const [editTitle, setEditTitle] = useState('');
-  const [error, setError] = useState(null);
   
-  // State mới để xác định modal đang ở chế độ 'thêm' hay 'sửa'
+  // --- State quản lý modal (Cấu trúc lại cho gọn gàng) ---
   const [isEditMode, setIsEditMode] = useState(false);
+  const [currentClassData, setCurrentClassData] = useState(null); // Chỉ cần 1 state cho dữ liệu modal
 
   const fetchClasses = async () => {
     try {
@@ -53,9 +46,7 @@ const ClassManagement = () => {
         '/class/add',
         { className: newClassname, price: newClassprice, publish: newClasspublish },
         {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`,
-          },
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         }
       );
       fetchClasses();
@@ -69,15 +60,13 @@ const ClassManagement = () => {
     }
   };
 
-  const handleDeleteCategory = async category => {
-    // if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp "${category.className}"?`)) {
-    //   return;
-    // }
+  const handleDeleteCategory = async (category) => {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp "${category.className}"?`)) {
+      return;
+    }
     try {
       await axios.delete(`/class/delete/${category._id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       fetchClasses();
     } catch (err) {
@@ -87,40 +76,20 @@ const ClassManagement = () => {
   };
 
   const openEditModal = (currentClass) => {
-    setIsEditMode(true); // Chuyển sang chế độ sửa
-    setEditingId(currentClass._id);
-    setEditValue(currentClass.className);
-    setEditPrice(currentClass.price);
-    setEditPublish(currentClass.publish);
-    setEditSubject(currentClass.subject);
-    setEditNumberStudent(currentClass.numberStudent);
-    setEditDescription(currentClass.description);
-    setEditTimeframe(currentClass.timeframe);
-    setEditBenefits(currentClass.benefits);
-    setEditTitle(currentClass.title);
+    setIsEditMode(true);
+    setCurrentClassData(currentClass); // Truyền toàn bộ object vào state
     setShowModal(true);
   };
 
-  // Hàm mới: Mở modal để thêm lớp chi tiết
   const openAddDetailModal = () => {
-    setIsEditMode(false); // Chuyển sang chế độ thêm
-    setEditingId(null);   // Không có ID khi thêm mới
-    // Reset các trường về giá trị mặc định
-    setEditValue('');
-    setEditPrice(50000);
-    setEditPublish(false);
-    setEditSubject('');
-    setEditNumberStudent(100);
-    setEditDescription('');
-    setEditTimeframe('');
-    setEditBenefits('');
-    setEditTitle('');
-    setShowModal(true); // Mở modal
+    setIsEditMode(false);
+    setCurrentClassData(null); // Đặt là null khi thêm mới
+    setShowModal(true);
   };
 
   const handleModalSuccess = () => {
-    fetchClasses(); // Tải lại danh sách lớp
-    setShowModal(false); // Đóng modal
+    fetchClasses();
+    setShowModal(false);
   };
 
   return (
@@ -156,12 +125,10 @@ const ClassManagement = () => {
           </div>
         </div>
         
-        {/* Container mới cho các nút hành động */}
         <div className={styles.buttonContainer}>
           <button onClick={handleAddClass} className={styles.addButton}>
             Thêm Lớp
           </button>
-          {/* Nút mới để thêm chi tiết */}
           <button onClick={openAddDetailModal} className={`${styles.addButton} ${styles.addDetailButton}`}>
             Thêm Lớp Chi Tiết
           </button>
@@ -203,24 +170,11 @@ const ClassManagement = () => {
       {showModal && (
          <EditClassModal
             show={showModal}
-            isEditMode={isEditMode} // Truyền prop để modal biết đang sửa hay thêm
-            onClose={() => {
-                setShowModal(false);
-                setEditingId(null);
-            }}
-            currentData={{
-              id: editingId,
-              classname: editValue,
-              price: editPrice,
-              publish: editPublish,
-              subject: editSubject,
-              numberStudent: editNumberStudent,
-              description: editDescription,
-              timeframe: editTimeframe,
-              benefits: editBenefits,
-              title: editTitle
-            }}
-            onSuccess={handleModalSuccess} // Callback khi thao tác thành công
+            isEditMode={isEditMode}
+            onClose={() => setShowModal(false)}
+            // Truyền dữ liệu của lớp đang sửa, hoặc null nếu thêm mới
+            currentData={isEditMode ? { ...currentClassData, id: currentClassData._id } : null}
+            onSuccess={handleModalSuccess}
           />
       )}
     </div>

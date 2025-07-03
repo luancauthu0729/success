@@ -1,3 +1,82 @@
-.form-control{
-    width: 80% !important;
+/* --- Giao diện tổng thể cho Modal --- */
+.edit-class-modal .modal-content {
+  border-radius: 12px;
+}
+
+.edit-class-modal .modal-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.edit-class-modal .modal-title {
+  color: #343a40;
+  font-weight: 600;
+}
+
+/* --- Bố cục Form chính --- */
+.edit-form-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Chia thành 2 cột bằng nhau */
+  gap: 30px; /* Khoảng cách giữa 2 cột */
+  padding: 10px;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #007bff;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #007bff;
+}
+
+/* --- Định dạng cho các ô nhập liệu --- */
+.form-control {
+  width: 100% !important; /* Ghi đè style cũ */
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+textarea.form-control {
+  resize: vertical; /* Cho phép thay đổi chiều cao textarea */
+}
+
+/* --- Ghi chú và thông tin về giá --- */
+.price-note {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* --- CSS MỚI CHO DÒNG TÍNH GIÁ --- */
+.price-calculation-text {
+  font-size: 0.85rem;
+  color: #27ae60; /* Màu xanh lá cây */
+  font-style: italic;
+  display: block; /* Đảm bảo nó xuống dòng */
+  margin-top: 5px;
+}
+
+.price-calculation-text strong {
+    font-weight: 600;
+}
+
+/* --- Responsive cho màn hình nhỏ --- */
+@media (max-width: 992px) {
+  .edit-form-container {
+    grid-template-columns: 1fr; /* Chuyển về 1 cột */
+    gap: 25px;
+  }
 }

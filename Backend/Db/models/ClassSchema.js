@@ -1,20 +1,30 @@
+// Db/models/ClassSchema.js
+
 const { Schema, model } = require('mongoose');
 
 const ClassesSchema = new Schema({
-   title: { type: String, required: true,default:"Thêm Tiêu Đề" }, 
+  title: { type: String, required: true, default: "Thêm Tiêu Đề" },
   className: { type: String, required: true },
   instituteCode: { type: String, required: true },
-  studentIds: [{ type: [String], default: [] }], // Mảng các chuỗi
-  price: { type: Number, required: true, default: 50000 },
-  pushlish: { type: Boolean, required: true, default: false },
+  studentIds: [{ type: [String], default: [] }], // Mảng các chuỗi (LOGIC CŨ GIỮ NGUYÊN)
+  
+  // --- CÁC TRƯỜNG GIÁ ---
+  // Giữ lại `price` cho logic cũ và làm giá mặc định (vĩnh viễn)
+  price: { type: Number, required: true, default: 50000 }, 
+  // Thêm các trường giá mới cho thuê bao, `null` nếu không áp dụng
+  priceMonthly: { type: Number, default: null },
+  priceQuarterly: { type: Number, default: null },
+  priceYearly: { type: Number, default: null },
+  // -----------------------
+
+  pushlish: { type: Boolean, required: true, default: false }, // Giữ nguyên tên trường cũ
   benefits: { type: String, default: 'Quá nhiều lợi ích' },
-  // Các trường mới thêm
-  subject: { type: String, default: 'Giáo Viên bổ sung' },             // Môn học
-  numberStudent: { type: Number, default: 100 },       // Số lượng học sinh
-  description: { type: String, default: 'Giáo Viên bổ sung' },          // Mô tả
-  timeframe: { type: String, default: 'Giáo Viên bổ sung' },            // Thời gian (ví dụ: "15 tests (3 per week)")
-    createdAt: { type: Date, default: Date.now } ,
-     image: { type: String,default:'' },
+  subject: { type: String, default: 'Giáo Viên bổ sung' },
+  numberStudent: { type: Number, default: 100 },
+  description: { type: String, default: 'Giáo Viên bổ sung' },
+  timeframe: { type: String, default: 'Giáo Viên bổ sung' },
+  createdAt: { type: Date, default: Date.now } ,
+  image: { type: String, default:'' },
 });
 
 const classes = model('classs', ClassesSchema);

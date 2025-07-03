@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from '../../utils/axios';
-import { FiClock, FiUser, FiDollarSign, FiCheckCircle, FiAlertCircle, FiGift, FiTrendingUp, FiAward } from 'react-icons/fi'; // Thêm icons mới
+import { FiClock, FiUser, FiAlertCircle, FiCheckCircle, FiGift, FiTrendingUp, FiAward } from 'react-icons/fi';
 import './CourseDetail.css';
 
 const CourseDetail = () => {
@@ -11,30 +11,35 @@ const CourseDetail = () => {
 
   const [isEnrolling, setIsEnrolling] = useState(false);
   const [enrollmentError, setEnrollmentError] = useState(null);
+  
+  // State để lưu gói đã chọn. Mặc định là 'lifetime' để logic cũ hoạt động
+  const [selectedPlan, setSelectedPlan] = useState('lifetime'); 
 
-  // Cân nhắc thay thế random messages bằng một tagline/mô tả ngắn tập trung vào giá trị cốt lõi
-  // Ví dụ: "Mở khóa tiềm năng của bạn với khóa học [Tên khóa học]!"
-  // Hoặc "Trở thành chuyên gia [Lĩnh vực] chỉ sau [Thời gian]!"
   const dynamicSubtitle = useMemo(() => {
     if (!course) return "Chào mừng bạn đến với chi tiết khóa học!";
-    // Lựa chọn 1: Tagline bán hàng cố định (nên ưu tiên)
-    // return `Nắm vững ${course.subject} để bứt phá sự nghiệp!`; // Ví dụ
-
-    // Lựa chọn 2: Giữ lại random messages (nếu vẫn muốn)
     const messages = [
         `Đầu tư vào ${course.subject} là đầu tư cho tương lai của bạn.`,
-        `${course.subject} hôm nay, thành công ngày mai!`,
         `Nâng tầm kỹ năng ${course.subject} của bạn lên một tầm cao mới.`,
-        `Khóa học ${course.subject} này sẽ thay đổi cách bạn nhìn nhận vấn đề.`,
         `Đừng bỏ lỡ cơ hội làm chủ ${course.subject} cùng chuyên gia hàng đầu.`
     ];
     return messages[Math.floor(Math.random() * messages.length)];
   }, [course]);
 
+  // Cập nhật lại giá trị mặc định của selectedPlan khi course thay đổi
+  useEffect(() => {
+    if (course) {
+        // Ưu tiên chọn gói có sẵn, ví dụ gói tháng nếu có
+        if (course.priceMonthly > 0) setSelectedPlan('monthly');
+        else if (course.priceQuarterly > 0) setSelectedPlan('quarterly');
+        else if (course.priceYearly > 0) setSelectedPlan('yearly');
+        else if (course.price > 0) setSelectedPlan('lifetime');
+    }
+  }, [course]);
+
 
   if (!course) {
     return (
-      <div className="course-detail-container error-container">
+      <div className="course-detail-page error-container">
         <FiAlertCircle size={48} className="error-icon" />
         <h2>Thông tin khóa học không khả dụng</h2>
         <p>Rất tiếc, chúng tôi không tìm thấy chi tiết cho khóa học bạn yêu cầu. Vui lòng thử lại hoặc chọn khóa học khác.</p>
@@ -48,73 +53,58 @@ const CourseDetail = () => {
     );
   }
 
-  let benefitsArray = [];
-  if (course.benefits) {
-    if (typeof course.benefits === 'string') {
-      benefitsArray = course.benefits.split(/[;\n]+/).map(b => b.trim()).filter(b => b);
-    } else if (Array.isArray(course.benefits)) {
-      benefitsArray = course.benefits.map(b => String(b).trim()).filter(b => b);
-    }
-  }
-
   const handleEnroll = async () => {
     const token = localStorage.getItem('token');
     if (!token) {
       setEnrollmentError('Vui lòng đăng nhập để tiếp tục đăng ký.');
-      // navigate('/login'); // Cân nhắc chuyển hướng
       return;
     }
 
     setIsEnrolling(true);
     setEnrollmentError(null);
 
-    let amount = 0;
-    if (course.price) {
-        const priceString = String((((parseFloat(course.price) || 0) * 1.25) * 1.10)).replace(/[^0-9]/g, '');
-        amount = parseInt(priceString, 10);
-        if (isNaN(amount)) amount = 0;
-    }
-
     try {
       const response = await axios.post(
         `/prod/createpaymentcource`,
         {
-          amount: amount,
-          description: `Thanh toán khóa học: ${course.title}`,
           classId: course._id,
-          instituteCode: course.instituteCode
+          instituteCode: course.instituteCode,
+          plan: selectedPlan // Gửi plan đã chọn lên server
         },
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
       if (response.data && response.data.link) {
-        var linkElement = document.createElement('a');
-        linkElement.id = 'paymentLinkRedirect';
-        document.body.appendChild(linkElement);
-        linkElement.href = response.data.link;
-        linkElement.target = '_blank';
-        linkElement.click();
-        document.body.removeChild(linkElement);
+        window.open(response.data.link, '_blank');
       } else {
         setEnrollmentError('Không thể tạo liên kết thanh toán. Vui lòng thử lại.');
       }
     } catch (error) {
       console.error('Enrollment failed:', error.response || error.message || error);
-      setEnrollmentError(error.response?.data?.message || 'Quá trình đăng ký gặp sự cố. Vui lòng thử lại sau.');
+      setEnrollmentError(error.response?.data?.message || 'Quá trình đăng ký gặp sự cố.');
     } finally {
       setIsEnrolling(false);
     }
   };
-  
-  // Giả lập thêm các thông tin để trang "chuẩn bán hàng" hơn
-  const whatYouWillLearn = course.whatYouWillLearn || [ // Thêm prop này vào data `course` của bạn
+
+  const benefitsArray = [];
+  if (course.benefits) {
+    if (typeof course.benefits === 'string') {
+      benefitsArray.push(...course.benefits.split(/[;\n]+/).map(b => b.trim()).filter(b => b));
+    } else if (Array.isArray(course.benefits)) {
+      benefitsArray.push(...course.benefits.map(b => String(b).trim()).filter(b => b));
+    }
+  }
+
+  const whatYouWillLearn = course.whatYouWillLearn || [
     `Kiến thức chuyên sâu về ${course.subject}`,
     "Kỹ năng thực chiến áp dụng ngay vào công việc",
     "Case studies và ví dụ thực tế",
     "Phương pháp học tập hiệu quả và tối ưu"
   ];
 
-  const targetAudience = course.targetAudience || `Những ai muốn nâng cao kiến thức và kỹ năng về ${course.subject}, từ người mới bắt đầu đến người đã có kinh nghiệm muốn hệ thống hóa kiến thức.`; // Thêm prop này
+  const targetAudience = course.targetAudience || `Những ai muốn nâng cao kiến thức và kỹ năng về ${course.subject}, từ người mới bắt đầu đến người đã có kinh nghiệm muốn hệ thống hóa kiến thức.`;
+
 
   return (
     <div className="course-detail-page">
@@ -125,7 +115,7 @@ const CourseDetail = () => {
           <div className="course-meta-short">
             <span><FiUser /> {course.teacherInfo?.fullName || "Chuyên gia hàng đầu"}</span>
             <span><FiClock /> {course.timeframe || "Linh hoạt"}</span>
-            {course.rating && <span><FiAward /> {course.rating}/5 sao</span>} {/* Nếu có rating */}
+            {course.rating && <span><FiAward /> {course.rating}/5 sao</span>}
           </div>
         </div>
         <div className="hero-image-container">
@@ -135,9 +125,9 @@ const CourseDetail = () => {
             className="course-hero-image"
             onError={(e) => { e.target.onerror = null; e.target.src="https://via.placeholder.com/600x400.png?text=Hinh+Anh+Khoa+Hoc"; }}
           />
-           <div className="course-price-badge">
+           {/* <div className="course-price-badge">
                 {course.price ? (typeof course.price === 'number' ? (((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.price) : "Liên hệ"}
-            </div>
+            </div> */}
         </div>
       </div>
 
@@ -178,13 +168,37 @@ const CourseDetail = () => {
         <aside className="sidebar-course-column">
           <div className="sticky-sidebar-content">
             <div className="course-enroll-box">
-              <h3 className="enroll-box-title">Đăng ký ngay!</h3>
-              <p className="enroll-box-price">
-                Học phí: <strong>{course.price ? (typeof course.price === 'number' ? `${(((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN')}` + ' VNĐ' : course.price) : "Đang cập nhật"}</strong>
-              </p>
-              {/* <p className="enroll-box-offer">Ưu đãi đặc biệt chỉ còn hôm nay!</p> */}
-              <button className="cta-button enroll-now-button" onClick={handleEnroll} disabled={isEnrolling}>
-                {isEnrolling ? 'Đang xử lý...' : `Tham Gia Khóa Học Ngay`}
+              <h3 className="enroll-box-title">Chọn Gói Đăng Ký</h3>
+              
+              <div className="plan-selector">
+                  {course.priceMonthly > 0 && (
+                    <label className={`plan-option ${selectedPlan === 'monthly' ? 'selected' : ''}`}>
+                      <input type="radio" name="plan" value="monthly" checked={selectedPlan === 'monthly'} onChange={(e) => setSelectedPlan(e.target.value)} />
+                      <span><strong>Theo Tháng:</strong>  {course.priceMonthly ? (typeof course.priceMonthly === 'number' ? (((parseFloat(course.priceMonthly) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.priceMonthly) : "Liên hệ"}</span>
+                    </label>
+                  )}
+                  {course.priceQuarterly > 0 && (
+                     <label className={`plan-option ${selectedPlan === 'quarterly' ? 'selected' : ''}`}>
+                      <input type="radio" name="plan" value="quarterly" checked={selectedPlan === 'quarterly'} onChange={(e) => setSelectedPlan(e.target.value)} />
+                      <span><strong>Theo Quý:</strong>   {course.priceQuarterly ? (typeof course.priceQuarterly === 'number' ? (((parseFloat(course.priceQuarterly) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.priceQuarterly) : "Liên hệ"}</span>
+                    </label>
+                  )}
+                  {course.priceYearly > 0 && (
+                    <label className={`plan-option ${selectedPlan === 'yearly' ? 'selected' : ''}`}>
+                      <input type="radio" name="plan" value="yearly" checked={selectedPlan === 'yearly'} onChange={(e) => setSelectedPlan(e.target.value)} />
+                      <span><strong>Theo Năm:</strong>   {course.priceYearly ? (typeof course.priceYearly === 'number' ? (((parseFloat(course.priceYearly) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.priceYearly) : "Liên hệ"}</span>
+                    </label>
+                  )}
+                  {course.price > 0 && (
+                     <label className={`plan-option ${selectedPlan === 'lifetime' ? 'selected' : ''}`}>
+                      <input type="radio" name="plan" value="lifetime" checked={selectedPlan === 'lifetime'} onChange={(e) => setSelectedPlan(e.target.value)} />
+                      <span><strong>Vĩnh Viễn:</strong> {course.price ? (typeof course.price === 'number' ? (((parseFloat(course.price) || 0) * 1.25) * 1.10).toLocaleString('vi-VN') + ' VNĐ' : course.price) : "Liên hệ"}</span>
+                    </label>
+                  )}
+              </div>
+
+              <button className="cta-button" onClick={handleEnroll} disabled={isEnrolling || !selectedPlan}>
+                {isEnrolling ? 'Đang xử lý...' : `Thanh Toán Ngay`}
               </button>
               {enrollmentError && (
                 <p className="enrollment-error-message">
@@ -192,7 +206,7 @@ const CourseDetail = () => {
                 </p>
               )}
               <ul className="enroll-box-assurances">
-                <li><FiCheckCircle /> Truy cập trọn đời</li>
+                <li><FiCheckCircle /> Truy cập theo gói đã chọn</li>
                 <li><FiCheckCircle /> Học liệu chất lượng cao</li>
                 <li><FiCheckCircle /> Hỗ trợ từ giảng viên</li>
               </ul>
@@ -200,10 +214,8 @@ const CourseDetail = () => {
 
             <div className="teacher-info-box">
               <h3 className="teacher-box-title">Giảng viên</h3>
-              {/* <img src={course.teacherInfo?.avatar || "https://via.placeholder.com/80"} alt={course.teacherInfo?.fullName} className="teacher-avatar" /> */}
               <h4>{course.teacherInfo?.fullName || "Chuyên gia Kinh Nghiệm"}</h4>
               <p>{course.teacherInfo?.bio || `Với nhiều năm kinh nghiệm trong lĩnh vực ${course.subject}, giảng viên sẽ mang đến cho bạn những kiến thức và kỹ năng thực tế nhất.`}</p>
-              {/* <a href="#" className="teacher-profile-link">Xem thêm về giảng viên</a> */}
             </div>
           </div>
         </aside>

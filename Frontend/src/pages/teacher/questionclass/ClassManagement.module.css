@@ -93,7 +93,7 @@
   cursor: pointer;
   border-radius: 8px;
   transition: background-color 0.3s ease, transform 0.2s ease;
-  align-self: flex-start; /* Nút không kéo dài toàn bộ */
+  /* align-self: flex-start;  Bỏ đi để nút nằm trong buttonContainer */
 }
 
 .addButton:hover {

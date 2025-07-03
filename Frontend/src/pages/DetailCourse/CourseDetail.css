@@ -329,6 +329,41 @@ body { /* Đảm bảo body có font cơ bản */
   text-decoration: underline;
 }
 
+/* Plan Selector */
+.plan-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.plan-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.plan-option:hover {
+  background-color: #f9f9f9;
+}
+
+.plan-option.selected {
+  border-color: var(--primary-color);
+  background-color: #eaf5fc;
+}
+
+.plan-option input[type="radio"] {
+  margin-right: 12px;
+}
+
+.plan-option span {
+  flex-grow: 1;
+}
+
 /* Error page specific */
 .error-container {
     text-align: center;
