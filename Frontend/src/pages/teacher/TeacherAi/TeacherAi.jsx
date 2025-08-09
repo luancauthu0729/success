@@ -61,7 +61,7 @@ const AIGenerator = () => {
             } else {
                 if (!examFile) throw new Error('Vui lòng chọn một file đề thi để tải lên.');
                 const formData = new FormData();
-                formData.append('examFile', examFile);
+                formData.append('document', examFile);
                 formData.append('bundleName', bundleName);
                 formData.append('subject', subject);
                 formData.append('classId', selectedClassId);
