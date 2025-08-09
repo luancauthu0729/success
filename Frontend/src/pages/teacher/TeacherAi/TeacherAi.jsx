@@ -82,7 +82,7 @@ const AIGenerator = () => {
     return (
         <div className="ai-generator-page">
             <div className="page-container">
-                <div className="card">
+                <div className="card-ai">
                     <header className="card-header">
                         <h1 className="card-title">Tạo Bộ Đề Thi Bằng AI</h1>
                         <p className="card-subtitle">Tạo đề thi chi tiết hoặc tải file lên để AI phân tích.</p>
