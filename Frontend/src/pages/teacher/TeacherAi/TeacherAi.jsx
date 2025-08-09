@@ -65,6 +65,7 @@ const AIGenerator = () => {
                 formData.append('bundleName', bundleName);
                 formData.append('subject', subject);
                 formData.append('classId', selectedClassId);
+              formData.append('numCategories', numCategories);
                 formData.append('teacherId', "teacher_123");
                 formData.append('instituteCode', "inst_xyz");
                 response = await axios.post('/aifile/generate-from-file', formData, config);

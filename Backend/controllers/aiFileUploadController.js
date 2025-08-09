@@ -72,30 +72,41 @@ const extractTextFromFile = async (file) => {
  * @returns {string} - Chuỗi prompt hoàn chỉnh để gửi đến Gemini.
  */
 const buildGeminiPromptFromFile = (details, fileContent) => {
-    const { bundleName, subject, numCategories, questionCounts, additionalRequirements } = details;
+    const { bundleName, subject, numCategories, additionalRequirements } = details;
 
     let structuredRequests = [];
     const normalGroupParts = [];
-    if (questionCounts.mc > 0) normalGroupParts.push(`${questionCounts.mc} câu hỏi Trắc nghiệm (quiz type 0)`);
-    if (questionCounts.essay > 0) normalGroupParts.push(`${questionCounts.essay} câu hỏi Tự luận (quiz type 1)`);
-    if (questionCounts.matching > 0) normalGroupParts.push(`${questionCounts.matching} câu hỏi Nối từ (quiz type 3)`);
-    if (questionCounts.flashcard > 0) normalGroupParts.push(`${questionCounts.flashcard} câu hỏi Flash Card (quiz type 2)`);
+    const advend= `
+    Quy định :
+     - Câu hỏi Trắc nghiệm (quiz type 0)
+     - Câu hỏi Tự luận (quiz type 1)
+     - Câu hỏi Nối từ (quiz type 3)
+     - Câu hỏi Flash Card (quiz type 2)
+     - Nhóm câu hỏi chung (đặt group type là 0)
+     - Nhóm 'Đọc & Trả lời trắc nghiệm' (group type 3) với một đoạn văn ('comprehension') và câu hỏi trắc nghiệm (quiz type 0) về đoạn văn đó.
+     - Nhóm 'Đọc & Trả lời tự luận' (group type 1) với một đoạn văn ('comprehension') và câu hỏi tự luận (quiz type 1) về đoạn văn đó.
+     - Một nhóm 'Đọc & Điền từ' (group type 2) với một đoạn văn ('comprehension') có các chỗ trống và  câu hỏi trắc nghiệm (quiz type 0) để điền vào các chỗ trống đó.
+    `
+    // if (questionCounts.mc > 0) normalGroupParts.push(`${questionCounts.mc} `);
+    // if (questionCounts.essay > 0) normalGroupParts.push(`${questionCounts.essay} `);
+    // if (questionCounts.matching > 0) normalGroupParts.push(`${questionCounts.matching} `);
+    // if (questionCounts.flashcard > 0) normalGroupParts.push(`${questionCounts.flashcard}`);
 
-    if (normalGroupParts.length > 0) {
-        structuredRequests.push(`- Một nhóm câu hỏi chung (đặt group type là 0) chứa: ${normalGroupParts.join(' và ')}.`);
-    }
+    // if (normalGroupParts.length > 0) {
+    //     structuredRequests.push(`- Một  chứa: ${normalGroupParts.join(' và ')}.`);
+    // }
 
-    if (questionCounts.reading_mc > 0) {
-        structuredRequests.push(`- Một nhóm 'Đọc & Trả lời trắc nghiệm' (group type 3) với một đoạn văn ('comprehension') và ${questionCounts.reading_mc} câu hỏi trắc nghiệm (quiz type 0) về đoạn văn đó.`);
-    }
-    if (questionCounts.reading_essay > 0) {
-        structuredRequests.push(`- Một nhóm 'Đọc & Trả lời tự luận' (group type 1) với một đoạn văn ('comprehension') và ${questionCounts.reading_essay} câu hỏi tự luận (quiz type 1) về đoạn văn đó.`);
-    }
-    if (questionCounts.reading_fill_blank > 0) {
-        structuredRequests.push(`- Một nhóm 'Đọc & Điền từ' (group type 2) với một đoạn văn ('comprehension') có các chỗ trống và ${questionCounts.reading_fill_blank} câu hỏi trắc nghiệm (quiz type 0) để điền vào các chỗ trống đó.`);
-    }
+    // if (questionCounts.reading_mc > 0) {
+    //     structuredRequests.push(`- Một `);
+    // }
+    // if (questionCounts.reading_essay > 0) {
+    //     structuredRequests.push(`- Một `);
+    // }
+    // if (questionCounts.reading_fill_blank > 0) {
+    //     structuredRequests.push(`- `);
+    // }
     
-    const finalRequests = structuredRequests.join('\n');
+    // const finalRequests = structuredRequests.join('\n');
 
     const prompt = `
         Bạn là một chuyên gia tạo đề thi AI. Hãy tạo một bộ đề thi hoàn chỉnh DỰA TRÊN NỘI DUNG VĂN BẢN ĐƯỢC CUNG CẤP và các yêu cầu sau. Trả về kết quả dưới dạng một JSON object duy nhất, không có bất kỳ văn bản giải thích nào khác.
@@ -109,8 +120,8 @@ const buildGeminiPromptFromFile = (details, fileContent) => {
         2.  **Tên bộ đề:** "${bundleName}"
         3.  **Môn học:** "${subject}"
         4.  **Số lượng đề thi trong bộ đề:** ${numCategories}
-        5.  **Cấu trúc mỗi đề thi:** Mỗi đề phải bao gồm chính xác các nhóm và số lượng câu hỏi như sau:
-            ${finalRequests}
+        5.  **Cấu trúc mỗi đề thi:** Mỗi đề phải bao gồm chính xác các nhóm  và số lượng câu hỏi  như NỘI DUNG VĂN BẢN ĐƯỢC CUNG CẤP  và tuân theo quy tắt sau:
+            ${advend}
         6.  **Yêu cầu bổ sung:** ${additionalRequirements || "Không có"}
 
         **Định dạng JSON đầu ra BẮT BUỘC:**
@@ -161,8 +172,8 @@ const aiFileUploadController = {
             return res.status(400).json({ message: 'Không có tệp nào được tải lên. Vui lòng chọn một tệp.' });
         }
         
-        const { teacherId, classId, instituteCode, bundleName, subject, numCategories, questionCounts } = req.body;
-        if (!teacherId || !classId || !instituteCode || !bundleName || !subject || !numCategories || !questionCounts) {
+        const { teacherId, classId, instituteCode, bundleName, subject, numCategories } = req.body;
+        if (!teacherId || !classId || !instituteCode || !bundleName || !subject || !numCategories) {
             return res.status(400).json({ message: 'Thiếu các thông tin cần thiết để tạo bộ đề.' });
         }
 
@@ -177,7 +188,7 @@ const aiFileUploadController = {
             console.log('[Controller] Đang xây dựng prompt và gọi Gemini AI...');
             const prompt = buildGeminiPromptFromFile(req.body, fileContent);
 
-            const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+       const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
             const result = await model.generateContent(prompt);
             const response = await result.response;
             let text = response.text();

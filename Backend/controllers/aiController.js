@@ -118,7 +118,7 @@ exports.generateBundle = async (req, res) => {
         const teacherId =  req.user.userId;
         const prompt = buildGeminiPrompt(req.body);
 
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
         const result = await model.generateContent(prompt);
         const response = await result.response;
         let text = response.text();
