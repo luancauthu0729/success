@@ -39,6 +39,7 @@ import StudentFlashCard from './pages/studentflashcard/studentflashcard';
 import ForgotPasswordPage from './pages/ForgotPassword/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPassword/ResetPasswordPage';
 import TalkEnglish from './pages/TalkEnglish';
+import AIGenerator from './pages/teacher/TeacherAi/TeacherAi';
 
 const App = () => {
   const [count, setcount] = useState(0);
@@ -193,6 +194,7 @@ const App = () => {
           <Route path="/teacherbundle" element={<BundleManagement />} />
           <Route path="/teachergroup" element={<GroupManagement />} />
           <Route path="/teacherclass" element={<ClassManagement />} />
+        <Route path="/teacherai" element={<AIGenerator />} />
           <Route path="/listcourse" element={<CourseListPage />} />
           <Route path="/detailcourse/:classId" element={<CourseDetail />} />
           <Route path="/studentquestion/:categoryId/:category" element={<StudentQuestion />} />
