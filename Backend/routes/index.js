@@ -16,6 +16,8 @@ const groupQuestion = require('./groupquestionroute')
 const bundleroute = require('./bundleroute')
 const devRoute = require('./devroute')
 const zaloRoute = require("./zaloRoute");
+const aiRoute = require('./aiRoutes');
+const aiFileRoute = require('./aiFileUploadRoutes')
 
 router.use('/questions', questionroute);
 router.use('/leaderboard', leaderboardroute);
@@ -32,4 +34,6 @@ router.use('/score', scoreRoute);
 router.use('/school',schoolRoute)
 router.use('/prod',devRoute)
 router.use("/zalo", zaloRoute);
+router.use("/ai", aiRoute);
+router.use("/aifile", aiFileRoute);
 module.exports = router;
