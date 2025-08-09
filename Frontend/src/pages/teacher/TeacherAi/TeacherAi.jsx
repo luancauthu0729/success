@@ -67,7 +67,7 @@ const AIGenerator = () => {
                 formData.append('classId', selectedClassId);
                 formData.append('teacherId', "teacher_123");
                 formData.append('instituteCode', "inst_xyz");
-                response = await axios.post('/aifile/generate-bundle-from-file', formData, config);
+                response = await axios.post('/aifile/generate-from-file', formData, config);
             }
             setResult(response.data);
         } catch (err) {
