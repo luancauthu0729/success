@@ -215,6 +215,9 @@ const TeacherDashboard = () => {
               <button onClick={() => navigate('/teachergroup')} className="action-link">
                 <FaQuestionCircle style={{ marginRight: '8px' }} /> Nhóm Câu Hỏi
               </button>
+                <button onClick={() => navigate('/teacherai')} className="action-link">
+                <FaQuestionCircle style={{ marginRight: '8px' }} /> Tạo Đề bằng AI
+              </button>
             </div>
           </section>
         </div>
